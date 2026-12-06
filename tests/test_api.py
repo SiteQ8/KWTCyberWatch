@@ -461,7 +461,10 @@ class TestAllowlistIntelEnrich:
 
 class TestSquatsAndReports:
     def test_squat_check_and_sightings(self, env):
-        assert env.client.post("/api/v1/squats/check", json={"brand": "dba.example"}).status_code == 401
+        assert (
+            env.client.post("/api/v1/squats/check", json={"brand": "dba.example"}).status_code
+            == 401
+        )
         headers = login(env.client)
         summary = env.client.post(
             "/api/v1/squats/check", json={"brand": "dba.example", "limit": 300}, headers=headers

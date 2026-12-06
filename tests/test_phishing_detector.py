@@ -29,7 +29,9 @@ class TestCleanAndLegit:
         assert v.is_phishing is False
         assert v.parsed["registrable"]
 
-    @pytest.mark.parametrize("domain", ["dba.example", "login.dba.example", "www.dbb.example", "e.gov.kw"])
+    @pytest.mark.parametrize(
+        "domain", ["dba.example", "login.dba.example", "www.dbb.example", "e.gov.kw"]
+    )
     def test_protected_brand_domains_are_clean(self, detector, domain):
         v = detector.analyze(domain)
         assert v.risk_score == 0 and v.risk_level == "clean"

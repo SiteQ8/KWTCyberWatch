@@ -212,4 +212,6 @@ class TestPermutations:
 
     def test_max_permutations_config(self):
         a = DomainAnalyzer(DomainAnalysisConfig(max_permutations=25))
-        assert len(a.generate_permutations_detailed("demoexchange.example", tlds=["com", "net"])) == 25
+        assert (
+            len(a.generate_permutations_detailed("demoexchange.example", tlds=["com", "net"])) == 25
+        )
