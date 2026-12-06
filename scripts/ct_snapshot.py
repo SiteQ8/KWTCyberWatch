@@ -31,6 +31,8 @@ from src.core.brand_monitor import BrandMonitor  # noqa: E402
 from src.core.certstream_monitor import CertStreamMonitor  # noqa: E402
 from src.core.phishing_detector import PhishingDetector  # noqa: E402
 
+from scripts.brand_scrub import is_blocked, scrub_rows  # noqa: E402
+
 MAX_LATEST = 600
 ARCHIVE_DAYS = 14
 DISCLAIMER = (
@@ -105,6 +107,9 @@ def run_snapshot(
     tailer.stop()
     finished = now()
     summary = tailer.summary()
+    # never publish real company names: drop rows that name one (see brand_scrub.py)
+    matches = scrub_rows(matches)
+    alerts = [a for a in alerts if not is_blocked(a.get("domain", ""))]
     latest = {
         "generated_at": finished.isoformat(),
         "started_at": started.isoformat(),
@@ -136,6 +141,7 @@ def _archive(
             existing = json.loads(day_file.read_text(encoding="utf-8")).get("matches", [])
         except (ValueError, AttributeError):
             existing = []
+    existing = scrub_rows(existing)
     known = {(m.get("domain"), m.get("ts")) for m in existing}
     for m in matches:
         if (m["domain"], m["ts"]) not in known:

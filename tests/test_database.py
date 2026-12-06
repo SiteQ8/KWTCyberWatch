@@ -13,10 +13,10 @@ def db(tmp_path):
     return Database(str(tmp_path / "test.db"))
 
 
-def _alert(alert_id="BA-000001", domain="nbk-login.xyz", severity="critical", **extra):
+def _alert(alert_id="BA-000001", domain="dba-login.xyz", severity="critical", **extra):
     base = {
         "alert_id": alert_id,
-        "brand_name": "National Bank of Kuwait (NBK)",
+        "brand_name": "Demo Bank A",
         "alert_type": "domain_squat",
         "severity": severity,
         "description": "test",
@@ -30,9 +30,9 @@ def _alert(alert_id="BA-000001", domain="nbk-login.xyz", severity="critical", **
 class TestDomains:
     def test_add_and_get(self, db):
         db.add_domain(
-            "NBK-login.xyz", 85, "critical", True, ["brand_impersonation"], "scan", ["nbk"]
+            "DBA-login.xyz", 85, "critical", True, ["brand_impersonation"], "scan", ["dba"]
         )
-        row = db.get_domain("nbk-login.xyz")
+        row = db.get_domain("dba-login.xyz")
         assert row["risk_level"] == "critical"
         assert row["is_phishing"] is True
         assert row["categories"] == ["brand_impersonation"]
@@ -61,8 +61,8 @@ class TestAlerts:
         assert db.add_alert(_alert()) is False
         row = db.get_alert("BA-000001")
         assert row["status"] == "open"
-        assert row["evidence"]["suspicious_domain"] == "nbk-login.xyz"
-        assert row["domain"] == "nbk-login.xyz"
+        assert row["evidence"]["suspicious_domain"] == "dba-login.xyz"
+        assert row["domain"] == "dba-login.xyz"
 
     def test_requires_alert_id(self, db):
         with pytest.raises(ValueError):
@@ -77,8 +77,8 @@ class TestAlerts:
         page = db.get_alerts(limit=2, offset=0)
         assert len(page) == 2
         assert db.get_alerts(limit=2, offset=4)[0]["alert_id"] == "BA-000000"
-        assert db.count_alerts(brand="NBK") == 5
-        assert db.count_alerts(domain="nbk-login") == 5
+        assert db.count_alerts(brand="Bank A") == 5
+        assert db.count_alerts(domain="dba-login") == 5
         assert db.count_alerts(alert_type="nope") == 0
 
     def test_lifecycle_and_history(self, db):
@@ -120,31 +120,31 @@ class TestAlerts:
 
 class TestScansEventsState:
     def test_scan_history(self, db):
-        db.add_scan("NBK.com", "domain", {"risk": 1}, risk_score=10, risk_level="low", actor="ali")
+        db.add_scan("DBA.com", "domain", {"risk": 1}, risk_score=10, risk_level="low", actor="ali")
         db.add_scan("evil.xyz", "domain", {"risk": 9}, risk_score=90, risk_level="critical")
         rows = db.get_scan_history(limit=10)
         assert len(rows) == 2
         assert rows[0]["domain"] == "evil.xyz"
         assert rows[0]["result"] == {"risk": 9}
-        assert db.get_scan_history(domain="nbk")[0]["actor"] == "ali"
+        assert db.get_scan_history(domain="dba")[0]["actor"] == "ali"
         assert db.count_scans() == 2
 
     def test_certstream_events(self, db):
         db.add_certstream_event(
             {
-                "domain": "NBK-secure.xyz",
-                "all_domains": ["nbk-secure.xyz", "www.nbk-secure.xyz"],
+                "domain": "DBA-secure.xyz",
+                "all_domains": ["dba-secure.xyz", "www.dba-secure.xyz"],
                 "issuer": {"O": "Let's Encrypt"},
                 "fingerprint": "AB:CD",
                 "risk_score": 55,
-                "matched_keywords": ["nbk"],
+                "matched_keywords": ["dba"],
                 "source": "test-log",
                 "timestamp": "2026-01-01T00:00:00+00:00",
             }
         )
         events = db.get_recent_certstream_events()
-        assert events[0]["domain"] == "nbk-secure.xyz"
-        assert events[0]["all_domains"] == ["nbk-secure.xyz", "www.nbk-secure.xyz"]
+        assert events[0]["domain"] == "dba-secure.xyz"
+        assert events[0]["all_domains"] == ["dba-secure.xyz", "www.dba-secure.xyz"]
         assert db.count_certstream_events() == 1
 
     def test_state(self, db):
@@ -177,20 +177,20 @@ class TestAllowlist:
 
 class TestSightings:
     def test_upsert_and_status(self, db):
-        is_new, row = db.upsert_sighting("nbkk.com", "nbk.com", "repetition", ["1.2.3.4"])
+        is_new, row = db.upsert_sighting("dbaa.com", "dba.example", "repetition", ["1.2.3.4"])
         assert is_new is True and row["status"] == "new" and row["ips"] == ["1.2.3.4"]
         is_new, row = db.upsert_sighting(
-            "nbkk.com", "nbk.com", "repetition", ["1.2.3.4", "5.6.7.8"]
+            "dbaa.com", "dba.example", "repetition", ["1.2.3.4", "5.6.7.8"]
         )
         assert is_new is False and row["seen_count"] == 2 and len(row["ips"]) == 2
         assert db.count_sightings() == 1
         assert db.count_sightings(status="new") == 1
-        assert db.update_sighting_status("nbkk.com", "monitoring")["status"] == "monitoring"
+        assert db.update_sighting_status("dbaa.com", "monitoring")["status"] == "monitoring"
         assert db.update_sighting_status("missing.com", "monitoring") is None
         with pytest.raises(ValueError):
-            db.update_sighting_status("nbkk.com", "bogus")
-        assert db.get_sightings(brand="nbk")[0]["domain"] == "nbkk.com"
-        assert db.get_sighting("nbkk.com")["technique"] == "repetition"
+            db.update_sighting_status("dbaa.com", "bogus")
+        assert db.get_sightings(brand="dba")[0]["domain"] == "dbaa.com"
+        assert db.get_sighting("dbaa.com")["technique"] == "repetition"
 
 
 class TestReporting:
@@ -198,7 +198,7 @@ class TestReporting:
         db.add_domain("evil.xyz", 90, "critical", True, [])
         db.add_alert(_alert())
         db.add_scan("evil.xyz", "domain", {})
-        db.upsert_sighting("nbkk.com", "nbk.com")
+        db.upsert_sighting("dbaa.com", "dba.example")
         stats = db.get_stats()
         assert stats["total_domains"] == 1
         assert stats["phishing_detected"] == 1
@@ -216,11 +216,11 @@ class TestReporting:
     def test_indicator_records_merge_domains_and_alerts(self, db):
         db.add_domain("evil.xyz", 90, "critical", True, ["brand_impersonation"])
         db.add_alert(_alert("A", domain="evil.xyz"))
-        db.add_alert(_alert("B", domain="other-nbk.com", severity="high"))
+        db.add_alert(_alert("B", domain="other-dba.example", severity="high"))
         records = list(db.iter_indicator_records(min_risk=40))
         domains = [r["domain"] for r in records]
-        assert domains == ["evil.xyz", "other-nbk.com"]
-        assert records[1]["brand"].startswith("National Bank")
+        assert domains == ["evil.xyz", "other-dba.example"]
+        assert records[1]["brand"].startswith("Demo Bank")
         assert records[1]["risk_score"] == 70
 
     def test_purge(self, db):

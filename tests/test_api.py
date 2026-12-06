@@ -38,7 +38,7 @@ def fake_enrich(hostname, **kwargs):
 
 
 def fake_resolver(domain):
-    return ["9.9.9.9"] if domain in ("nbkk.com", "nbk-login.com") else []
+    return ["9.9.9.9"] if domain in ("dbaa.com", "dba-login.com") else []
 
 
 def make_settings(**api_overrides):
@@ -172,7 +172,7 @@ class TestSystem:
         assert env.client.delete("/api/v1/health").get_json()["code"] == 405
 
     def test_metrics(self, env):
-        env.client.post("/api/v1/scan/domain", json={"domain": "nbk-login.com"})
+        env.client.post("/api/v1/scan/domain", json={"domain": "dba-login.com"})
         resp = env.client.get("/metrics")
         assert resp.status_code == 200
         text = resp.get_data(as_text=True)
@@ -201,9 +201,9 @@ class TestSystem:
         assert stats["monitor"]["status"] == "running"
         status = env.client.get("/api/v1/certstream/status").get_json()
         assert status["status"] == "running" and status["last_heartbeat"]
-        assert "nbk" in status["keywords"]
+        assert "dba" in status["keywords"]
         env.db.add_certstream_event(
-            {"domain": "nbk-x.com", "timestamp": "2026-01-01T00:00:00+00:00"}
+            {"domain": "dba-x.com", "timestamp": "2026-01-01T00:00:00+00:00"}
         )
         assert env.client.get("/api/v1/certstream/events").get_json()["total"] == 1
 
@@ -255,12 +255,12 @@ class TestAuthEndpoints:
         app = create_app(make_settings(auth_required=True), db=Database(":memory:"), testing=True)
         client = app.test_client()
         assert (
-            client.post("/api/v1/scan/domain", json={"domain": "nbk-login.com"}).status_code == 401
+            client.post("/api/v1/scan/domain", json={"domain": "dba-login.com"}).status_code == 401
         )
         headers = login(client)
         assert (
             client.post(
-                "/api/v1/scan/domain", json={"domain": "nbk-login.com"}, headers=headers
+                "/api/v1/scan/domain", json={"domain": "dba-login.com"}, headers=headers
             ).status_code
             == 200
         )
@@ -270,24 +270,24 @@ class TestAuthEndpoints:
 class TestScanning:
     def test_scan_domain_persists(self, env):
         resp = env.client.post(
-            "/api/v1/scan/domain", json={"domain": "https://NBK-Login.xyz/verify"}
+            "/api/v1/scan/domain", json={"domain": "https://DBA-Login.xyz/verify"}
         )
         data = resp.get_json()
         assert resp.status_code == 200
-        assert data["domain"] == "nbk-login.xyz"
+        assert data["domain"] == "dba-login.xyz"
         assert data["phishing"]["is_phishing"] is True
         assert data["phishing"]["risk_level"] in ("high", "critical")
-        assert data["domain_squatting"][0]["target"] == "nbk.com"
-        assert data["brand_alerts"][0]["brand"].startswith("National Bank")
+        assert data["domain_squatting"][0]["target"] == "dba.example"
+        assert data["brand_alerts"][0]["brand"].startswith("Demo Bank")
         assert data["allowlisted"] is False
         assert env.db.count_alerts() == 1
-        assert env.db.get_scan_history()[0]["domain"] == "nbk-login.xyz"
-        assert env.db.get_domain("nbk-login.xyz")["is_phishing"] is True
+        assert env.db.get_scan_history()[0]["domain"] == "dba-login.xyz"
+        assert env.db.get_domain("dba-login.xyz")["is_phishing"] is True
 
     def test_scan_with_intel_and_enrich(self, env):
         data = env.client.post(
             "/api/v1/scan/domain",
-            json={"domain": "nbk-login.xyz", "intel": True, "enrich": True, "persist": False},
+            json={"domain": "dba-login.xyz", "intel": True, "enrich": True, "persist": False},
         ).get_json()
         assert data["intel"]["is_malicious"] is True
         assert data["enrichment"]["dns"]["A"] == ["1.2.3.4"]
@@ -301,15 +301,15 @@ class TestScanning:
     def test_allowlisted_scan_is_clean(self, env):
         headers = login(env.client)
         env.client.post(
-            "/api/v1/allowlist", json={"domain": "nbk-login.xyz", "reason": "ours"}, headers=headers
+            "/api/v1/allowlist", json={"domain": "dba-login.xyz", "reason": "ours"}, headers=headers
         )
-        data = env.client.post("/api/v1/scan/domain", json={"domain": "nbk-login.xyz"}).get_json()
+        data = env.client.post("/api/v1/scan/domain", json={"domain": "dba-login.xyz"}).get_json()
         assert data["allowlisted"] is True and data["phishing"]["risk_level"] == "clean"
         assert data["brand_alerts"] == [] and data["domain_squatting"] == []
 
     def test_bulk(self, env):
         resp = env.client.post(
-            "/api/v1/scan/bulk", json={"domains": ["nbk-login.xyz", "google.com", 42, " "]}
+            "/api/v1/scan/bulk", json={"domains": ["dba-login.xyz", "google.com", 42, " "]}
         )
         data = resp.get_json()
         assert data["total"] == 4
@@ -329,15 +329,15 @@ class TestBrands:
         brands = env.client.get("/api/v1/brands").get_json()
         assert brands["total"] >= 25 and "alerts" in brands["brands"][0]
         simple = env.client.post(
-            "/api/v1/brands/permutations", json={"brand": "nbk.com", "limit": 10}
+            "/api/v1/brands/permutations", json={"brand": "dba.example", "limit": 10}
         ).get_json()
         assert len(simple["permutations"]) == 10 and simple["total"] > 10
         detailed = env.client.post(
             "/api/v1/brands/permutations",
-            json={"brand": "nbk.com", "tlds": ["com", "kw"], "limit": 50},
+            json={"brand": "dba.example", "tlds": ["com", "kw"], "limit": 50},
         ).get_json()
         assert detailed["permutations"][0]["technique"] == "tld_swap"
-        assert detailed["techniques"]["tld_swap"] == 1
+        assert detailed["techniques"]["tld_swap"] == 2
         assert env.client.post("/api/v1/brands/permutations", json={"brand": ""}).status_code == 400
         assert (
             env.client.post(
@@ -349,8 +349,8 @@ class TestBrands:
 
 class TestAlerts:
     def _seed(self, env):
-        env.client.post("/api/v1/scan/domain", json={"domain": "nbk-login.xyz"})
-        env.client.post("/api/v1/scan/domain", json={"domain": "kfh-verify.top"})
+        env.client.post("/api/v1/scan/domain", json={"domain": "dba-login.xyz"})
+        env.client.post("/api/v1/scan/domain", json={"domain": "dbb-verify.top"})
         return env.client.get("/api/v1/alerts").get_json()["alerts"]
 
     def test_list_get_patch(self, env):
@@ -358,7 +358,7 @@ class TestAlerts:
         assert len(alerts) == 2 and alerts[0]["brand"] and alerts[0]["type"]
         alert_id = alerts[0]["alert_id"]
         assert env.client.get("/api/v1/alerts?severity=critical").get_json()["total"] >= 1
-        assert env.client.get("/api/v1/alerts?brand=Finance").get_json()["total"] == 1
+        assert env.client.get("/api/v1/alerts?brand=Bank B").get_json()["total"] == 1
         detail = env.client.get(f"/api/v1/alerts/{alert_id}").get_json()
         assert detail["history"] == []
         assert (
@@ -392,15 +392,15 @@ class TestAlerts:
     def test_false_positive_allowlists(self, env):
         alerts = self._seed(env)
         headers = login(env.client)
-        target = next(a for a in alerts if a["domain"] == "kfh-verify.top")
+        target = next(a for a in alerts if a["domain"] == "dbb-verify.top")
         env.client.patch(
             f"/api/v1/alerts/{target['alert_id']}",
             json={"status": "false_positive", "allowlist": True},
             headers=headers,
         )
-        assert env.db.is_allowlisted("kfh-verify.top")
+        assert env.db.is_allowlisted("dbb-verify.top")
         rescan = env.client.post(
-            "/api/v1/scan/domain", json={"domain": "kfh-verify.top"}
+            "/api/v1/scan/domain", json={"domain": "dbb-verify.top"}
         ).get_json()
         assert rescan["allowlisted"] is True and rescan["brand_alerts"] == []
 
@@ -454,28 +454,28 @@ class TestAllowlistIntelEnrich:
         assert env.app.extensions["kcw"]._intel.calls == [("evil.example", True)]
 
     def test_enrich(self, env):
-        data = env.client.get("/api/v1/enrich/nbk-login.com?tls=1&rdap=0").get_json()
+        data = env.client.get("/api/v1/enrich/dba-login.com?tls=1&rdap=0").get_json()
         assert data["dns"]["A"] == ["1.2.3.4"]
         assert data["options"] == {"dns": True, "rdap": False, "tls": True, "whois": False}
 
 
 class TestSquatsAndReports:
     def test_squat_check_and_sightings(self, env):
-        assert env.client.post("/api/v1/squats/check", json={"brand": "nbk.com"}).status_code == 401
+        assert env.client.post("/api/v1/squats/check", json={"brand": "dba.example"}).status_code == 401
         headers = login(env.client)
         summary = env.client.post(
-            "/api/v1/squats/check", json={"brand": "nbk.com", "limit": 300}, headers=headers
+            "/api/v1/squats/check", json={"brand": "dba.example", "limit": 300}, headers=headers
         ).get_json()
         assert summary["live"] == 2 and summary["new"] == 2
-        sightings = env.client.get("/api/v1/squats/sightings?brand=nbk").get_json()
+        sightings = env.client.get("/api/v1/squats/sightings?brand=dba").get_json()
         assert sightings["total"] == 2 and sightings["watcher"]["live"] == 2
         updated = env.client.patch(
-            "/api/v1/squats/sightings/nbkk.com", json={"status": "monitoring"}, headers=headers
+            "/api/v1/squats/sightings/dbaa.com", json={"status": "monitoring"}, headers=headers
         ).get_json()
         assert updated["status"] == "monitoring"
         assert (
             env.client.patch(
-                "/api/v1/squats/sightings/nbkk.com", json={"status": "x"}, headers=headers
+                "/api/v1/squats/sightings/dbaa.com", json={"status": "x"}, headers=headers
             ).status_code
             == 400
         )
@@ -491,7 +491,7 @@ class TestSquatsAndReports:
         )
 
     def test_reports_and_stix(self, env):
-        env.client.post("/api/v1/scan/domain", json={"domain": "nbk-login.xyz"})
+        env.client.post("/api/v1/scan/domain", json={"domain": "dba-login.xyz"})
         summary = env.client.get("/api/v1/reports/summary?days=3").get_json()
         assert summary["period_days"] == 3 and summary["totals"]["total_domains"] == 1
         assert summary["engine"]["detections"] >= 1
@@ -499,7 +499,7 @@ class TestSquatsAndReports:
         assert md.mimetype == "text/markdown" and b"# KWTCyberWatch Report" in md.data
         bundle = env.client.get("/api/v1/export/stix?min_risk=40&tlp=green").get_json()
         indicators = [o for o in bundle["objects"] if o["type"] == "indicator"]
-        assert indicators and indicators[0]["pattern"] == "[domain-name:value = 'nbk-login.xyz']"
+        assert indicators and indicators[0]["pattern"] == "[domain-name:value = 'dba-login.xyz']"
         assert env.client.get("/api/v1/export/stix?min_risk=abc").status_code == 400
         assert env.client.get("/api/v1/export/stix?tlp=pink").status_code == 400
 

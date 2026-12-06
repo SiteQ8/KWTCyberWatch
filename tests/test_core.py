@@ -23,7 +23,7 @@ class TestPhishingDetector:
         assert result.risk_level in ("clean", "low")
 
     def test_suspicious_keywords(self):
-        result = self.detector.analyze("nbk-login-verify-secure.xyz")
+        result = self.detector.analyze("dba-login-verify-secure.xyz")
         assert result.is_phishing is True
         assert result.risk_score > 50
 
@@ -32,11 +32,11 @@ class TestPhishingDetector:
         assert result.risk_score > 20
 
     def test_brand_impersonation(self):
-        result = self.detector.analyze("nbk-secure-login.com")
+        result = self.detector.analyze("dba-secure-login.com")
         assert "brand_impersonation" in result.categories or result.risk_score > 30
 
     def test_idn_detection(self):
-        result = self.detector.analyze("xn--nbk-fma.com")
+        result = self.detector.analyze("xn--dba-fma.com")
         assert any(i["type"] == "punycode_idn" for i in result.indicators)
 
     def test_long_domain(self):
@@ -56,12 +56,12 @@ class TestDomainAnalyzer:
         self.analyzer = DomainAnalyzer(DomainAnalysisConfig())
 
     def test_typosquatting(self):
-        results = self.analyzer.analyze("nbk.xyz")
-        # Should detect TLD swap for nbk.com
+        results = self.analyzer.analyze("dba.xyz")
+        # Should detect TLD swap for dba.example
         assert len(results) > 0
 
     def test_exact_match_ignored(self):
-        results = self.analyzer.analyze("nbk.com")
+        results = self.analyzer.analyze("dba.example")
         # Exact match should be ignored
         assert len(results) == 0
 
@@ -70,15 +70,15 @@ class TestDomainAnalyzer:
         assert dist == 3
 
     def test_bitsquat(self):
-        assert self.analyzer._check_bitsquat("nbk", "nbl") is False
-        # 'k' (0x6B) and 'j' (0x6A) differ by 1 bit
-        assert self.analyzer._check_bitsquat("nbj", "nbk") is True
+        assert self.analyzer._check_bitsquat("dba", "dbb") is False
+        # 'a' (0x61) and 'q' (0x71) differ by 1 bit
+        assert self.analyzer._check_bitsquat("dbq", "dba") is True
 
     def test_permutation_generation(self):
-        perms = self.analyzer.generate_permutations("nbk.com")
+        perms = self.analyzer.generate_permutations("dba.example")
         assert len(perms) > 10
-        assert "bk" in perms  # character omission
-        assert "bnk" in perms  # character swap
+        assert "ba" in perms  # character omission
+        assert "bda" in perms  # character swap
 
 
 class TestBrandMonitor:
@@ -90,16 +90,16 @@ class TestBrandMonitor:
         self.monitor = BrandMonitor()
 
     def test_brand_detection(self):
-        alerts = self.monitor.check_domain("nbk-secure-login.com")
+        alerts = self.monitor.check_domain("dba-secure-login.com")
         assert len(alerts) > 0
-        assert alerts[0].brand_name == "National Bank of Kuwait (NBK)"
+        assert alerts[0].brand_name == "Demo Bank A"
 
     def test_legitimate_domain_ignored(self):
         alerts = self.monitor.check_domain("example.com")
         assert len(alerts) == 0
 
     def test_stats(self):
-        self.monitor.check_domain("nbk-phish.com")
+        self.monitor.check_domain("dba-phish.com")
         stats = self.monitor.get_stats()
         assert stats["total_alerts"] > 0
 

@@ -78,11 +78,11 @@ def make_alert(**overrides) -> Alert:
     """Return a representative high-severity phishing alert."""
     fields = dict(
         title="Phishing domain detected",
-        message="Lookalike of nbk.com registered",
+        message="Lookalike of dba.example registered",
         severity="high",
-        domain="nbk-secure-login.com",
+        domain="dba-secure-login.com",
         alert_type="phishing_domain",
-        details={"score": 87, "brand": "NBK"},
+        details={"score": 87, "brand": "DBA"},
         timestamp="2026-01-02T03:04:05+00:00",
     )
     fields.update(overrides)
@@ -140,8 +140,8 @@ class TestSeverity:
         assert alert.severity_rank == 4
         data = alert.to_dict()
         assert data["severity"] == "critical"
-        assert data["domain"] == "nbk-secure-login.com"
-        assert data["details"] == {"score": 87, "brand": "NBK"}
+        assert data["domain"] == "dba-secure-login.com"
+        assert data["details"] == {"score": 87, "brand": "DBA"}
         assert data["timestamp"] == "2026-01-02T03:04:05+00:00"
         assert Alert("t", "m", "low", "d", "x", {}).timestamp  # auto-filled
 
@@ -164,7 +164,7 @@ class TestAlertThrottle:
         assert throttle.should_send(make_alert()) is False
         assert throttle.suppressed == 1
         # Domain matching is case-insensitive; alert_type is part of the key.
-        assert throttle.should_send(make_alert(domain="NBK-SECURE-LOGIN.COM")) is False
+        assert throttle.should_send(make_alert(domain="DBA-SECURE-LOGIN.COM")) is False
         assert throttle.should_send(make_alert(alert_type="typosquat")) is True
         assert throttle.suppressed == 2
 
@@ -176,7 +176,7 @@ class TestAlertThrottle:
         assert throttle.should_send(make_alert()) is True
         clock.advance(59)
         assert throttle.should_send(make_alert()) is False
-        assert throttle.key_for(make_alert()) == ("nbk-secure-login.com", "phishing_domain")
+        assert throttle.key_for(make_alert()) == ("dba-secure-login.com", "phishing_domain")
 
     def test_purge_drops_expired_then_oldest(self):
         clock = FakeClock()

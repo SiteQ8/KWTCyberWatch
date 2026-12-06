@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The built-in commercial brand profiles, keywords, examples, tests and screenshots now use fictional demo brands (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) on `.example` domains. The Kuwait government services stay. Add your own brands in `config.yaml`.
+- The attack register (`feed/kuwait-attacks.json`) now holds fictional sample entries and its scheduled refresh is off. The CT relay feed drops any row that names a real company before publishing (`scripts/brand_scrub.py`). The console, the attack register and the README label the sample data.
+
 ### Security
 - **Placeholder credentials are no longer honoured.** The API used to start with the admin login `admin` / `admin`, the analyst login `analyst` / `analyst` and the token signing key `change-me-in-production`, and only logged a warning, so a deployment left on its defaults accepted a public password and tokens anyone could forge. Now an account whose password is empty or a published placeholder cannot sign in, and a missing or placeholder signing key is replaced by a random key that lasts for one process. `config.yaml` and `docker-compose.yml` ship with no credentials. Set `KCW_ADMIN_PASSWORD`, `KCW_ANALYST_PASSWORD` and `KCW_API_SECRET` to enable the logins and keep tokens across restarts.
 - The relay workflow passes its manual `seconds` input through an environment variable instead of expanding it inside the shell command.
@@ -62,7 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are therefore covered alongside classic RFC 6962 logs; the feed table labels each kind.
 - **Deep match**: the live feed now runs the brand engine on every certificate hostname, not
   only keyword hits, using a cheap skeleton prefilter (edit distance ≤ 1 or label containment)
-  before the full monitor. Catches homoglyphs (`nbк.com`) and typos (`burgan-bnk.com`) that
+  before the full monitor. Catches homoglyphs (`dbа.com`) and typos (`demoexchnge.com`) that
   contain no keyword. Toggle under Settings → Engine & feed.
 - **Custom detection rules**: regular expressions with a severity, managed under Settings,
   tested inline, applied to every feed hostname and every scan. Matches raise `custom_rule`
@@ -92,8 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   DNS-over-HTTPS (Google, Cloudflare fallback), records live ones as sightings and raises alerts.
   Toggle and "Sweep now" on the Sightings page; interval under Settings.
 - **Expanded Kuwait keyword set** (84 keywords): `kuwait`, `kuwaiti`, `kw`, `kwt`, `kwi`, `q8`,
-  `kuw`, Arabic `الكويت` / `الوطني` / `بيتك`, bank, payment (`knet`, `kpay`, `q8pay` …), telecom
-  (`zain-kw`, `stckw` …), government (`moi-kw`, `paci-kw`, `sahel`, `civilid`, `egov-kw` …),
+  `kuw`, Arabic `الكويت`, bank, payment (`q8pay` …), telecom
+  (`dta`, `dtb` …), government (`moi-kw`, `paci-kw`, `sahel`, `civilid`, `egov-kw` …),
   aviation, energy and commerce identifiers. Existing browser workspaces merge the new defaults
   automatically; Arabic keywords match the Unicode form of IDN hostnames.
 - DNS-over-HTTPS falls back to Cloudflare when Google's resolver is unreachable.
@@ -151,12 +155,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   platforms treated as suffixes (`web.app`, `github.io`, `pages.dev` ...), punycode decoding,
   Unicode script detection, confusable-character skeletons, leetspeak folding and Arabic
   normalisation.
-- **IDN homograph & mixed-script detection** (`nbк.com` → NBK) across the detector, analyzer
+- **IDN homograph & mixed-script detection** (`dbа.com` → DBA) across the detector, analyzer
   and brand monitor.
-- **Arabic language support**: Arabic brand keywords (الوطني, بيتك, كي نت ...) and Arabic lure
+- **Arabic language support**: Arabic brand keywords and Arabic lure
   words (تحديث, تفعيل, بطاقة ...) are detected inside IDN domains.
-- **26 Kuwait brand profiles** (previously 10) including KNET, ABK, KIB, AUB, Al-Tijari, stc,
-  PACI, MOH, MOE, Kuwait Airways, Jazeera Airways, KNPC, KPC, Boursa Kuwait and Talabat, with
+- **26 brand profiles** (previously 10) covering banks, payments, telecoms, government
+  services (PACI, MOH, MOE), airlines, energy, the stock exchange and delivery, with
   aliases, Arabic keywords and priorities. Custom profiles can be added via `brands:` in
   `config.yaml`.
 - **Proactive typosquat watcher** (`main.py watch-squats`, `/api/v1/squats/*`): generates
@@ -204,9 +208,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Detection is performed on the registrable label instead of the first label, so
-  `login.nbk.com.kw` and `nbk.com.verify-login.tk` are interpreted correctly.
-- Typosquat thresholds scale with brand length: `nbk.com` is no longer reported as a typo of
-  `kfh.com`, and single-bit "bitsquats" of three-letter brands (`nbc.com`, `abc.com`) require
+  `login.paci.gov.kw` and `dba.com.verify-login.tk` are interpreted correctly.
+- Typosquat thresholds scale with brand length: `dba.example` is no longer reported as a typo of
+  `cbk.gov.kw`, and single-bit "bitsquats" of three-letter brands (`dbq.com`, `abc.com`) require
   contextual signals.
 - Brand alerts now carry a numeric risk score, a per-(brand, domain) de-duplication window and
   deterministic descriptions; the strongest match per brand wins and weaker matches against
@@ -258,7 +262,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Subdomain abuse detection
   - Domain permutation generator
 - **Brand Protection Monitor**
-  - Pre-configured Kuwait brand profiles (NBK, KFH, CBK, Burgan, Gulf Bank, Boubyan, Warba, Zain, eGov, MOI)
+  - Pre-configured brand profiles (ten banks, telecoms and government services including CBK, eGov and MOI)
   - Real-time brand alert generation
   - Alert lifecycle management
 - **Notification System**

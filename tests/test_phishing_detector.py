@@ -29,7 +29,7 @@ class TestCleanAndLegit:
         assert v.is_phishing is False
         assert v.parsed["registrable"]
 
-    @pytest.mark.parametrize("domain", ["nbk.com", "login.nbk.com", "www.kfh.com.kw", "e.gov.kw"])
+    @pytest.mark.parametrize("domain", ["dba.example", "login.dba.example", "www.dbb.example", "e.gov.kw"])
     def test_protected_brand_domains_are_clean(self, detector, domain):
         v = detector.analyze(domain)
         assert v.risk_score == 0 and v.risk_level == "clean"
@@ -37,15 +37,15 @@ class TestCleanAndLegit:
 
     def test_allowlist_from_config_and_argument(self):
         settings = Settings()
-        settings.domain_analysis.allowlist = ["nbk-login.com"]
-        d = PhishingDetector(settings, allowlist=["kfh-login.com"])
-        assert "allowlisted" in types(d.analyze("www.nbk-login.com"))
-        assert "allowlisted" in types(d.analyze("kfh-login.com"))
+        settings.domain_analysis.allowlist = ["dba-login.com"]
+        d = PhishingDetector(settings, allowlist=["dbb-login.com"])
+        assert "allowlisted" in types(d.analyze("www.dba-login.com"))
+        assert "allowlisted" in types(d.analyze("dbb-login.com"))
 
     def test_false_positive_override(self, detector):
-        assert detector.analyze("nbk-login.com").is_phishing
-        detector.mark_false_positive("nbk-login.com")
-        v = detector.analyze("nbk-login.com")
+        assert detector.analyze("dba-login.com").is_phishing
+        detector.mark_false_positive("dba-login.com")
+        v = detector.analyze("dba-login.com")
         assert v.risk_score == 0 and "false_positive_override" in types(v)
 
     def test_empty_input(self, detector):
@@ -63,44 +63,44 @@ class TestLayers:
         assert [i["weight"] for i in sub.indicators if i["type"] == "phishing_keyword"] == [8.0]
 
     def test_brand_combo_is_phishing(self, detector):
-        v = detector.analyze("nbk-login-verify-secure.xyz")
+        v = detector.analyze("dba-login-verify-secure.xyz")
         assert v.is_phishing and v.risk_score > 50
         assert "brand_impersonation" in v.categories
-        assert v.matched_brands[0] == "NBK"
+        assert v.matched_brands[0] == "DBA"
         assert "brand_combo" in types(v)
 
     def test_homograph_is_critical(self, detector):
-        v = detector.analyze("nbк.com")
+        v = detector.analyze("dbа.com")
         assert "idn_homograph" in types(v)
         assert "mixed_script" in types(v)
         assert "punycode_idn" in types(v)
         assert v.risk_level in ("high", "critical")
-        assert v.parsed["unicode_hostname"] == "nbк.com"
+        assert v.parsed["unicode_hostname"] == "dbа.com"
 
     def test_legacy_punycode_indicator(self, detector):
-        v = detector.analyze("xn--nbk-fma.com")
+        v = detector.analyze("xn--dba-fma.com")
         assert any(i["type"] == "punycode_idn" for i in v.indicators)
 
     def test_arabic_lure_and_brand(self, detector):
-        v = detector.analyze("بيتك-تحديث.com")
+        v = detector.analyze("البنك-التجريبي-ب-تحديث.com")
         kinds = types(v)
         assert "arabic_brand_keyword" in kinds
         assert "arabic_lure_keyword" in kinds
-        assert "KFH" in v.matched_brands
+        assert "DBB" in v.matched_brands
         assert v.is_phishing
 
     def test_leet_brand(self, detector):
-        v = detector.analyze("nbk0nline.com")
-        assert v.matched_brands[0] == "NBK"
+        v = detector.analyze("dba0nline.com")
+        assert v.matched_brands[0] == "DBA"
         assert v.risk_score >= 25
 
     def test_typosquat_and_weak_typo_needs_context(self, detector):
-        assert "brand_typosquat" in types(detector.analyze("bourgan.com"))
-        assert "brand_typosquat" not in types(detector.analyze("nbc.com"))
-        assert types(detector.analyze("nbc-kuwait-login.top")) & {"brand_typosquat", "brand_combo"}
+        assert "brand_typosquat" in types(detector.analyze("demoexchnge.com"))
+        assert "brand_typosquat" not in types(detector.analyze("dbq.com"))
+        assert types(detector.analyze("dbq-kuwait-login.top")) & {"brand_typosquat", "brand_combo"}
 
     def test_brand_in_subdomain(self, detector):
-        v = detector.analyze("nbk.com.verify-account.tk")
+        v = detector.analyze("dba.example.verify-account.tk")
         assert "brand_in_subdomain" in types(v)
         assert "subdomain_abuse" in v.categories
         assert v.risk_level == "critical"
@@ -109,7 +109,7 @@ class TestLayers:
         plain = detector.analyze("kuwait-bank.tk")
         assert plain.risk_score > 20
         assert "high_risk_tld" in types(plain)
-        brand = detector.analyze("nbk-login.tk")
+        brand = detector.analyze("dba-login.tk")
         assert "brand_on_risky_tld" in types(brand)
         assert brand.risk_score > plain.risk_score
         assert "medium_risk_tld" in types(detector.analyze("random-shop.xyz"))
@@ -141,7 +141,7 @@ class TestLayers:
         assert "high_entropy" not in types(detector.analyze("aaaaaaaaaaaa.com"))
 
     def test_free_hosting(self, detector):
-        v = detector.analyze("nbk-secure-login.web.app")
+        v = detector.analyze("dba-secure-login.web.app")
         assert "free_hosting_platform" in types(v)
         assert v.parsed["hosting_platform"] == "web.app"
         assert v.risk_level == "critical"
@@ -152,9 +152,9 @@ class TestLayers:
         assert v.parsed["is_ip"] is True
 
     def test_certificate_context(self, detector):
-        base = detector.analyze("nbk-login.com")
+        base = detector.analyze("dba-login.com")
         ctx = detector.analyze(
-            "nbk-login.com", {"issuer": "C=US, O=Let's Encrypt, CN=R3", "is_wildcard": True}
+            "dba-login.com", {"issuer": "C=US, O=Let's Encrypt, CN=R3", "is_wildcard": True}
         )
         assert ctx.risk_score > base.risk_score
         assert {"free_certificate", "wildcard_certificate"} <= types(ctx)
@@ -165,29 +165,29 @@ class TestLayers:
         assert v.is_phishing
 
     def test_second_brand_adds_little(self, detector):
-        v = detector.analyze("cbk-nbk-login.com")
+        v = detector.analyze("cbk-dba-login.com")
         assert len(v.matched_brands) >= 2
         assert v.risk_score <= 100
 
 
 class TestVerdict:
     def test_to_dict_serializable(self, detector):
-        v = detector.analyze("nbk-login.xyz")
+        v = detector.analyze("dba-login.xyz")
         data = json.loads(json.dumps(v.to_dict()))
         assert data["risk_level"] in ("high", "critical")
         assert data["explanation"].startswith(data["risk_level"].upper())
         assert data["parsed"]["suffix"] == "xyz"
-        assert "NBK" in data["recommendation"]
+        assert "DBA" in data["recommendation"]
 
     def test_score_capped_and_levels(self, detector):
-        v = detector.analyze("nbk-login-verify-secure-update-account-otp.tk")
+        v = detector.analyze("dba-login-verify-secure-update-account-otp.tk")
         assert v.risk_score <= 100 and v.risk_level == "critical"
         assert v.confidence <= 0.99
         assert detector._score_to_level(75) == "high"
         assert detector._score_to_level(45) == "medium"
 
     def test_detection_count_and_many(self, detector):
-        verdicts = detector.analyze_many(["nbk.com", "nbk-login.com"])
+        verdicts = detector.analyze_many(["dba.example", "dba-login.com"])
         assert len(verdicts) == 2
         assert detector.detection_count == 2
 

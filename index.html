@@ -135,7 +135,7 @@ footer a{color:var(--dim)}
         <p class="big" id="reg-big">Attack claims against Kuwaiti organisations</p>
         <p class="say" id="reg-say">Public ransomware listings, leak sales and breach claims, gathered from public trackers and press for awareness. Every entry is an allegation, not a confirmed incident.</p>
         <p class="more"><a href="attacks.html">Open the full register</a></p>
-        <p class="note">Updates itself several times a day. Wrong or fake entry? Write to <a href="mailto:site@hotmail.com">site@hotmail.com</a>.</p>
+        <p class="note"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
       </div>
       <ol id="reg-list"><li><time></time><span style="color:var(--muted)">Loading the register.</span></li></ol>
     </div>
@@ -147,7 +147,7 @@ footer a{color:var(--dim)}
     <div class="grid">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg></div><h3>Direct CT log tailing</h3><p>Reads RFC 6962 and Static CT API logs itself, parses every DER certificate with a built-in reader and scores each hostname as it is logged.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div><h3>Typosquat Hunter &amp; Watchtower</h3><p>Generates typos, homoglyphs, leet, combo-squats and TLD swaps for any brand, resolves them over DNS-over-HTTPS and sweeps protected brands on a schedule.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4a4 4 0 0 0-4 4v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5h1a3 3 0 0 0 3 2 3 3 0 0 0 3-2h1a3 3 0 0 0 2-5 3 3 0 0 0-2-5V8a4 4 0 0 0-4-4z"/></svg></div><h3>IDN &amp; Arabic aware engine</h3><p>Detects Cyrillic homoglyphs such as nbк.com, mixed scripts and Arabic lures like بيتك-تحديث, with a character inspector and a look-alike diff for every verdict.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4a4 4 0 0 0-4 4v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5h1a3 3 0 0 0 3 2 3 3 0 0 0 3-2h1a3 3 0 0 0 2-5 3 3 0 0 0-2-5V8a4 4 0 0 0-4-4z"/></svg></div><h3>IDN &amp; Arabic aware engine</h3><p>Detects Cyrillic homoglyphs such as nbк.com, mixed scripts and Arabic lures like البنك-التجريبي-ب-تحديث, with a character inspector and a look-alike diff for every verdict.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m12 3 9.5 16.5H2.5z"/><path d="M12 10v4M12 17.5v.5"/></svg></div><h3>Alert lifecycle</h3><p>Open → investigating → resolved / false positive, notes, assignee, timeline, bulk triage, one-click allowlisting, consolidated per domain.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></div><h3>Custom detection rules</h3><p>Regular-expression rules with severity, tested inline and applied to every certificate and scan. Deep match runs the brand engine on every hostname, keyword or not.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Real enrichment</h3><p>DNS-over-HTTPS (Google, Cloudflare fallback), crt.sh certificate history, RDAP registration age and URLhaus reputation, fetched directly from the browser.</p></div>
@@ -161,7 +161,7 @@ footer a{color:var(--dim)}
     <p class="sub">Three sources feed one engine. Everything is computed locally, so the console behaves the same on GitHub Pages and on an air-gapped analyst laptop.</p>
     <div class="steps">
       <div class="step"><h3>Discover</h3><p>Certificates arrive from the CT logs you tail directly; look-alikes come from the Typosquat Hunter and the scheduled Watchtower sweep; anything else you paste into the scanner or the bulk scanner.</p></div>
-      <div class="step"><h3>Detect</h3><p>The engine parses the registrable domain, folds confusables and leetspeak, checks 26 Kuwaiti brand profiles and 84 keywords, scores lures, risky TLDs, entropy and hosting platforms, then applies your custom rules.</p></div>
+      <div class="step"><h3>Detect</h3><p>The engine parses the registrable domain, folds confusables and leetspeak, checks 25 brand profiles (fictional demo brands plus the Kuwait government services) and the watch keywords, scores lures, risky TLDs, entropy and hosting platforms, then applies your custom rules.</p></div>
       <div class="step"><h3>Triage</h3><p>Alerts are enriched with DNS and registration age, consolidated per domain, and worked in a drawer with evidence, diff, notes and timeline. Export STIX or a report when you hand off.</p></div>
     </div>
   </section>
@@ -173,7 +173,7 @@ footer a{color:var(--dim)}
       <figure><img src="docs/screenshots/03-certstream.png" alt="Certificate Transparency live feed" loading="lazy"><figcaption>Certificate Transparency live feed with per-log coverage</figcaption></figure>
       <figure><img src="docs/screenshots/04-scanner.png" alt="Domain scanner verdict" loading="lazy"><figcaption>Domain scanner: risk gauge, indicators, look-alike diff</figcaption></figure>
       <figure><img src="docs/screenshots/06-alerts.png" alt="Alerts triage" loading="lazy"><figcaption>Alert triage with bulk actions and STIX export</figcaption></figure>
-      <figure><img src="docs/screenshots/05-brands.png" alt="Brand monitor" loading="lazy"><figcaption>26 protected Kuwaiti brands with Arabic aliases</figcaption></figure>
+      <figure><img src="docs/screenshots/05-brands.png" alt="Brand monitor" loading="lazy"><figcaption>Fictional demo brands and Kuwait government services with Arabic aliases</figcaption></figure>
     </div>
   </section>
 
@@ -186,7 +186,7 @@ git clone https://github.com/SiteQ8/KWTCyberWatch.git
 cd KWTCyberWatch &amp;&amp; pip install -r requirements.txt
 
 <span class="c"># scan a domain</span>
-python main.py scan nbk-secure-login.xyz
+python main.py scan dba-secure-login.xyz
 
 <span class="c"># tail CT logs directly (no third party)</span>
 python main.py monitor

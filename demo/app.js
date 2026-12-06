@@ -458,12 +458,12 @@
   // CertStream live feed
   // ------------------------------------------------------------------ //
   const REPLAY_SAMPLE = [
-    ["nbk-online-banking.xyz", "www.nbk-online-banking.xyz"], ["*.kuwait-visa-services.com", "kuwait-visa-services.com"],
-    ["kfh-rewards-portal.top"], ["q8-telecom-offer.club"], ["kwt-government-portal.online"], ["zain-kw-promo.xyz"],
-    ["nbk-verify-identity.ga"], ["*.kw-shopping-deals.site"], ["cbk-gov-kw-auth.tk"], ["kuwait-airways-booking.buzz"],
-    ["e-gov-kw-renewal.icu"], ["burgan-bank-login.ml"], ["moi-kw-traffic-fines.online"], ["kfh-mobile-update.cf"],
-    ["warba-bank-secure.tk"], ["ooredoo-kw-offer.top"], ["paci-kw-civil-id.club"], ["nbk-credit-card-apply.xyz"],
-    ["xn--nb-3lc.com"], ["knetpay-kw.info"],
+    ["dba-online-banking.xyz", "www.dba-online-banking.xyz"], ["*.kuwait-visa-services.com", "kuwait-visa-services.com"],
+    ["dbb-rewards-portal.top"], ["q8-telecom-offer.club"], ["kwt-government-portal.online"], ["dta-kw-promo.xyz"],
+    ["dba-verify-identity.ga"], ["*.kw-shopping-deals.site"], ["cbk-gov-kw-auth.tk"], ["daa-booking.buzz"],
+    ["e-gov-kw-renewal.icu"], ["dbd-bank-login.ml"], ["moi-kw-traffic-fines.online"], ["dbb-mobile-update.cf"],
+    ["dbg-bank-secure.tk"], ["dtb-kw-offer.top"], ["paci-kw-civil-id.club"], ["dba-credit-card-apply.xyz"],
+    ["xn--db-8kc.com"], ["democardswitchpay-kw.info"],
   ];
   const feed = {
     ws: null, state: "idle", keywords: [], running: true, stats: { total: 0, matched: 0, high: 0, keywordHits: {}, lastRates: [], startedAt: null },
@@ -760,7 +760,7 @@
   // ------------------------------------------------------------------ //
   let BULK = [];
   function updateBulkCount() { const n = $("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean).length; setText("bulkCount", n + " domain" + (n === 1 ? "" : "s")); }
-  function loadBulkSample() { $("bulkInput").value = ["nbk-secure-login.xyz", "kfh-verify.top", "zain-rewards.club", "knetpay.info", "moi-kw-fines.online", "nbк.com", "google.com", "login.nbk.com", "kibana.io", "paci-civilid.com"].join("\n"); updateBulkCount(); }
+  function loadBulkSample() { $("bulkInput").value = ["dba-secure-login.xyz", "dbb-verify.top", "dta-rewards.club", "democardswitchpay.info", "moi-kw-fines.online", "dbа.com", "google.com", "login.dba.example", "kibana.io", "paci-civilid.com"].join("\n"); updateBulkCount(); }
   function clearBulk() { $("bulkInput").value = ""; updateBulkCount(); }
   async function runBulkScan() {
     const lines = Array.from(new Set($("bulkInput").value.split("\n").map((l) => l.trim().toLowerCase()).filter(Boolean)));

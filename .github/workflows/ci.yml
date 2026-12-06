@@ -38,7 +38,7 @@ jobs:
       - name: CLI smoke test
         run: |
           python main.py version
-          python main.py --no-banner scan nbk-login-verify.xyz --json --no-persist | python -c "import json,sys; d=json.load(sys.stdin); assert d['phishing']['is_phishing'], d"
+          python main.py --no-banner scan dba-login-verify.xyz --json --no-persist | python -c "import json,sys; d=json.load(sys.stdin); assert d['phishing']['is_phishing'], d"
           python main.py --no-banner config --json > /dev/null
 
       - name: Upload coverage

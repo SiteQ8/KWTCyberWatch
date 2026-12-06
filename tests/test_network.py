@@ -5,7 +5,7 @@ from src.utils import network
 
 RDAP_DOC = {
     "handle": "123",
-    "ldhName": "NBK-LOGIN.COM",
+    "ldhName": "DBA-LOGIN.COM",
     "status": ["client transfer prohibited"],
     "nameservers": [{"ldhName": "NS1.EXAMPLE.NET"}, {"ldhName": "ns2.example.net"}],
     "secureDNS": {"delegationSigned": False},
@@ -66,8 +66,8 @@ def test_parse_rdap():
 
 def test_rdap_lookup_uses_registrable_domain():
     session = FakeSession(FakeResponse(200, RDAP_DOC))
-    info = network.rdap_lookup("https://login.nbk-login.com/x", session=session)
-    assert session.calls[0][0] == "https://rdap.org/domain/nbk-login.com"
+    info = network.rdap_lookup("https://login.dba-login.com/x", session=session)
+    assert session.calls[0][0] == "https://rdap.org/domain/dba-login.com"
     assert info["registered"] is True and info["registrar"] == "Cheap Registrar LLC"
 
 
@@ -83,7 +83,7 @@ def test_rdap_lookup_not_found_and_errors():
 
 def test_enrich_domain_with_injected_lookups():
     result = network.enrich_domain(
-        "NBK-login.com",
+        "DBA-login.com",
         whois=True,
         lookups={
             "dns": lambda d: {"A": ["1.2.3.4"], "AAAA": []},
@@ -92,7 +92,7 @@ def test_enrich_domain_with_injected_lookups():
             "whois": lambda d: None,
         },
     )
-    assert result["domain"] == "nbk-login.com"
+    assert result["domain"] == "dba-login.com"
     assert result["dns"]["A"] == ["1.2.3.4"]
     assert result["resolves"] is True
     assert result["rdap"]["registrar"] == "R"
@@ -108,16 +108,16 @@ def test_enrich_domain_disabled_steps():
 
 def test_normalise_cert():
     cert = {
-        "subject": ((("commonName", "nbk-login.com"),),),
+        "subject": ((("commonName", "dba-login.com"),),),
         "issuer": ((("organizationName", "Let's Encrypt"),),),
         "serialNumber": "AB",
         "notBefore": "Jan 1 00:00:00 2026 GMT",
         "notAfter": "Apr 1 00:00:00 2026 GMT",
-        "subjectAltName": (("DNS", "nbk-login.com"), ("DNS", "www.nbk-login.com")),
+        "subjectAltName": (("DNS", "dba-login.com"), ("DNS", "www.dba-login.com")),
     }
     info = network._normalise_cert(cert)
     assert info["issuer"]["organizationName"] == "Let's Encrypt"
-    assert info["san"] == ["nbk-login.com", "www.nbk-login.com"]
+    assert info["san"] == ["dba-login.com", "www.dba-login.com"]
 
 
 def test_dns_resolve_handles_failures(monkeypatch):

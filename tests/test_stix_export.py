@@ -30,18 +30,18 @@ STIX_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$")
 
 SAMPLE_RECORDS = [
     {
-        "domain": "NBK-Secure-Login.com",
+        "domain": "DBA-Secure-Login.com",
         "risk_score": 92.4,
         "categories": ["brand_impersonation", "suspicious_keywords"],
         "first_seen": "2026-09-01T08:00:00Z",
         "last_seen": "2026-09-20T09:15:30.250Z",
         "source": "certstream",
-        "brand": "National Bank of Kuwait (NBK)",
+        "brand": "Demo Bank A",
         "alert_type": "domain_squat",
-        "matched_keywords": ["nbk", "login", "secure"],
+        "matched_keywords": ["dba", "login", "secure"],
     },
     {
-        "domain": "kfh-verify.xyz",
+        "domain": "dbb-verify.xyz",
         "risk_score": 35,
         "categories": ["high_risk_tld"],
         "source": "scan",
@@ -179,11 +179,11 @@ class TestIndicatorFields:
 
     def test_full_indicator_fields(self):
         ind = _single_indicator(SAMPLE_RECORDS[0])
-        domain = "nbk-secure-login.com"
+        domain = "dba-secure-login.com"
         assert ind["type"] == "indicator"
         assert ind["spec_version"] == "2.1"
         assert ind["id"] == "indicator--" + str(uuid.uuid5(KCW_NAMESPACE, f"indicator:{domain}"))
-        assert ind["name"] == f"Brand impersonation of National Bank of Kuwait (NBK): {domain}"
+        assert ind["name"] == f"Brand impersonation of Demo Bank A: {domain}"
         assert ind["pattern"] == f"[domain-name:value = '{domain}']"
         assert ind["pattern_type"] == "stix"
         assert ind["pattern_version"] == "2.1"
@@ -196,9 +196,9 @@ class TestIndicatorFields:
         assert ind["x_kwtcyberwatch_risk_score"] == pytest.approx(92.4)
         assert isinstance(ind["x_kwtcyberwatch_risk_score"], float)
         assert ind["x_kwtcyberwatch_risk_level"] == "critical"
-        assert ind["x_kwtcyberwatch_brand"] == "National Bank of Kuwait (NBK)"
+        assert ind["x_kwtcyberwatch_brand"] == "Demo Bank A"
         assert ind["x_kwtcyberwatch_alert_type"] == "domain_squat"
-        assert ind["x_kwtcyberwatch_matched_keywords"] == ["nbk", "login", "secure"]
+        assert ind["x_kwtcyberwatch_matched_keywords"] == ["dba", "login", "secure"]
         assert ind["description"]
 
     def test_labels_content(self):

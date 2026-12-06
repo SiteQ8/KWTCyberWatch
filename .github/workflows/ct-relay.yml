@@ -2,7 +2,8 @@ name: CT relay feed
 
 # Tails public Certificate Transparency logs with the project's own tailer and
 # publishes the Kuwait matches to demo/feed/ so the GitHub Pages console can load
-# them from its own origin. Runs for ~25 minutes every 30 minutes.
+# them from its own origin. Runs for ~25 minutes every 30 minutes. Rows that name a
+# real company are dropped before publishing (scripts/brand_scrub.py).
 
 on:
   schedule:

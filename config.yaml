@@ -21,27 +21,24 @@ certstream:
     - q8
     - kuw
     - الكويت
-    - nbk
-    - watani
-    - kfh
-    - baitak
+    # fictional demo brands below: replace them with your own
+    - dba
+    - demobanka
+    - dbb
+    - demobankb
     - cbk
-    - tijari
-    - burgan
-    - gulf-bank
-    - gulfbank
-    - warba
-    - boubyan
-    - ahli-united
-    - ahliunited
-    - knet
-    - knetpay
-    - kpay
+    - dbc
+    - dbd
+    - dbe
+    - dbf
+    - dbg
+    - democardswitch
+    - dcspay
     - q8pay
     - kuwaitpay
-    - zain-kw
-    - ooredoo-kw
-    - stc-kw
+    - demotela
+    - demotelb
+    - demotelc
     - moi-kw
     - mofa-kw
     - paci-kw
@@ -51,8 +48,8 @@ certstream:
     - mosal-kw
     - sahel
     - civilid
-    - kuwaitairways
-    - talabat
+    - demoaira
+    - demodelivery
   retry_delay: 5
   max_delay: 300
   log_file: "data/certstream_domains.log"
@@ -70,32 +67,32 @@ domain_analysis:
   allowlist: []                # domains (and their subdomains) that are never reported
   max_permutations: 2000
   protected_brands:
-    - nbk.com
-    - kfh.com
+    - dba.example              # fictional demo brands: replace them with your own
+    - dbb.example
     - cbk.gov.kw
-    - cbk.com
-    - burgan.com
-    - e-gulfbank.com
-    - bankboubyan.com
-    - warbabank.com
-    - eahli.com
-    - kib.com.kw
-    - ahliunited.com.kw
-    - knet.com.kw
+    - dbc.example
+    - dbd.example
+    - dbe.example
+    - dbf.example
+    - dbg.example
+    - dbh.example
+    - dbi.example
+    - democardswitch.example
     - e.gov.kw
     - moi.gov.kw
     - paci.gov.kw
     - moh.gov.kw
-    - kw.zain.com
-    - ooredoo.com.kw
-    - stc.com.kw
-    - kuwaitairways.com
-    - jazeeraairways.com
-    - knpc.com
-    - kpc.com.kw
-    - boursakuwait.com.kw
+    - dta.example
+    - dtb.example
+    - dtc.example
+    - daa.example
+    - dab.example
+    - dea.example
+    - deb.example
+    - demoexchange.example
 
-# Extra brand profiles merged with the 26 built-in Kuwait profiles.
+# Extra brand profiles merged with the 25 built-in profiles (fictional demo brands plus
+# real Kuwait government services). Add your own brands here.
 # Set brands_replace_defaults: true to monitor only the brands listed here.
 brands: []
 #  - name: "My Bank"

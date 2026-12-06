@@ -4,7 +4,7 @@
     <strong>Kuwait Phishing Detection & Brand Protection Suite</strong>
   </p>
   <p align="center">
-    Open-source phishing detection and brand protection for Kuwait: live Certificate Transparency monitoring, IDN/Arabic-aware typosquat and brand-impersonation detection for 26 Kuwaiti banks, telecoms and government services, alert triage, threat-intel enrichment and a fully client-side analyst console you can run from GitHub Pages.
+    Open-source phishing detection and brand protection for Kuwait: live Certificate Transparency monitoring, IDN/Arabic-aware typosquat and brand-impersonation detection for the brands you configure (it ships with fictional demo brands plus the real Kuwait government services), alert triage, threat-intel enrichment and a fully client-side analyst console you can run from GitHub Pages.
   </p>
   <p align="center">
     <a href="#-features"><img src="https://img.shields.io/badge/version-2.5.0-00d4ff?style=flat-square" alt="Version"></a>
@@ -15,6 +15,20 @@
     <a href="https://github.com/SiteQ8/KWTCyberWatch/issues"><img src="https://img.shields.io/badge/issues-welcome-yellow?style=flat-square" alt="Issues"></a>
   </p>
 </p>
+
+---
+
+## Demo data
+
+Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.
+
+The samples are the built-in commercial brand profiles (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) with their `.example` domains, the example domains in this README, the CLI and the console (including the replay feed), the screenshots, and the attack register on `attacks.html` (`feed/kuwait-attacks.json`). The Kuwait government services in the profiles (CBK, eGov / Sahel, MOI, PACI, MOH, MOE) are real. What runs live: every scan uses the real engine, DNS, RDAP, crt.sh and URLhaus lookups query the real services, and the CT relay feed (`demo/feed/latest.json`) lists real hostnames from public Certificate Transparency logs, with any row that names a real company dropped before it is published. Add your own brands under `brands:` in `config.yaml` or in the console's Settings.
+
+### بيانات تجريبية
+
+بيانات تجريبية: النتائج المعروضة هنا عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، وكل العلامات التجارية والنطاقات والجهات الواردة فيها وهمية.
+
+تشمل العينات ملفات العلامات التجارية المضمّنة ونطاقات الأمثلة وبث الإعادة في الواجهة وسجل الهجمات، بينما الجهات الحكومية الكويتية في الملفات حقيقية، ويعمل الفحص والاستعلامات وبث سجلات الشفافية على بيانات حية بعد حذف أي سطر يذكر شركة حقيقية، ويمكنك إضافة علاماتك التجارية في `config.yaml` أو من إعدادات الواجهة.
 
 ---
 
@@ -38,18 +52,18 @@
 
 ## What's new in 2.2
 
-- **Real browser console**: the detection engine runs in JavaScript with parity tests against Python; the GitHub Pages demo streams the live CertStream feed, resolves typosquats over DNS-over-HTTPS and enriches with crt.sh, RDAP and URLhaus. No backend, no sample data.
+- **Real browser console**: the detection engine runs in JavaScript with parity tests against Python; the GitHub Pages demo streams the live CertStream feed, resolves typosquats over DNS-over-HTTPS and enriches with crt.sh, RDAP and URLhaus. No backend.
 
 ## What's new in 2.1
 
-- **Registrable-domain aware detection**: `login.nbk.com.kw`, `nbk.com.verify-login.tk` and `nbk-login.web.app` are all interpreted correctly thanks to a built-in public-suffix layer covering Kuwait, the GCC and free-hosting platforms.
-- **IDN homograph, mixed-script and Arabic support**: `nbк.com` (Cyrillic *k*) and `بيتك-تحديث.com` are detected; 26 Kuwaiti brands ship with Arabic keywords.
+- **Registrable-domain aware detection**: `login.paci.gov.kw`, `dba.com.verify-login.tk` and `dba-login.web.app` are all interpreted correctly thanks to a built-in public-suffix layer covering Kuwait, the GCC and free-hosting platforms.
+- **IDN homograph, mixed-script and Arabic support**: `dbа.com` (Cyrillic *a*) and `البنك-التجريبي-ب-تحديث.com` are detected; every built-in profile ships with Arabic keywords.
 - **Proactive typosquat watcher**: permutations of every protected brand are resolved on a schedule; a look-alike that goes live raises an alert *before* a certificate is ever issued.
 - **Alert lifecycle**: persisted alerts with `open → investigating → resolved / false_positive`, assignees, notes, history and one-click allowlisting.
 - **Threat intel that works out of the box**: OpenPhish and URLhaus need no key; VirusTotal, URLScan, PhishTank and Google Safe Browsing plug in with one.
 - **SIEM-ready outputs**: STIX 2.1 bundles, CSV exports, Syslog/CEF and Microsoft Teams channels, Prometheus metrics.
 - **Hardened API**: signed bearer tokens, roles, API keys, rate limiting, OpenAPI docs.
-- **A real browser dashboard**: the full detection engine is ported to JavaScript (parity-tested against Python), so the [live console](https://kwtcyberwatch.3li.info/demo/) scans for real, tails Certificate Transparency logs directly, resolves typosquats over DNS-over-HTTPS and enriches with crt.sh, RDAP and URLhaus. No backend, no sample data, no third-party feed.
+- **A real browser dashboard**: the full detection engine is ported to JavaScript (parity-tested against Python), so the [live console](https://kwtcyberwatch.3li.info/demo/) scans for real, tails Certificate Transparency logs directly, resolves typosquats over DNS-over-HTTPS and enriches with crt.sh, RDAP and URLhaus. No backend, no third-party feed.
 - **400+ offline tests** and a green CI (lint + tests + Docker).
 
 ---
@@ -108,18 +122,18 @@
 ### Detection engine
 - **Domain parsing layer**: eTLD+1 extraction for `com.kw`, `gov.kw`, `edu.kw`, GCC/MENA and global second-level registries, plus 90+ free-hosting / tunnelling platforms (`web.app`, `github.io`, `pages.dev`, `ngrok-free.app`, `duckdns.org` …) that are both parsed as suffixes and flagged as an indicator.
 - **Phishing detector**: weighted layers for lure keywords (English and Arabic), brand impersonation, TLD risk tiers, structure (deep subdomains, hyphen/digit padding, embedded `-com`/`-gov` tokens, fake *ministry*/*gov* wording outside `gov.kw`), Shannon entropy, IDN/mixed-script analysis, free hosting and certificate context (free CA + wildcard). Every verdict explains itself (`explanation`, per-indicator weights, matched brands).
-- **Squatting analyzer**: typosquats (omission, transposition, repetition, insertion, keyboard, vowel swap, bitsquat), homoglyphs, leetspeak (`nbk0nline`), hyphenation (`k-net`), combo-squats (`knetpay`, `moi-fines`), TLD swaps and subdomain abuse. Edit-distance thresholds scale with brand length and short-brand matches require context, so `nbc.com`, `kibana.io`, `mohammed.com` and `pacific.com` stay clean.
-- **Permutation generator**: thousands of technique-tagged candidates per brand across configurable TLDs (`main.py permutations nbk.com --tlds com kw com.kw --resolve`).
+- **Squatting analyzer**: typosquats (omission, transposition, repetition, insertion, keyboard, vowel swap, bitsquat), homoglyphs, leetspeak (`dba0nline`), hyphenation (`demo-cardswitch`), combo-squats (`democardswitchpay`, `moi-fines`), TLD swaps and subdomain abuse. Edit-distance thresholds scale with brand length and short-brand matches require context, so `dbase.com`, `debate.com`, `mohammed.com` and `pacific.com` stay clean.
+- **Permutation generator**: thousands of technique-tagged candidates per brand across configurable TLDs (`main.py permutations dba.example --tlds com kw com.kw --resolve`).
 
 ### Brand protection
-- **26 built-in Kuwait profiles** with aliases, Arabic keywords, industry and priority:
+- **25 built-in profiles** with aliases, Arabic keywords, industry and priority. The commercial ones are fictional demo brands (see [Demo data](#demo-data)); replace them with your own:
 
   | Sector | Brands |
   |---|---|
-  | Banking & payments | NBK, KFH, CBK (central bank), Al-Tijari (CBK), Burgan, Gulf Bank, Boubyan, Warba, ABK, KIB, Ahli United, **KNET / KPay** |
-  | Telecom | Zain, Ooredoo, stc |
-  | Government | eGov / Sahel, MOI, PACI (Civil ID), MOH, MOE |
-  | Aviation, energy, markets, e-commerce | Kuwait Airways, Jazeera Airways, KNPC, KPC, Boursa Kuwait, Talabat |
+  | Banking & payments | Demo Bank A to I (`dba.example` ... `dbi.example`), CBK (central bank, real), **Demo Card Switch** |
+  | Telecom | Demo Telecom A, B, C |
+  | Government (real) | eGov / Sahel, MOI, PACI (Civil ID), MOH, MOE |
+  | Aviation, energy, markets, e-commerce | Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App |
 
 - **Custom profiles** via `brands:` in `config.yaml` (merge with or replace the defaults).
 - **Noise control**: legitimate brand infrastructure is never reported, one alert per (brand, domain) per dedupe window, and a strong match against one brand suppresses weak matches against others.
@@ -161,7 +175,7 @@ The single-page dashboard in `demo/` is a **real client-side analyst console**, 
 Try it live at <https://kwtcyberwatch.3li.info/demo/> (project site: <https://kwtcyberwatch.3li.info/>).
 
 - **Browser-native detection engine**: `demo/engine.js` is a line-for-line port of the Python
-  phishing detector, brand monitor and domain analyzer (26 Kuwaiti brand profiles, IDN/Arabic
+  phishing detector, brand monitor and domain analyzer (25 brand profiles, IDN/Arabic
   aware, permutation generator). Its data tables are generated from the Python source by
   `scripts/export_engine_data.py`, and `tests/test_js_engine.py` proves both engines return
   identical verdicts on a 90-domain corpus.
@@ -217,10 +231,10 @@ export KCW_API_SECRET='a-long-random-secret'
 |---|---|
 | `python main.py api` / `demo` | API server + dashboard on <http://localhost:5000> (docs at `/api/v1/docs`) |
 | `python main.py monitor [--source ctlogs\|certstream]` | Live Certificate Transparency monitoring, direct log tailing by default (`--replay capture.jsonl` re-processes a capture) |
-| `python main.py scan nbk-login.xyz [--json] [--intel] [--enrich]` | Analyse one domain |
+| `python main.py scan dba-login.xyz [--json] [--intel] [--enrich]` | Analyse one domain |
 | `python main.py bulk domains.txt [--csv out.csv]` | Analyse a list (or `-` for stdin) |
-| `python main.py permutations nbk.com --tlds com kw com.kw --resolve` | Generate and resolve squatting candidates |
-| `python main.py watch-squats [--once] [--brand nbk.com]` | Proactive typosquat discovery |
+| `python main.py permutations dba.example --tlds com kw com.kw --resolve` | Generate and resolve squatting candidates |
+| `python main.py watch-squats [--once] [--brand dba.example]` | Proactive typosquat discovery |
 | `python main.py report [--days 7] [--json] [--out report.md]` | Activity report |
 | `python main.py allowlist list \| add \| remove <domain>` | Manage the allowlist |
 | `python main.py export-stix --out indicators.json` | STIX 2.1 export |
@@ -228,25 +242,25 @@ export KCW_API_SECRET='a-long-random-secret'
 | `python main.py test-notify` | Send a test alert to every channel |
 
 ```text
-$ python main.py --no-banner scan nbk-secure-login.xyz
+$ python main.py --no-banner scan dba-secure-login.xyz
 
-  Scanning: nbk-secure-login.xyz
-  Registrable: nbk-secure-login.xyz   Suffix: xyz   IDN: no
+  Scanning: dba-secure-login.xyz
+  Registrable: dba-secure-login.xyz   Suffix: xyz   IDN: no
 
   Phishing Detection:
-    Risk Score:  100.0/100 🔴
+    Risk Score:  97.0/100 🔴
     Risk Level:  CRITICAL
     Categories:  brand_impersonation, keyword_abuse, suspicious_tld
-    Brands:      NBK
+    Brands:      DBA
 
   Indicators (7):
     • phishing_keyword: Lure keyword 'login' in registrable label (+12)
-    • brand_combo: Brand 'nbk' (NBK) combined with secure, login (+35)
-    • brand_priority: NBK is a critical-priority protected brand (+10)
+    • brand_combo: Brand 'dba' (DBA) combined with secure, login (+35)
+    • brand_priority: DBA is a critical-priority protected brand (+10)
     • medium_risk_tld: Medium-risk TLD: .xyz (+10)
     ...
   Brand Alerts (1):
-    [CRITICAL] National Bank of Kuwait (NBK): Combo-squat targeting ... nbk-secure-login.xyz
+    [CRITICAL] Demo Bank A: Combo-squat targeting ... dba-secure-login.xyz
 ```
 
 ### Docker
@@ -300,7 +314,7 @@ curl -X PATCH localhost:5000/api/v1/alerts/BA-1a2b3c4d5e \
 
 ```yaml
 domain_analysis:
-  allowlist: [marketing-nbk.com]          # never reported
+  allowlist: [marketing-dba.example]      # never reported
 brands:                                   # extra profiles merged with the built-ins
   - name: My Bank
     domains: [mybank.com.kw]
@@ -344,7 +358,7 @@ KWTCyberWatch/
 │   │   ├── constants.py             # keyword lists, TLD risk tiers, Arabic lures
 │   │   ├── phishing_detector.py     # multi-layer scoring engine
 │   │   ├── domain_analyzer.py       # squatting techniques & permutation generator
-│   │   ├── brand_monitor.py         # 26 Kuwait brand profiles, alert generation
+│   │   ├── brand_monitor.py         # 25 brand profiles (fictional demo + gov), alerts
 │   │   ├── squat_watcher.py         # proactive permutation resolver
 │   │   ├── certstream_monitor.py    # live CT monitor (direct logs or CertStream) with heartbeat
 │   │   ├── ct_tailer.py             # RFC 6962 log tailer: discovery, polling, coverage

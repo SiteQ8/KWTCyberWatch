@@ -13,7 +13,7 @@ from tests.test_ct_tailer import FakeLog, certificate, leaf_input, make_fetcher
 def test_snapshot_writes_latest_and_archive(tmp_path):
     log = FakeLog(
         [
-            leaf_input(certificate("login.nbk-secure.xyz", ["login.nbk-secure.xyz"]), 0),
+            leaf_input(certificate("login.dba-secure.xyz", ["login.dba-secure.xyz"]), 0),
             leaf_input(certificate("example.org", ["example.org"]), 0),
             leaf_input(certificate("kuwait-visa.online", ["kuwait-visa.online"]), 1),
         ]
@@ -42,10 +42,10 @@ def test_snapshot_writes_latest_and_archive(tmp_path):
         ),
     )
     assert [m["domain"] for m in result["matches"]] == [
-        "login.nbk-secure.xyz",
+        "login.dba-secure.xyz",
         "kuwait-visa.online",
     ]
-    assert result["matches"][0]["score"] > 50 and "NBK" in result["matches"][0]["brands"]
+    assert result["matches"][0]["score"] > 50 and "DBA" in result["matches"][0]["brands"]
     assert result["alert_candidates"] >= 1 and "alerts" not in result
     assert result["kind"] == "observations" and "not accusations" in result["notice"]
     assert result["logs"][0]["name"] == "https://fake.log/" and result["entries"] == 3
@@ -92,3 +92,33 @@ def test_snapshot_with_no_reachable_log(tmp_path):
     )
     assert result["matches"] == [] and result["logs"] == []
     assert (tmp_path / "feed" / "latest.json").exists()
+
+
+def test_snapshot_drops_blocked_company_names(tmp_path):
+    from scripts.brand_scrub import BLOCKED_SUBSTRINGS
+
+    blocked = f"{BLOCKED_SUBSTRINGS[0]}-kuwait-login.xyz"
+    log = FakeLog(
+        [
+            leaf_input(certificate(blocked, [blocked]), 0),
+            leaf_input(certificate("kuwait-visa.online", ["kuwait-visa.online"]), 1),
+        ]
+    )
+    settings = Settings()
+    result = run_snapshot(
+        seconds=5,
+        out_dir=tmp_path / "feed",
+        logs=["https://fake.log/"],
+        settings=settings,
+        monitor=CertStreamMonitor(settings.certstream, db=None),
+        sleep=lambda s: None,
+        tailer_kwargs=dict(
+            fetcher=make_fetcher({"https://fake.log/": log}),
+            bytes_fetcher=make_fetcher({"https://fake.log/": log}),
+            batch_size=10,
+            poll_interval=0,
+        ),
+    )
+    assert [m["domain"] for m in result["matches"]] == ["kuwait-visa.online"]
+    latest = (tmp_path / "feed" / "latest.json").read_text()
+    assert BLOCKED_SUBSTRINGS[0] not in latest

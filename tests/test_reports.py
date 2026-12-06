@@ -25,7 +25,7 @@ def db(tmp_path):
     db.add_alert(
         {
             "alert_id": "BA-1",
-            "brand_name": "NBK",
+            "brand_name": "DBA",
             "alert_type": "combo_squat",
             "severity": "critical",
             "domain": "evil.xyz",
@@ -34,7 +34,7 @@ def db(tmp_path):
         }
     )
     db.add_scan("evil.xyz", "domain", {"risk_score": 90}, 90, "critical")
-    db.upsert_sighting("nbkk.com", "nbk.com", "repetition", ["1.2.3.4"])
+    db.upsert_sighting("dbaa.com", "dba.example", "repetition", ["1.2.3.4"])
     db.set_state("certstream.monitor", {"status": "running", "total_certs": 10, "matched_certs": 2})
     db.set_state("squat_watcher.last_run", {"finished_at": "t", "brands": 1, "live": 1, "new": 1})
     return db
@@ -48,7 +48,7 @@ def test_build_summary_shape(db):
     assert len(s["timeseries"]) == 3
     assert s["top_domains"][0]["domain"] == "evil.xyz"
     assert s["recent_alerts"][0]["alert_id"] == "BA-1"
-    assert s["new_sightings"][0]["domain"] == "nbkk.com"
+    assert s["new_sightings"][0]["domain"] == "dbaa.com"
     assert s["monitor"]["status"] == "running"
     assert s["watcher"]["new"] == 1
     assert s["engine"] == {"x": 1}

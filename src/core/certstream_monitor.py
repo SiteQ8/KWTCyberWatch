@@ -122,7 +122,7 @@ class CertStreamMonitor:
                 if kw in tokens:
                     hits.append(kw)
             elif len(kw) <= 4:
-                # short keywords must sit at a token edge ("kuwaitbank", "e-kfh", "lkpay"),
+                # short keywords must sit at a token edge ("kuwaitbank", "e-dba", "ldcs"),
                 # never buried inside a long random label ("...jskuw", "kkunalsanga")
                 if kw in tokens or any(
                     (t.startswith(kw) or t.endswith(kw)) and len(t) <= len(kw) + 8 for t in tokens

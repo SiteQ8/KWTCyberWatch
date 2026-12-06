@@ -33,103 +33,69 @@
  "brands": [
   {
    "alias_labels": [
-    "nbkbank",
-    "nbkonline",
-    "watani"
+    "dbaonline",
+    "demobanka"
    ],
    "aliases": [
-    "nbkonline",
-    "nbkbank"
+    "dbaonline"
    ],
    "arabic_keywords": [
-    "الوطني",
-    "بنك الكويت الوطني"
+    "البنك التجريبي أ",
+    "البنك-التجريبي-أ"
    ],
    "arabic_normalized": [
-    "الوطني",
-    "بنك الكويت الوطني"
+    "البنك التجريبي ا",
+    "البنك-التجريبي-ا"
    ],
    "domains": [
-    "nbk.com",
-    "nbk.com.kw",
-    "nbkcapital.com"
+    "dba.example",
+    "dbacapital.example"
    ],
    "industry": "banking",
    "keywords": [
-    "nbk",
-    "national bank of kuwait",
-    "national bank kuwait",
-    "watani"
+    "dba",
+    "demobanka"
    ],
-   "name": "National Bank of Kuwait (NBK)",
-   "phrases": [
-    [
-     "national",
-     "bank",
-     "of",
-     "kuwait"
-    ],
-    [
-     "national",
-     "bank",
-     "kuwait"
-    ]
-   ],
+   "name": "Demo Bank A",
+   "phrases": [],
    "primary_labels": [
-    "nbk",
-    "nbkcapital"
+    "dba",
+    "dbacapital"
    ],
    "priority": "critical",
-   "short_name": "NBK"
+   "short_name": "DBA"
   },
   {
    "alias_labels": [
-    "baitak",
-    "kfhbank",
-    "kfhonline"
+    "dbbonline",
+    "demobankb"
    ],
    "aliases": [
-    "kfhonline",
-    "kfhbank"
+    "dbbonline"
    ],
    "arabic_keywords": [
-    "بيتك",
-    "بيت التمويل الكويتي",
-    "بيت التمويل"
+    "البنك التجريبي ب",
+    "البنك-التجريبي-ب"
    ],
    "arabic_normalized": [
-    "بيتك",
-    "بيت التمويل الكويتي",
-    "بيت التمويل"
+    "البنك التجريبي ب",
+    "البنك-التجريبي-ب"
    ],
    "domains": [
-    "kfh.com",
-    "kfh.com.kw"
+    "dbb.example"
    ],
    "industry": "banking",
    "keywords": [
-    "kfh",
-    "kuwait finance house",
-    "kuwait finance",
-    "baitak"
+    "dbb",
+    "demobankb"
    ],
-   "name": "Kuwait Finance House (KFH)",
-   "phrases": [
-    [
-     "kuwait",
-     "finance",
-     "house"
-    ],
-    [
-     "kuwait",
-     "finance"
-    ]
-   ],
+   "name": "Demo Bank B",
+   "phrases": [],
    "primary_labels": [
-    "kfh"
+    "dbb"
    ],
    "priority": "critical",
-   "short_name": "KFH"
+   "short_name": "DBB"
   },
   {
    "alias_labels": [],
@@ -173,484 +139,365 @@
   },
   {
    "alias_labels": [
-    "altijari",
-    "tijari"
-   ],
-   "aliases": [],
-   "arabic_keywords": [
-    "التجاري",
-    "البنك التجاري الكويتي"
-   ],
-   "arabic_normalized": [
-    "التجاري",
-    "البنك التجاري الكويتي"
-   ],
-   "domains": [
-    "cbk.com",
-    "cbkonline.com"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "commercial bank of kuwait",
-    "commercial bank kuwait",
-    "tijari",
-    "altijari"
-   ],
-   "name": "Commercial Bank of Kuwait (Al-Tijari)",
-   "phrases": [
-    [
-     "commercial",
-     "bank",
-     "of",
-     "kuwait"
-    ],
-    [
-     "commercial",
-     "bank",
-     "kuwait"
-    ]
-   ],
-   "primary_labels": [
-    "cbk",
-    "cbkonline"
-   ],
-   "priority": "high",
-   "short_name": "Al-Tijari"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "برقان",
-    "بنك برقان"
-   ],
-   "arabic_normalized": [
-    "برقان",
-    "بنك برقان"
-   ],
-   "domains": [
-    "burgan.com",
-    "burgan.com.kw"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "burgan",
-    "burgan bank"
-   ],
-   "name": "Burgan Bank",
-   "phrases": [
-    [
-     "burgan",
-     "bank"
-    ]
-   ],
-   "primary_labels": [
-    "burgan"
-   ],
-   "priority": "high",
-   "short_name": "Burgan"
-  },
-  {
-   "alias_labels": [
-    "egulfbank"
-   ],
-   "aliases": [],
-   "arabic_keywords": [
-    "بنك الخليج"
-   ],
-   "arabic_normalized": [
-    "بنك الخليج"
-   ],
-   "domains": [
-    "e-gulfbank.com",
-    "gulfbank.com.kw",
-    "gulfbank.com"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "gulfbank",
-    "gulf bank",
-    "gulf bank kuwait",
-    "egulfbank"
-   ],
-   "name": "Gulf Bank",
-   "phrases": [
-    [
-     "gulf",
-     "bank"
-    ],
-    [
-     "gulf",
-     "bank",
-     "kuwait"
-    ]
-   ],
-   "primary_labels": [
-    "e-gulfbank",
-    "gulfbank"
-   ],
-   "priority": "high",
-   "short_name": "Gulf Bank"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "بوبيان",
-    "بنك بوبيان"
-   ],
-   "arabic_normalized": [
-    "بوبيان",
-    "بنك بوبيان"
-   ],
-   "domains": [
-    "bankboubyan.com",
-    "boubyan.com"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "boubyan",
-    "boubyan bank",
-    "bank boubyan"
-   ],
-   "name": "Boubyan Bank",
-   "phrases": [
-    [
-     "boubyan",
-     "bank"
-    ],
-    [
-     "bank",
-     "boubyan"
-    ]
-   ],
-   "primary_labels": [
-    "bankboubyan",
-    "boubyan"
-   ],
-   "priority": "high",
-   "short_name": "Boubyan"
-  },
-  {
-   "alias_labels": [
-    "warba"
-   ],
-   "aliases": [],
-   "arabic_keywords": [
-    "وربة",
-    "بنك وربة"
-   ],
-   "arabic_normalized": [
-    "وربه",
-    "بنك وربه"
-   ],
-   "domains": [
-    "warbabank.com"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "warba",
-    "warba bank"
-   ],
-   "name": "Warba Bank",
-   "phrases": [
-    [
-     "warba",
-     "bank"
-    ]
-   ],
-   "primary_labels": [
-    "warbabank"
-   ],
-   "priority": "high",
-   "short_name": "Warba"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "الأهلي",
-    "البنك الأهلي الكويتي"
-   ],
-   "arabic_normalized": [
-    "الاهلي",
-    "البنك الاهلي الكويتي"
-   ],
-   "domains": [
-    "eahli.com",
-    "abk.com.kw"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "abk",
-    "al ahli bank of kuwait",
-    "ahli bank kuwait",
-    "eahli"
-   ],
-   "name": "Al Ahli Bank of Kuwait (ABK)",
-   "phrases": [
-    [
-     "al",
-     "ahli",
-     "bank",
-     "of",
-     "kuwait"
-    ],
-    [
-     "ahli",
-     "bank",
-     "kuwait"
-    ]
-   ],
-   "primary_labels": [
-    "abk",
-    "eahli"
-   ],
-   "priority": "high",
-   "short_name": "ABK"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "بنك الكويت الدولي",
-    "الدولي"
-   ],
-   "arabic_normalized": [
-    "بنك الكويت الدولي",
-    "الدولي"
-   ],
-   "domains": [
-    "kib.com.kw"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "kib",
-    "kuwait international bank"
-   ],
-   "name": "Kuwait International Bank (KIB)",
-   "phrases": [
-    [
-     "kuwait",
-     "international",
-     "bank"
-    ]
-   ],
-   "primary_labels": [
-    "kib"
-   ],
-   "priority": "high",
-   "short_name": "KIB"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "الأهلي المتحد"
-   ],
-   "arabic_normalized": [
-    "الاهلي المتحد"
-   ],
-   "domains": [
-    "ahliunited.com.kw",
-    "ahliunited.com"
-   ],
-   "industry": "banking",
-   "keywords": [
-    "ahliunited",
-    "ahli united bank",
-    "ahli united"
-   ],
-   "name": "Ahli United Bank Kuwait",
-   "phrases": [
-    [
-     "ahli",
-     "united",
-     "bank"
-    ],
-    [
-     "ahli",
-     "united"
-    ]
-   ],
-   "primary_labels": [
-    "ahliunited"
-   ],
-   "priority": "high",
-   "short_name": "AUB"
-  },
-  {
-   "alias_labels": [
-    "knetonline",
-    "knetpay",
-    "knetpayment"
+    "dbconline",
+    "demobankc"
    ],
    "aliases": [
-    "knetpay",
-    "knetpayment",
-    "knetonline"
+    "dbconline"
    ],
    "arabic_keywords": [
-    "كي نت",
-    "كي-نت",
-    "كينت"
+    "البنك التجريبي ج",
+    "البنك-التجريبي-ج"
    ],
    "arabic_normalized": [
-    "كي نت",
-    "كي-نت",
-    "كينت"
+    "البنك التجريبي ج",
+    "البنك-التجريبي-ج"
    ],
    "domains": [
-    "knet.com.kw",
-    "kpay.com.kw"
+    "dbc.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbc",
+    "demobankc"
+   ],
+   "name": "Demo Bank C",
+   "phrases": [],
+   "primary_labels": [
+    "dbc"
+   ],
+   "priority": "high",
+   "short_name": "DBC"
+  },
+  {
+   "alias_labels": [
+    "dbdonline",
+    "demobankd"
+   ],
+   "aliases": [
+    "dbdonline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي د",
+    "البنك-التجريبي-د"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي د",
+    "البنك-التجريبي-د"
+   ],
+   "domains": [
+    "dbd.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbd",
+    "demobankd"
+   ],
+   "name": "Demo Bank D",
+   "phrases": [],
+   "primary_labels": [
+    "dbd"
+   ],
+   "priority": "high",
+   "short_name": "DBD"
+  },
+  {
+   "alias_labels": [
+    "dbeonline",
+    "demobanke"
+   ],
+   "aliases": [
+    "dbeonline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي هـ",
+    "البنك-التجريبي-هـ"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي ه",
+    "البنك-التجريبي-ه"
+   ],
+   "domains": [
+    "dbe.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbe",
+    "demobanke"
+   ],
+   "name": "Demo Bank E",
+   "phrases": [],
+   "primary_labels": [
+    "dbe"
+   ],
+   "priority": "high",
+   "short_name": "DBE"
+  },
+  {
+   "alias_labels": [
+    "dbfonline",
+    "demobankf"
+   ],
+   "aliases": [
+    "dbfonline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي و",
+    "البنك-التجريبي-و"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي و",
+    "البنك-التجريبي-و"
+   ],
+   "domains": [
+    "dbf.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbf",
+    "demobankf"
+   ],
+   "name": "Demo Bank F",
+   "phrases": [],
+   "primary_labels": [
+    "dbf"
+   ],
+   "priority": "high",
+   "short_name": "DBF"
+  },
+  {
+   "alias_labels": [
+    "dbgonline",
+    "demobankg"
+   ],
+   "aliases": [
+    "dbgonline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي ز",
+    "البنك-التجريبي-ز"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي ز",
+    "البنك-التجريبي-ز"
+   ],
+   "domains": [
+    "dbg.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbg",
+    "demobankg"
+   ],
+   "name": "Demo Bank G",
+   "phrases": [],
+   "primary_labels": [
+    "dbg"
+   ],
+   "priority": "high",
+   "short_name": "DBG"
+  },
+  {
+   "alias_labels": [
+    "dbhonline",
+    "demobankh"
+   ],
+   "aliases": [
+    "dbhonline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي ح",
+    "البنك-التجريبي-ح"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي ح",
+    "البنك-التجريبي-ح"
+   ],
+   "domains": [
+    "dbh.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbh",
+    "demobankh"
+   ],
+   "name": "Demo Bank H",
+   "phrases": [],
+   "primary_labels": [
+    "dbh"
+   ],
+   "priority": "high",
+   "short_name": "DBH"
+  },
+  {
+   "alias_labels": [
+    "dbionline",
+    "demobanki"
+   ],
+   "aliases": [
+    "dbionline"
+   ],
+   "arabic_keywords": [
+    "البنك التجريبي ط",
+    "البنك-التجريبي-ط"
+   ],
+   "arabic_normalized": [
+    "البنك التجريبي ط",
+    "البنك-التجريبي-ط"
+   ],
+   "domains": [
+    "dbi.example"
+   ],
+   "industry": "banking",
+   "keywords": [
+    "dbi",
+    "demobanki"
+   ],
+   "name": "Demo Bank I",
+   "phrases": [],
+   "primary_labels": [
+    "dbi"
+   ],
+   "priority": "high",
+   "short_name": "DBI"
+  },
+  {
+   "alias_labels": [
+    "democardswitchonline",
+    "democardswitchpay"
+   ],
+   "aliases": [
+    "democardswitchpay",
+    "democardswitchonline"
+   ],
+   "arabic_keywords": [
+    "الشبكة الوطنية للبطاقات",
+    "الشبكة-الوطنية-للبطاقات"
+   ],
+   "arabic_normalized": [
+    "الشبكه الوطنيه للبطاقات",
+    "الشبكه-الوطنيه-للبطاقات"
+   ],
+   "domains": [
+    "democardswitch.example",
+    "dcspay.example"
    ],
    "industry": "payments",
    "keywords": [
-    "knet",
-    "kpay",
-    "knet payment",
-    "kuwait knet"
+    "dcs",
+    "dcspay",
+    "demo card switch"
    ],
-   "name": "KNET (Shared Electronic Banking Services)",
+   "name": "Demo Card Switch",
    "phrases": [
     [
-     "knet",
-     "payment"
-    ],
-    [
-     "kuwait",
-     "knet"
+     "demo",
+     "card",
+     "switch"
     ]
    ],
    "primary_labels": [
-    "knet",
-    "kpay"
+    "dcspay",
+    "democardswitch"
    ],
    "priority": "critical",
-   "short_name": "KNET"
+   "short_name": "DCS"
   },
   {
    "alias_labels": [
-    "zaincash"
-   ],
-   "aliases": [],
-   "arabic_keywords": [
-    "زين",
-    "زين الكويت"
-   ],
-   "arabic_normalized": [
-    "زين",
-    "زين الكويت"
-   ],
-   "domains": [
-    "kw.zain.com",
-    "zain.com"
-   ],
-   "industry": "telecom",
-   "keywords": [
-    "zain",
-    "zain kuwait",
-    "zain kw",
-    "zaincash"
-   ],
-   "name": "Zain Kuwait",
-   "phrases": [
-    [
-     "zain",
-     "kuwait"
-    ],
-    [
-     "zain",
-     "kw"
-    ]
-   ],
-   "primary_labels": [
-    "zain"
-   ],
-   "priority": "high",
-   "short_name": "Zain"
-  },
-  {
-   "alias_labels": [],
-   "aliases": [],
-   "arabic_keywords": [
-    "أوريدو",
-    "اوريدو"
-   ],
-   "arabic_normalized": [
-    "اوريدو",
-    "اوريدو"
-   ],
-   "domains": [
-    "ooredoo.com.kw",
-    "ooredoo.com"
-   ],
-   "industry": "telecom",
-   "keywords": [
-    "ooredoo",
-    "ooredoo kuwait"
-   ],
-   "name": "Ooredoo Kuwait",
-   "phrases": [
-    [
-     "ooredoo",
-     "kuwait"
-    ]
-   ],
-   "primary_labels": [
-    "ooredoo"
-   ],
-   "priority": "high",
-   "short_name": "Ooredoo"
-  },
-  {
-   "alias_labels": [
-    "stckuwait",
-    "stckw",
-    "vivakw"
+    "demotela",
+    "dtaonline"
    ],
    "aliases": [
-    "stckuwait",
-    "stckw",
-    "vivakw"
+    "dtaonline"
    ],
    "arabic_keywords": [
-    "اس تي سي",
-    "فيفا الكويت"
+    "شركة الاتصالات التجريبية أ",
+    "الاتصالات-التجريبية-أ"
    ],
    "arabic_normalized": [
-    "اس تي سي",
-    "فيفا الكويت"
+    "شركه الاتصالات التجريبيه ا",
+    "الاتصالات-التجريبيه-ا"
    ],
    "domains": [
-    "stc.com.kw"
+    "dta.example"
    ],
    "industry": "telecom",
    "keywords": [
-    "stc kuwait",
-    "stc kw",
-    "viva kuwait"
+    "dta",
+    "demotela"
    ],
-   "name": "stc Kuwait",
-   "phrases": [
-    [
-     "stc",
-     "kuwait"
-    ],
-    [
-     "stc",
-     "kw"
-    ],
-    [
-     "viva",
-     "kuwait"
-    ]
-   ],
+   "name": "Demo Telecom A",
+   "phrases": [],
    "primary_labels": [
-    "stc"
+    "dta"
    ],
    "priority": "high",
-   "short_name": "stc"
+   "short_name": "DTA"
+  },
+  {
+   "alias_labels": [
+    "demotelb",
+    "dtbonline"
+   ],
+   "aliases": [
+    "dtbonline"
+   ],
+   "arabic_keywords": [
+    "شركة الاتصالات التجريبية ب",
+    "الاتصالات-التجريبية-ب"
+   ],
+   "arabic_normalized": [
+    "شركه الاتصالات التجريبيه ب",
+    "الاتصالات-التجريبيه-ب"
+   ],
+   "domains": [
+    "dtb.example"
+   ],
+   "industry": "telecom",
+   "keywords": [
+    "dtb",
+    "demotelb"
+   ],
+   "name": "Demo Telecom B",
+   "phrases": [],
+   "primary_labels": [
+    "dtb"
+   ],
+   "priority": "high",
+   "short_name": "DTB"
+  },
+  {
+   "alias_labels": [
+    "demotelc",
+    "dtconline"
+   ],
+   "aliases": [
+    "dtconline"
+   ],
+   "arabic_keywords": [
+    "شركة الاتصالات التجريبية ج",
+    "الاتصالات-التجريبية-ج"
+   ],
+   "arabic_normalized": [
+    "شركه الاتصالات التجريبيه ج",
+    "الاتصالات-التجريبيه-ج"
+   ],
+   "domains": [
+    "dtc.example"
+   ],
+   "industry": "telecom",
+   "keywords": [
+    "dtc",
+    "demotelc"
+   ],
+   "name": "Demo Telecom C",
+   "phrases": [],
+   "primary_labels": [
+    "dtc"
+   ],
+   "priority": "high",
+   "short_name": "DTC"
   },
   {
    "alias_labels": [
@@ -895,193 +742,187 @@
    "short_name": "MOE"
   },
   {
-   "alias_labels": [],
+   "alias_labels": [
+    "demoaira"
+   ],
    "aliases": [],
    "arabic_keywords": [
-    "الخطوط الجوية الكويتية",
-    "الكويتية"
+    "الطيران التجريبي أ",
+    "الطيران-التجريبي-أ"
    ],
    "arabic_normalized": [
-    "الخطوط الجويه الكويتيه",
-    "الكويتيه"
+    "الطيران التجريبي ا",
+    "الطيران-التجريبي-ا"
    ],
    "domains": [
-    "kuwaitairways.com"
+    "daa.example"
    ],
    "industry": "aviation",
    "keywords": [
-    "kuwaitairways",
-    "kuwait airways"
+    "daa",
+    "demoaira"
    ],
-   "name": "Kuwait Airways",
-   "phrases": [
-    [
-     "kuwait",
-     "airways"
-    ]
-   ],
+   "name": "Demo Airways A",
+   "phrases": [],
    "primary_labels": [
-    "kuwaitairways"
+    "daa"
    ],
    "priority": "high",
-   "short_name": "Kuwait Airways"
+   "short_name": "DAA"
   },
   {
-   "alias_labels": [],
+   "alias_labels": [
+    "demoairb"
+   ],
    "aliases": [],
    "arabic_keywords": [
-    "طيران الجزيرة"
+    "الطيران التجريبي ب",
+    "الطيران-التجريبي-ب"
    ],
    "arabic_normalized": [
-    "طيران الجزيره"
+    "الطيران التجريبي ب",
+    "الطيران-التجريبي-ب"
    ],
    "domains": [
-    "jazeeraairways.com"
+    "dab.example"
    ],
    "industry": "aviation",
    "keywords": [
-    "jazeeraairways",
-    "jazeera airways"
+    "dab",
+    "demoairb"
    ],
-   "name": "Jazeera Airways",
-   "phrases": [
-    [
-     "jazeera",
-     "airways"
-    ]
-   ],
+   "name": "Demo Airways B",
+   "phrases": [],
    "primary_labels": [
-    "jazeeraairways"
+    "dab"
    ],
    "priority": "medium",
-   "short_name": "Jazeera"
+   "short_name": "DAB"
   },
   {
-   "alias_labels": [],
+   "alias_labels": [
+    "demoenergya"
+   ],
    "aliases": [],
    "arabic_keywords": [
-    "البترول الوطنية"
+    "شركة الطاقة التجريبية أ",
+    "الطاقة-التجريبية-أ"
    ],
    "arabic_normalized": [
-    "البترول الوطنيه"
+    "شركه الطاقه التجريبيه ا",
+    "الطاقه-التجريبيه-ا"
    ],
    "domains": [
-    "knpc.com"
+    "dea.example"
    ],
    "industry": "energy",
    "keywords": [
-    "knpc",
-    "kuwait national petroleum"
+    "dea",
+    "demoenergya"
    ],
-   "name": "Kuwait National Petroleum Company (KNPC)",
-   "phrases": [
-    [
-     "kuwait",
-     "national",
-     "petroleum"
-    ]
-   ],
+   "name": "Demo Energy Co A",
+   "phrases": [],
    "primary_labels": [
-    "knpc"
+    "dea"
    ],
    "priority": "medium",
-   "short_name": "KNPC"
+   "short_name": "DEA"
   },
   {
-   "alias_labels": [],
+   "alias_labels": [
+    "demoenergyb"
+   ],
    "aliases": [],
    "arabic_keywords": [
-    "مؤسسة البترول الكويتية"
+    "شركة الطاقة التجريبية ب",
+    "الطاقة-التجريبية-ب"
    ],
    "arabic_normalized": [
-    "موسسه البترول الكويتيه"
+    "شركه الطاقه التجريبيه ب",
+    "الطاقه-التجريبيه-ب"
    ],
    "domains": [
-    "kpc.com.kw"
+    "deb.example"
    ],
    "industry": "energy",
    "keywords": [
-    "kpc",
-    "kuwait petroleum corporation",
-    "kuwait petroleum"
+    "deb",
+    "demoenergyb"
    ],
-   "name": "Kuwait Petroleum Corporation (KPC)",
-   "phrases": [
-    [
-     "kuwait",
-     "petroleum",
-     "corporation"
-    ],
-    [
-     "kuwait",
-     "petroleum"
-    ]
-   ],
+   "name": "Demo Energy Co B",
+   "phrases": [],
    "primary_labels": [
-    "kpc"
+    "deb"
    ],
    "priority": "medium",
-   "short_name": "KPC"
+   "short_name": "DEB"
   },
   {
    "alias_labels": [],
    "aliases": [],
    "arabic_keywords": [
-    "بورصة الكويت"
+    "البورصة التجريبية",
+    "البورصة-التجريبية"
    ],
    "arabic_normalized": [
-    "بورصه الكويت"
+    "البورصه التجريبيه",
+    "البورصه-التجريبيه"
    ],
    "domains": [
-    "boursakuwait.com.kw"
+    "demoexchange.example"
    ],
    "industry": "finance",
    "keywords": [
-    "boursakuwait",
-    "boursa kuwait",
-    "kuwait stock exchange"
+    "dex",
+    "demoexchange",
+    "demo stock exchange"
    ],
-   "name": "Boursa Kuwait",
+   "name": "Demo Exchange",
    "phrases": [
     [
-     "boursa",
-     "kuwait"
-    ],
-    [
-     "kuwait",
+     "demo",
      "stock",
      "exchange"
     ]
    ],
    "primary_labels": [
-    "boursakuwait"
+    "demoexchange"
    ],
    "priority": "medium",
-   "short_name": "Boursa"
+   "short_name": "DEX"
   },
   {
    "alias_labels": [],
    "aliases": [],
    "arabic_keywords": [
-    "طلبات"
+    "تطبيق التوصيل التجريبي",
+    "تطبيق-التوصيل-التجريبي"
    ],
    "arabic_normalized": [
-    "طلبات"
+    "تطبيق التوصيل التجريبي",
+    "تطبيق-التوصيل-التجريبي"
    ],
    "domains": [
-    "talabat.com"
+    "demodelivery.example"
    ],
    "industry": "ecommerce",
    "keywords": [
-    "talabat"
+    "demodelivery",
+    "demo delivery app"
    ],
-   "name": "Talabat",
-   "phrases": [],
+   "name": "Demo Delivery App",
+   "phrases": [
+    [
+     "demo",
+     "delivery",
+     "app"
+    ]
+   ],
    "primary_labels": [
-    "talabat"
+    "demodelivery"
    ],
    "priority": "medium",
-   "short_name": "Talabat"
+   "short_name": "Demo Delivery"
   }
  ],
  "certstream_keywords": [
@@ -1094,35 +935,22 @@
   "kuw",
   "الكويت",
   "كويت",
-  "nbk",
-  "nbkonline",
-  "nbkbank",
-  "watani",
-  "alwatani",
-  "الوطني",
-  "kfh",
-  "kfhonline",
-  "baitak",
-  "بيتك",
+  "dba",
+  "dbaonline",
+  "demobanka",
+  "dbb",
+  "dbbonline",
+  "demobankb",
   "cbk",
-  "cbkonline",
-  "tijari",
-  "altijari",
-  "burgan",
-  "gulf-bank",
-  "gulfbank",
-  "warba",
-  "warbabank",
-  "boubyan",
-  "bankboubyan",
-  "ahli-united",
-  "ahliunited",
-  "eahli",
-  "abk-kw",
-  "kib-kw",
-  "knet",
-  "knetpay",
-  "kpay",
+  "dbc",
+  "dbd",
+  "dbe",
+  "dbf",
+  "dbg",
+  "dbh",
+  "dbi",
+  "democardswitch",
+  "dcspay",
   "kwpay",
   "kw-pay",
   "q8pay",
@@ -1130,15 +958,12 @@
   "kwbank",
   "kuwaitbank",
   "kuwaitpay",
-  "zain-kw",
-  "zainkw",
-  "zain-kuwait",
-  "ooredoo-kw",
-  "ooredookw",
-  "stc-kw",
-  "stckw",
-  "viva-kw",
-  "vivakw",
+  "dta",
+  "dtb",
+  "dtc",
+  "demotela",
+  "demotelb",
+  "demotelc",
   "moi-kw",
   "moi-gov",
   "mofa-kw",
@@ -1159,16 +984,12 @@
   "civilid",
   "civil-id",
   "kuna",
-  "kockw",
-  "knpc",
-  "kpc-kw",
-  "kuwaitairways",
-  "kuwait-airways",
-  "jazeeraairways",
-  "jazeera-airways",
-  "boursakuwait",
-  "boursa-kuwait",
-  "talabat"
+  "demoenergya",
+  "demoenergyb",
+  "demoaira",
+  "demoairb",
+  "demoexchange",
+  "demodelivery"
  ],
  "combo_keywords": [
   "5g",
@@ -1755,36 +1576,34 @@
   "z": "asx"
  },
  "kuwait_brand_tokens": [
-  "abk",
-  "ahliunited",
-  "boubyan",
-  "boursakuwait",
-  "burgan",
   "cbk",
-  "eahli",
+  "daa",
+  "dab",
+  "dba",
+  "dbb",
+  "dbc",
+  "dbd",
+  "dbe",
+  "dbf",
+  "dbg",
+  "dbh",
+  "dbi",
+  "dcspay",
+  "dea",
+  "deb",
+  "democardswitch",
+  "demodelivery",
+  "demoexchange",
+  "dta",
+  "dtb",
+  "dtc",
   "egov",
-  "gulfbank",
-  "jazeeraairways",
-  "kfh",
-  "kib",
-  "knet",
-  "knpc",
-  "kockw",
-  "kpay",
-  "kpc",
   "kuna",
-  "kuwaitairways",
   "moe",
   "moh",
   "moi",
-  "nbk",
-  "ooredoo",
   "paci",
-  "sahel",
-  "stckw",
-  "talabat",
-  "warba",
-  "zain"
+  "sahel"
  ],
  "leet_generation": {
   "a": [
@@ -1987,30 +1806,29 @@
   "winner"
  ],
  "protected_brands": [
-  "nbk.com",
-  "kfh.com",
+  "dba.example",
+  "dbb.example",
   "cbk.gov.kw",
-  "cbk.com",
-  "burgan.com",
-  "e-gulfbank.com",
-  "bankboubyan.com",
-  "warbabank.com",
-  "eahli.com",
-  "kib.com.kw",
-  "ahliunited.com.kw",
-  "knet.com.kw",
+  "dbc.example",
+  "dbd.example",
+  "dbe.example",
+  "dbf.example",
+  "dbg.example",
+  "dbh.example",
+  "dbi.example",
+  "democardswitch.example",
   "e.gov.kw",
   "moi.gov.kw",
   "paci.gov.kw",
   "moh.gov.kw",
-  "kw.zain.com",
-  "ooredoo.com.kw",
-  "stc.com.kw",
-  "kuwaitairways.com",
-  "jazeeraairways.com",
-  "knpc.com",
-  "kpc.com.kw",
-  "boursakuwait.com.kw"
+  "dta.example",
+  "dtb.example",
+  "dtc.example",
+  "daa.example",
+  "dab.example",
+  "dea.example",
+  "deb.example",
+  "demoexchange.example"
  ],
  "squat_tlds": [
   "com",

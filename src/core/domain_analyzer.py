@@ -7,10 +7,10 @@ bitsquatting, leetspeak substitution, hyphenation, TLD swaps and
 subdomain abuse against a list of protected brand domains, and generates
 squatting permutations for proactive monitoring.
 
-All comparisons are made on the *registrable* label (``nbk`` in
-``login.nbk.com.kw``) so second-level registries such as ``com.kw`` are
+All comparisons are made on the *registrable* label (``paci`` in
+``login.paci.gov.kw``) so second-level registries such as ``com.kw`` are
 handled correctly, and edit-distance thresholds scale with the brand's
-length so ``nbk.com`` is never reported as a typo of ``kfh.com``.
+length so ``dba.example`` is never reported as a typo of ``dbb.example``.
 """
 
 from __future__ import annotations
@@ -321,7 +321,7 @@ def detect_techniques(
 
     Args:
         label: ASCII/punycode label controlled by the attacker.
-        brand_label: registrable label of the protected brand (``nbk``).
+        brand_label: registrable label of the protected brand (``dba``).
         unicode_label: decoded form of ``label`` when it is an IDN.
         max_distance: hard cap for the edit-distance threshold.
         allow_typo: run edit-distance (typo) detection. Disable for aliases
@@ -411,7 +411,7 @@ def detect_techniques(
             techniques.extend(["typosquat", subtype])
             weak = len(brand) <= 4 and subtype in WEAK_SHORT_TECHNIQUES
         else:
-            # token-level typo: "nbkk-login", "burgn-online"
+            # token-level typo: "dbaa-login", "demoexchnge-online"
             tokens = [t for t in tokens_of(hyphenated) if len(t) >= 3]
             for tok in tokens:
                 if tok == skeleton or tok in excluded:
@@ -559,7 +559,7 @@ class DomainAnalyzer:
                 if info["combo_keywords"]:
                     details["combo_keywords"] = info["combo_keywords"]
 
-        # 2. Subdomain labels impersonating the brand (nbk.com.evil.tk)
+        # 2. Subdomain labels impersonating the brand (dba.example.evil.tk)
         for sub in parsed.subdomain_labels:
             if sub == brand_label or brand_skeleton(sub) == brand_label:
                 if not attacks:
@@ -765,7 +765,7 @@ class DomainAnalyzer:
         Generate full candidate domains with the technique that produced them.
 
         Args:
-            brand: protected brand domain, e.g. ``nbk.com``.
+            brand: protected brand domain, e.g. ``dba.example``.
             tlds: suffixes to combine with each label; defaults to the brand's own
                 suffix. ``"com.kw"`` style multi-label suffixes are accepted.
             include_combos: include combo-squat / addition permutations.

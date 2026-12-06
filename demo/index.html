@@ -158,6 +158,8 @@ a{color:var(--cyan);text-decoration:none}
 .page.active{display:block}
 .page-title{font-size:1.5rem;font-weight:700;margin-bottom:4px}
 .page-desc{color:var(--text-dim);font-size:.85rem;margin-bottom:24px}
+.hero-copy .demo-note{margin:14px 0 22px}
+.demo-note{font-size:.74rem;line-height:1.5;color:var(--text-dim);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;margin:0 0 18px;max-width:78ch}.demo-note strong{color:var(--text)}
 
 /* ── Stats Grid ── */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
@@ -614,8 +616,9 @@ tr.selected td{background:var(--cyan-glow)!important}
       <div class="eyebrow"><span class="live-dot"></span> Live · runs entirely in your browser</div>
       <h1>Phishing detection &amp; brand protection for <span class="grad">Kuwait</span></h1>
       <p class="lede">Watch Certificate Transparency in real time, hunt typosquats of Kuwaiti banks, telecoms and government services, and triage alerts — with the full detection engine running client-side. Nothing leaves your browser.</p>
+      <p class="demo-note" role="note"><strong>Demo data:</strong> the built-in brand profiles, the example domains and the replay feed in this console are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional. Scans, DNS, crt.sh, RDAP and URLhaus lookups and the CT feed are live; the Kuwait government profiles are real.</p>
       <div class="hero-stats">
-        <div><b id="lsBrands">26</b><span>brand profiles</span></div>
+        <div><b id="lsBrands">25</b><span>brand profiles</span></div>
         <div><b id="lsKeywords">—</b><span>feed keywords</span></div>
         <div><b id="lsSuffixes">—</b><span>known suffixes</span></div>
         <div><b>STIX 2.1</b><span>export</span></div>
@@ -701,6 +704,7 @@ tr.selected td{background:var(--cyan-glow)!important}
     </nav>
 
     <div class="main">
+      <p class="demo-note" role="note"><strong>Demo data:</strong> the built-in brand profiles, the example domains and the replay feed in this console are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional. Scans, DNS, crt.sh, RDAP and URLhaus lookups and the CT feed are live; the Kuwait government profiles are real.</p>
 
       <!-- ──── DASHBOARD ──── -->
       <div id="page-dashboard" class="page active">
@@ -773,12 +777,12 @@ tr.selected td{background:var(--cyan-glow)!important}
         <h2 class="page-title">Domain Scanner</h2>
         <p class="page-desc">Phishing heuristics, brand impersonation and squatting analysis by the v2.4 engine, enriched live with DNS, Certificate Transparency and RDAP.</p>
         <div class="scanner-box">
-          <input class="scanner-input" id="scanInput" placeholder="Enter a domain or URL (e.g., nbk-secure-login.xyz, nbк.com)" onkeydown="if(event.key==='Enter')scanDomain()">
+          <input class="scanner-input" id="scanInput" placeholder="Enter a domain or URL (e.g., dba-secure-login.xyz, dbа.com)" onkeydown="if(event.key==='Enter')scanDomain()">
           <button class="scan-btn" id="scanBtn" onclick="scanDomain()">🔍 Analyze</button>
         </div>
         <div style="display:flex;gap:16px;margin:-6px 0 14px;flex-wrap:wrap;font-size:.75rem;color:var(--text-dim)">
           <label class="checkbox" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="scanEnrich" checked> Live enrichment (DoH · crt.sh · RDAP)</label>
-          <span>Try: <a href="#" onclick="quickScan('nbk-secure-login.xyz');return false">nbk-secure-login.xyz</a> · <a href="#" onclick="quickScan('nbк.com');return false">nbк.com</a> · <a href="#" onclick="quickScan('بيتك-تحديث.com');return false">بيتك-تحديث.com</a> · <a href="#" onclick="quickScan('knetpay.info');return false">knetpay.info</a> · <a href="#" onclick="quickScan('login.nbk.com');return false">login.nbk.com</a></span>
+          <span>Try: <a href="#" onclick="quickScan('dba-secure-login.xyz');return false">dba-secure-login.xyz</a> · <a href="#" onclick="quickScan('dbа.com');return false">dbа.com</a> · <a href="#" onclick="quickScan('البنك-التجريبي-ب-تحديث.com');return false">البنك-التجريبي-ب-تحديث.com</a> · <a href="#" onclick="quickScan('democardswitchpay.info');return false">democardswitchpay.info</a> · <a href="#" onclick="quickScan('login.dba.example');return false">login.dba.example</a></span>
         </div>
         <div class="result-panel" id="scanResult"></div>
         <div class="card">
@@ -793,7 +797,7 @@ tr.selected td{background:var(--cyan-glow)!important}
         <p class="page-desc">Paste a list of domains. Each one runs through the full engine; optionally each is resolved via DNS-over-HTTPS.</p>
         <div class="card">
           <div class="card-header"><span class="card-title">Input</span><span class="card-sub" id="bulkCount">0 domains</span></div>
-          <textarea class="bulk-textarea" id="bulkInput" placeholder="One domain per line&#10;nbk-secure-login.xyz&#10;kfh-verify.top&#10;zain-rewards.club" oninput="updateBulkCount()"></textarea>
+          <textarea class="bulk-textarea" id="bulkInput" placeholder="One domain per line&#10;dba-secure-login.xyz&#10;dbb-verify.top&#10;dta-rewards.club" oninput="updateBulkCount()"></textarea>
           <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
             <button class="btn" onclick="runBulkScan()" id="bulkBtn">▶ Scan All</button>
             <button class="btn secondary" onclick="loadBulkSample()">Load Sample</button>
@@ -818,7 +822,7 @@ tr.selected td{background:var(--cyan-glow)!important}
         <div class="card">
           <div class="card-header"><span class="card-title">Target Brand</span></div>
           <div style="display:grid;grid-template-columns:1fr auto;gap:10px">
-            <input class="scanner-input" id="squatInput" list="brandList" placeholder="e.g. nbk.com, knet.com.kw, kfh.com" onkeydown="if(event.key==='Enter')runSquatGen()">
+            <input class="scanner-input" id="squatInput" list="brandList" placeholder="e.g. dba.example, democardswitch.example, paci.gov.kw" onkeydown="if(event.key==='Enter')runSquatGen()">
             <datalist id="brandList"></datalist>
             <button class="btn" onclick="runSquatGen()" id="squatBtn">Generate &amp; Resolve</button>
           </div>
@@ -867,9 +871,9 @@ tr.selected td{background:var(--cyan-glow)!important}
       <!-- ──── CT LOG EXPLORER ──── -->
       <div id="page-ctlog" class="page">
         <h2 class="page-title">📜 CT Log Explorer</h2>
-        <p class="page-desc">Query crt.sh for every certificate ever logged for a domain or wildcard pattern (e.g. <code>%.nbk.com</code>).</p>
+        <p class="page-desc">Query crt.sh for every certificate ever logged for a domain or wildcard pattern (e.g. <code>%.paci.gov.kw</code>).</p>
         <div class="scanner-box">
-          <input class="scanner-input" id="ctInput" placeholder="nbk.com or %.nbk.com" onkeydown="if(event.key==='Enter')runCTLookup()">
+          <input class="scanner-input" id="ctInput" placeholder="paci.gov.kw or %.paci.gov.kw" onkeydown="if(event.key==='Enter')runCTLookup()">
           <button class="scan-btn" id="ctBtn" onclick="runCTLookup()">📜 Search</button>
         </div>
         <div class="result-panel" id="ctResult"></div>

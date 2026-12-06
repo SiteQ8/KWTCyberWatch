@@ -20,7 +20,7 @@ def test_defaults_without_file(tmp_path, monkeypatch):
     settings = load_config()
     assert settings.api.port == 5000
     assert settings.config_path is None
-    assert "nbk.com" in settings.domain_analysis.protected_brands
+    assert "dba.example" in settings.domain_analysis.protected_brands
     assert settings.notifications.min_severity == "medium"
     assert settings.threat_intel.urlhaus_enabled is True
 
@@ -130,8 +130,8 @@ def test_invalid_values_are_ignored_not_fatal():
 
 def test_list_from_comma_string():
     settings = Settings()
-    apply_dict(settings, {"certstream": {"keywords": "nbk, kfh ,cbk"}})
-    assert settings.certstream.keywords == ["nbk", "kfh", "cbk"]
+    apply_dict(settings, {"certstream": {"keywords": "dba, dbb ,cbk"}})
+    assert settings.certstream.keywords == ["dba", "dbb", "cbk"]
 
 
 def test_validate_warns_on_defaults():

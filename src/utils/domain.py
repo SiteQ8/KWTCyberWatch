@@ -28,8 +28,8 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 # Public suffix knowledge
 # --------------------------------------------------------------------------- #
 
-#: Kuwait's second-level registries. A hostname such as ``login.nbk.com.kw``
-#: has the registrable label ``nbk`` and the suffix ``com.kw``.
+#: Kuwait's second-level registries. A hostname such as ``login.paci.gov.kw``
+#: has the registrable label ``paci`` and the suffix ``gov.kw``.
 KUWAIT_SUFFIXES: Set[str] = {
     "com.kw",
     "gov.kw",
@@ -514,7 +514,7 @@ CONFUSABLES: Dict[str, str] = {
 }
 
 #: Digits and symbols commonly used as letter substitutes ("leetspeak") in
-#: typosquats such as ``nbk0nline`` or ``g00gle``. Mapping is applied only
+#: typosquats such as ``dba0nline`` or ``g00gle``. Mapping is applied only
 #: when comparing against brand names, never for display.
 LEET_MAP: Dict[str, str] = {
     "0": "o",
@@ -561,10 +561,10 @@ class ParsedDomain:
     unicode_hostname: str  # punycode decoded (== hostname when not IDN)
     labels: List[str]  # ASCII labels, left to right
     subdomain: str  # everything left of the registrable label
-    label: str  # registrable label, e.g. "nbk" for login.nbk.com.kw
+    label: str  # registrable label, e.g. "paci" for login.paci.gov.kw
     suffix: str  # public suffix, e.g. "com.kw"
     tld: str  # last label only, e.g. "kw"
-    registrable: str  # label + suffix, e.g. "nbk.com.kw"
+    registrable: str  # label + suffix, e.g. "paci.gov.kw"
     is_idn: bool = False
     is_wildcard: bool = False
     is_ip: bool = False
@@ -887,7 +887,7 @@ def confusable_skeleton(text: str) -> str:
     """
     Collapse look-alike characters to the ASCII letters they imitate.
 
-    ``"nbк"`` (Cyrillic ka) becomes ``"nbk"``; ``"pаypal"`` becomes
+    ``"dbа"`` (Cyrillic a) becomes ``"dba"``; ``"pаypal"`` becomes
     ``"paypal"``. Characters with no mapping are stripped of diacritics
     where possible and otherwise kept.
     """
@@ -984,7 +984,7 @@ def typo_threshold(length: int) -> int:
     """
     Maximum edit distance that still counts as a typo for a label of ``length``.
 
-    Short names such as ``nbk`` or ``kfh`` tolerate a single edit; longer
+    Short names such as ``dba`` or ``cbk`` tolerate a single edit; longer
     names tolerate more, capped at three.
     """
     if length <= 4:

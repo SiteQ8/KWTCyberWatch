@@ -103,7 +103,7 @@ PHISHING_KEYWORDS: FrozenSet[str] = frozenset(
     }
 )
 
-#: Words that turn a brand name into a "combo-squat" (``nbk-login.com``).
+#: Words that turn a brand name into a "combo-squat" (``dba-login.com``).
 COMBO_KEYWORDS: FrozenSet[str] = frozenset(
     {
         "login",
@@ -318,36 +318,34 @@ GLOBAL_BRANDS: FrozenSet[str] = frozenset(
 #: Kuwait brand tokens used by the lightweight detector heuristics.
 KUWAIT_BRAND_TOKENS: FrozenSet[str] = frozenset(
     {
-        "nbk",
-        "kfh",
+        "dba",
+        "dbb",
         "cbk",
-        "burgan",
-        "gulfbank",
-        "boubyan",
-        "warba",
-        "abk",
-        "eahli",
-        "kib",
-        "ahliunited",
-        "knet",
-        "kpay",
-        "zain",
-        "ooredoo",
-        "stckw",
+        "dbc",
+        "dbd",
+        "dbe",
+        "dbf",
+        "dbg",
+        "dbh",
+        "dbi",
+        "democardswitch",
+        "dcspay",
+        "dta",
+        "dtb",
+        "dtc",
         "egov",
         "sahel",
         "paci",
         "moi",
         "moh",
         "moe",
-        "kuwaitairways",
-        "jazeeraairways",
-        "knpc",
-        "kpc",
-        "boursakuwait",
-        "talabat",
+        "daa",
+        "dab",
+        "dea",
+        "deb",
+        "demoexchange",
+        "demodelivery",
         "kuna",
-        "kockw",
     }
 )
 

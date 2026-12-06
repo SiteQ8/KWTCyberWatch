@@ -62,7 +62,7 @@ async def main(base_url: str) -> None:
         else:
             await page.evaluate("replayFeed()")
             await page.wait_for_timeout(3500)
-        for domain in ("nbk-secure-login.xyz", "xn--nb-3lc.com", "kfh-verify.top", "login.nbk.com"):
+        for domain in ("dba-secure-login.xyz", "xn--db-8kc.com", "dbb-verify.top", "login.dba.example"):
             await page.evaluate(f"KCW_APP.engine().scan({domain!r})")
         await page.click('[data-page="dashboard"]')
         await page.wait_for_timeout(800)
@@ -72,7 +72,7 @@ async def main(base_url: str) -> None:
         for page_id, filename, wait_ms in PAGES:
             await page.click(f'[data-page="{page_id}"]')
             if page_id == "scanner":
-                await page.fill("#scanInput", "nbk-secure-login.xyz")
+                await page.fill("#scanInput", "dba-secure-login.xyz")
                 await page.click(".scan-btn")
                 await page.wait_for_timeout(2500)
             elif wait_ms:

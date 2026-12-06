@@ -33,20 +33,20 @@ def test_version_and_help(capsys):
 
 
 def test_scan_json_and_text(workdir, capsys):
-    code, out, _ = run(["scan", "https://NBK-login.xyz/verify", "--json", "--no-persist"], capsys)
+    code, out, _ = run(["scan", "https://DBA-login.xyz/verify", "--json", "--no-persist"], capsys)
     assert code == 0
     data = json.loads(out)
-    assert data["domain"] == "nbk-login.xyz"
+    assert data["domain"] == "dba-login.xyz"
     assert data["phishing"]["is_phishing"] is True
     assert data["brand_alerts"]
-    code, out, _ = run(["scan", "nbk-login.xyz", "--fail-on-phishing"], capsys)
+    code, out, _ = run(["scan", "dba-login.xyz", "--fail-on-phishing"], capsys)
     assert code == 1
     assert "Brand Alerts" in out and "Recommendation" in out
     assert run(["scan", "   "], capsys)[0] == 2
 
 
 def test_scan_persists_and_report(workdir, capsys):
-    run(["scan", "nbk-login.xyz"], capsys)
+    run(["scan", "dba-login.xyz"], capsys)
     code, out, _ = run(["report", "--days", "2", "--json"], capsys)
     assert code == 0
     summary = json.loads(out)
@@ -59,10 +59,10 @@ def test_scan_persists_and_report(workdir, capsys):
 
 def test_bulk_json_csv_and_table(workdir, capsys):
     listing = workdir / "domains.txt"
-    listing.write_text("# comment\nnbk-login.xyz\ngoogle.com\n\n   \n")
+    listing.write_text("# comment\ndba-login.xyz\ngoogle.com\n\n   \n")
     code, out, _ = run(["bulk", str(listing), "--json", "--no-persist"], capsys)
     data = json.loads(out)
-    assert code == 0 and data["total"] == 2 and data["results"][0]["domain"] == "nbk-login.xyz"
+    assert code == 0 and data["total"] == 2 and data["results"][0]["domain"] == "dba-login.xyz"
     csv_out = workdir / "out.csv"
     assert run(["bulk", str(listing), "--csv", str(csv_out), "--no-persist"], capsys)[0] == 0
     assert csv_out.read_text().splitlines()[0].startswith("domain,risk_score")
@@ -75,56 +75,56 @@ def test_bulk_json_csv_and_table(workdir, capsys):
 
 def test_permutations(workdir, capsys, monkeypatch):
     code, out, _ = run(
-        ["permutations", "nbk.com", "--tlds", "com", "kw", "--limit", "30", "--json"], capsys
+        ["permutations", "dba.example", "--tlds", "com", "kw", "--limit", "30", "--json"], capsys
     )
     data = json.loads(out)
     assert code == 0 and data["total"] == 30 and data["permutations"][0]["technique"] == "tld_swap"
     monkeypatch.setattr(
         squat_module,
         "make_resolver",
-        lambda timeout=3.0: (lambda d: ["1.1.1.1"] if d == "nbkk.com" else []),
+        lambda timeout=3.0: (lambda d: ["1.1.1.1"] if d == "dbaa.example" else []),
     )
     code, out, _ = run(
-        ["permutations", "nbk.com", "--resolve", "--live-only", "--limit", "200"], capsys
+        ["permutations", "dba.example", "--resolve", "--live-only", "--limit", "200"], capsys
     )
-    assert code == 0 and "nbkk.com" in out and "1.1.1.1" in out
+    assert code == 0 and "dbaa.example" in out and "1.1.1.1" in out
 
 
 def test_watch_squats_once(workdir, capsys, monkeypatch):
     monkeypatch.setattr(
         squat_module,
         "make_resolver",
-        lambda timeout=3.0: (lambda d: ["2.2.2.2"] if d == "nbkk.com" else []),
+        lambda timeout=3.0: (lambda d: ["2.2.2.2"] if d == "dbaa.com" else []),
     )
     code, out, _ = run(
-        ["watch-squats", "--once", "--brand", "nbk.com", "--json", "--no-notify"], capsys
+        ["watch-squats", "--once", "--brand", "dba.example", "--json", "--no-notify"], capsys
     )
     data = json.loads(out)
     assert code == 0 and data["live"] == 1 and data["new"] == 1
-    assert data["sightings"][0]["domain"] == "nbkk.com"
-    code, out, _ = run(["watch-squats", "--once", "--brand", "nbk.com", "--no-notify"], capsys)
+    assert data["sightings"][0]["domain"] == "dbaa.com"
+    code, out, _ = run(["watch-squats", "--once", "--brand", "dba.example", "--no-notify"], capsys)
     assert code == 0 and "1 live, 0 new" in out
 
 
 def test_allowlist_flow(workdir, capsys):
     code, out, _ = run(["allowlist", "list"], capsys)
     assert code == 0 and "empty" in out
-    assert run(["allowlist", "add", "nbk-login.xyz", "--reason", "ours"], capsys)[1].startswith(
+    assert run(["allowlist", "add", "dba-login.xyz", "--reason", "ours"], capsys)[1].startswith(
         "Added"
     )
-    assert run(["allowlist", "add", "nbk-login.xyz"], capsys)[1].startswith("Already")
+    assert run(["allowlist", "add", "dba-login.xyz"], capsys)[1].startswith("Already")
     code, out, _ = run(["allowlist", "list", "--json"], capsys)
-    assert json.loads(out)[0]["domain"] == "nbk-login.xyz"
-    code, out, _ = run(["scan", "nbk-login.xyz", "--json", "--no-persist"], capsys)
+    assert json.loads(out)[0]["domain"] == "dba-login.xyz"
+    code, out, _ = run(["scan", "dba-login.xyz", "--json", "--no-persist"], capsys)
     assert json.loads(out)["allowlisted"] is True
-    assert run(["allowlist", "remove", "nbk-login.xyz"], capsys)[0] == 0
-    assert run(["allowlist", "remove", "nbk-login.xyz"], capsys)[0] == 1
+    assert run(["allowlist", "remove", "dba-login.xyz"], capsys)[0] == 0
+    assert run(["allowlist", "remove", "dba-login.xyz"], capsys)[0] == 1
     with pytest.raises(SystemExit):
         cli.main(["allowlist", "add"])
 
 
 def test_export_stix(workdir, capsys):
-    run(["scan", "nbk-login.xyz"], capsys)
+    run(["scan", "dba-login.xyz"], capsys)
     out_file = workdir / "bundle.json"
     code, out, _ = run(["export-stix", "--out", str(out_file), "--tlp", "green"], capsys)
     assert code == 0 and "1 indicators" in out
@@ -155,12 +155,12 @@ def test_monitor_replay(workdir, capsys):
             "data": {
                 "source": {"name": "test"},
                 "leaf_cert": {
-                    "all_domains": ["nbk-secure-login.tk", "*.nbk-secure-login.tk"],
+                    "all_domains": ["dba-secure-login.tk", "*.dba-secure-login.tk"],
                     "issuer": {"O": "Let's Encrypt"},
                 },
             },
         },
-        {"leaf_cert": {"all_domains": ["kfh-verify.top"], "issuer": {"O": "ZeroSSL"}}},
+        {"leaf_cert": {"all_domains": ["dbb-verify.top"], "issuer": {"O": "ZeroSSL"}}},
         {"message_type": "heartbeat"},
     ]
     capture.write_text("\n".join(json.dumps(m) for m in messages) + "\nnot json\n")

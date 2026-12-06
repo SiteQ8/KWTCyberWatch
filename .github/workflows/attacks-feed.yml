@@ -3,10 +3,12 @@ name: Attacks on Kuwait feed
 # Pulls the public awareness feed built by the private Raqeeb watch and publishes
 # it to feed/ so the site can load it from its own origin. Needs the RAQEEB_TOKEN
 # secret (a GitHub token that can read SiteQ8/Raqeeb).
+#
+# The schedule is switched off: the site now shows fictional sample entries in
+# feed/kuwait-attacks.json, and the real feed names real organisations. Do not run
+# this by hand unless the feed has been scrubbed of company names first.
 
 on:
-  schedule:
-    - cron: "41 */3 * * *"
   workflow_dispatch:
 
 permissions:

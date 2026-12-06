@@ -145,7 +145,7 @@ OPENPHISH_FEED = "\n".join(
     [
         "https://evil.example/login",
         "https://cdn.evil.example/kit/index.php",
-        "http://phish.nbk-secure.com.kw/verify",
+        "http://phish.dba-secure.com.kw/verify",
         "",
         "# not a url",
         "https://other.test/x",
@@ -366,10 +366,10 @@ def test_openphish_matching_by_hostname_and_registrable(tmp_path):
     assert sibling["in_feed"] is True
     assert len(sibling["matched_urls"]) == 2
 
-    # Kuwait second-level registry: feed host phish.nbk-secure.com.kw -> nbk-secure.com.kw
-    kw = lookup(engine, "nbk-secure.com.kw").detections["openphish"]
+    # Kuwait second-level registry: feed host phish.dba-secure.com.kw -> dba-secure.com.kw
+    kw = lookup(engine, "dba-secure.com.kw").detections["openphish"]
     assert kw["in_feed"] is True
-    assert kw["matched_urls"] == ["http://phish.nbk-secure.com.kw/verify"]
+    assert kw["matched_urls"] == ["http://phish.dba-secure.com.kw/verify"]
 
     capped = lookup(engine, "many.example").detections["openphish"]
     assert capped["in_feed"] is True

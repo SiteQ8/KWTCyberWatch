@@ -104,19 +104,19 @@ def leaf_input(der: bytes, entry_type: int, timestamp_ms: int = 1_700_000_000_00
 
 class TestX509:
     def test_parse_full_certificate(self):
-        der = certificate("login.nbk-secure.xyz", ["login.nbk-secure.xyz", "www.nbk-secure.xyz"])
+        der = certificate("login.dba-secure.xyz", ["login.dba-secure.xyz", "www.dba-secure.xyz"])
         parsed = x509.parse_certificate(der)
-        assert parsed["all_domains"] == ["login.nbk-secure.xyz", "www.nbk-secure.xyz"]
+        assert parsed["all_domains"] == ["login.dba-secure.xyz", "www.dba-secure.xyz"]
         assert parsed["issuer"] == {"O": "Let's Encrypt", "CN": "R11"}
-        assert parsed["subject"]["CN"] == "login.nbk-secure.xyz"
+        assert parsed["subject"]["CN"] == "login.dba-secure.xyz"
         assert parsed["serial_number"] == "010203"
         assert parsed["not_before"].startswith("2025-01-01T00:00:00")
         assert parsed["not_after"].startswith("2026-01-01T00:00:00")
         assert parsed["is_precert"] is False
 
     def test_parse_bare_tbs_and_poison(self):
-        parsed = x509.parse_certificate(tbs("kfh-verify.top", ["kfh-verify.top"], poison=True))
-        assert parsed["all_domains"] == ["kfh-verify.top"]
+        parsed = x509.parse_certificate(tbs("dbb-verify.top", ["dbb-verify.top"], poison=True))
+        assert parsed["all_domains"] == ["dbb-verify.top"]
         assert parsed["is_precert"] is True
 
     def test_cn_without_san_and_dedupe(self):
@@ -129,11 +129,11 @@ class TestX509:
         assert len(parsed["all_domains"]) == 40
 
     def test_leaf_input_x509_and_precert(self):
-        der = certificate("zain-kw-login.top", ["zain-kw-login.top"])
+        der = certificate("dta-kw-login.top", ["dta-kw-login.top"])
         x = x509.parse_leaf_input(leaf_input(der, 0))
         assert x["entry_type"] == "x509" and x["timestamp"] == 1_700_000_000_000
-        p = x509.parse_leaf_input(leaf_input(tbs("zain-kw-login.top", ["zain-kw-login.top"]), 1))
-        assert p["entry_type"] == "precert" and p["all_domains"] == ["zain-kw-login.top"]
+        p = x509.parse_leaf_input(leaf_input(tbs("dta-kw-login.top", ["dta-kw-login.top"]), 1))
+        assert p["entry_type"] == "precert" and p["all_domains"] == ["dta-kw-login.top"]
 
     def test_bad_input_raises(self):
         with pytest.raises(x509.DERError):
@@ -368,13 +368,13 @@ class TestCTLogTailer:
 
 class TestMonitorIntegration:
     def test_monitor_matches_keywords_from_ct_entries(self):
-        cfg = CertStreamConfig(keywords=["nbk", "kuwait"], heartbeat_interval=1)
+        cfg = CertStreamConfig(keywords=["dba", "kuwait"], heartbeat_interval=1)
         monitor = CertStreamMonitor(cfg)
         events = []
         monitor.add_callback(events.append)
         log = FakeLog(
             [
-                leaf_input(certificate("login.nbk-secure.xyz", ["login.nbk-secure.xyz"]), 1),
+                leaf_input(certificate("login.dba-secure.xyz", ["login.dba-secure.xyz"]), 1),
                 leaf_input(certificate("example.org", ["example.org"]), 0),
                 leaf_input(
                     certificate(
@@ -393,7 +393,7 @@ class TestMonitorIntegration:
         )
         monitor.start_ct_logs(iterations=2)
         assert [e.domain for e in events] == [
-            "login.nbk-secure.xyz",
+            "login.dba-secure.xyz",
             "kuwait-visa.online",
             "www.kuwait-visa.online",
         ]
@@ -409,7 +409,7 @@ class TestMonitorIntegration:
     def test_default_config_uses_ct_logs_and_kuwait_keywords(self):
         cfg = CertStreamConfig()
         assert cfg.source == "ctlogs"
-        for kw in ("kuwait", "q8", "kwt", "knet", "sahel", "الكويت"):
+        for kw in ("kuwait", "q8", "kwt", "democardswitch", "sahel", "الكويت"):
             assert kw in cfg.keywords
 
 
