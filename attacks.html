@@ -1,216 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A public register of cyber attack claims against Kuwaiti organisations: ransomware listings, data leak sales and breach claims from public trackers and press, kept for awareness. Every entry is an allegation, not a confirmed incident.">
-<meta name="theme-color" content="#0b1224">
-<meta property="og:title" content="Attacks on Kuwait, a public register">
-<meta property="og:description" content="Ransomware listings, data leak sales and breach claims naming Kuwaiti organisations, collected from public trackers and press for awareness.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A register of attack claims against organisations in Kuwait</title>
+<meta name="description" content="A dated list of cyber attack claims that name organisations in Kuwait: ransomware listings, data leak sales and breach claims, kept for awareness. Every entry is an allegation, not a confirmed incident.">
+<meta name="author" content="Ali AlEnezi">
+<meta name="theme-color" content="#071527">
+<link rel="canonical" href="https://kwtcyberwatch.3li.info/attacks.html">
+<meta property="og:title" content="A register of attack claims against organisations in Kuwait">
+<meta property="og:description" content="Ransomware listings, data leak sales and breach claims that name organisations in Kuwait, in one dated list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kwtcyberwatch.3li.info/attacks.html">
 <meta property="og:image" content="https://kwtcyberwatch.3li.info/docs/attacks-hero.jpg">
-<link rel="canonical" href="https://kwtcyberwatch.3li.info/attacks.html">
 <link rel="icon" href="demo/icon.svg" type="image/svg+xml">
-<title>Attacks on Kuwait, a public register</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+  (function () {
+    var l = ''; try { l = localStorage.getItem('kcw_lang') || ''; } catch (e) { /* storage is off */ }
+    if (l === 'ar' || (!l && /^ar\b/.test(navigator.language || ''))) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  })();
+</script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0b1224;--paper:#eee8da;--quiet:#9aa3b4;--mute:#5f6a80;--sand:#d9b36a;--alarm:#ff5a4e;--amber:#f2a33a;--violet:#b9a6ff;--rule:#243049;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--ink:#f3efe4;--paper:#141a2a;--quiet:#4e5872;--mute:#7a8399;--sand:#8a6a1f;--alarm:#c8362b;--amber:#a86a0c;--violet:#5d49b8;--rule:#d3cbb6;color-scheme:light}}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;font-variation-settings:"opsz" 14}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mast { position: relative; background: var(--deep); border-bottom: 1px solid var(--line); }
+.mast img { display: block; width: 100%; height: clamp(180px, 34vw, 460px); object-fit: cover; object-position: 60% 62%; }
+.mast .wrap { padding-block: 32px 40px; }
+.mast h1 { max-width: 17em; font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem); line-height: 1.2; letter-spacing: -.01em; overflow-wrap: break-word; }
+html[lang='ar'] .mast h1 { line-height: 1.45; letter-spacing: 0; }
+.mast p { max-width: 62ch; margin-top: 16px; color: var(--soft); }
+.mast p b { color: var(--ink); font-weight: 600; }
+.sample { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 6px; color: var(--soft); font-size: .9375rem; }
+.sample strong { color: var(--ink); font-weight: 600; }
 
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;text-decoration:none}
-.brand svg{width:24px;height:24px}
-.navlinks{display:flex;gap:22px;font-size:.92rem;font-weight:500}
-.navlinks a{text-decoration:none;color:var(--quiet)}
-.navlinks a:hover{color:var(--paper)}
+.strip { padding-top: 48px; }
+.strip .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; height: 72px; border-bottom: 1px solid var(--edge); }
+.strip .m { display: flex; align-items: flex-end; height: 100%; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.strip .m i { display: block; width: 100%; background: var(--cyan); }
+.strip .m.hi i { background: var(--red); }
+.strip .m.dim i { opacity: .3; }
+.strip .yrs { display: grid; grid-template-columns: var(--cols); }
+.strip .yrs button { min-height: 44px; padding: 0; border: 0; border-top: 3px solid transparent; background: none; color: var(--soft); font: 400 .9375rem/1.3 var(--sans); text-align: start; cursor: pointer; }
+.strip .yrs button.on { border-top-color: var(--cyan); color: var(--ink); font-weight: 600; }
+.strip p { margin-top: 4px; color: var(--soft); font-size: .9375rem; }
 
-.mast{position:relative;margin:8px 0 0 calc(50% - 50vw);width:100vw;min-height:clamp(420px,52vw,620px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
-.mast .in{width:100%;max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
-.mast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:-2}
-.mast::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,18,36,.15) 0%,rgba(11,18,36,.55) 45%,var(--ink) 92%)}
-@media(prefers-color-scheme:light){.mast::after{background:linear-gradient(180deg,rgba(243,239,228,.05) 0%,rgba(243,239,228,.45) 45%,var(--ink) 92%)}.mast h1,.mast .latest{color:var(--paper)}}
-.lead{padding:140px 0 10px;max-width:880px}
-h1{font-size:clamp(2.1rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;font-variation-settings:"opsz" 96;text-wrap:balance}
-h1 em{font-style:normal;color:var(--sand)}
-.latest{margin-top:20px;font-size:1.12rem;max-width:62ch;color:var(--quiet)}
-.latest b{color:var(--paper);font-weight:600}
-.latest a{color:var(--paper)}
-.credit{position:absolute;right:24px;bottom:4px;font-size:.74rem;color:var(--mute)}
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 28px 20px; }
+.find input { flex: 1 1 260px; min-width: 0; min-height: 48px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 6px; background: var(--deep); color: var(--ink); font: 400 1rem/1.4 var(--sans); }
+.find input::placeholder { color: var(--soft); opacity: 1; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.kinds button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 400 .9375rem/1.3 var(--sans); cursor: pointer; }
+.kinds button.on { border-bottom-color: var(--cyan); color: var(--ink); font-weight: 600; }
 
-.strip{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
-.strip .row-s{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;align-items:end;height:56px}
-.strip .m{position:relative;height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0;cursor:pointer}
-.strip .m i{display:block;width:100%;min-height:2px;background:var(--rule);border-radius:1px 1px 0 0}
-.strip .m.has i{background:var(--sand)}
-.strip .m.hi i{background:var(--alarm)}
-.strip .m.dim i{opacity:.3}
-.strip .m:hover i,.strip .m:focus-visible i{outline:1px solid var(--paper)}
-.strip .yrs{display:grid;grid-template-columns:repeat(var(--y),1fr);margin-top:8px}
-.strip .yrs button{font:inherit;font-size:.9rem;background:none;border:0;color:var(--quiet);text-align:left;padding:4px 0;cursor:pointer;border-top:2px solid transparent}
-.strip .yrs button.on{color:var(--paper);border-top-color:var(--sand)}
-.strip .yrs button small{color:var(--mute);margin-left:6px}
-.strip .hint{font-size:.84rem;color:var(--mute);margin-top:6px;min-height:1.3em}
+.year { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 32px; padding-block: 8px; border-top: 1px solid var(--edge); }
+.year h2 { padding-top: 18px; font-size: 1.75rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.year h2 span { display: block; color: var(--soft); font-weight: 400; font-size: .9375rem; }
+.row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 2px 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.row h3 a { color: var(--ink); }
+.row p { color: var(--soft); font-size: .9375rem; }
+.row .k { color: var(--ink); }
+.row .src { display: grid; align-content: start; justify-items: end; gap: 0; color: var(--soft); font-size: .875rem; }
+.row .src a { display: inline-flex; align-items: center; min-height: 32px; color: var(--soft); }
+.none { padding-block: 40px; color: var(--soft); }
 
-.tools{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding:22px 0 8px;font-size:.95rem}
-.tools input{font:inherit;font-size:1rem;padding:8px 0;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--paper);min-width:260px;flex:1 1 260px;border-radius:0}
-.tools input::placeholder{color:var(--mute)}
-.tools input:focus{outline:none;border-bottom-color:var(--sand)}
-.kinds{display:flex;gap:18px;flex-wrap:wrap}
-.kinds button{font:inherit;background:none;border:0;color:var(--quiet);cursor:pointer;padding:6px 0;border-bottom:2px solid transparent}
-.kinds button.on{color:var(--paper);border-bottom-color:var(--sand)}
-.kinds button small{color:var(--mute);margin-left:4px}
+.read { margin-top: 48px; padding-block: 56px; background: var(--deep); border-top: 1px solid var(--line); }
+.read .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 24px 72px; }
+.read p { color: var(--soft); }
+.read p + p { margin-top: 12px; }
+.foot { background: var(--bg); }
 
-.ledger{margin-top:12px}
-.year{display:grid;grid-template-columns:210px 1fr;gap:0 24px;padding:30px 0 10px;border-top:1px solid var(--rule)}
-.year h2{font-size:clamp(3.4rem,8vw,6.4rem);line-height:.9;font-weight:300;letter-spacing:-.05em;color:var(--sand);font-variation-settings:"opsz" 96;position:sticky;top:20px;align-self:start}
-.year h2 small{display:block;font-size:.95rem;letter-spacing:0;font-weight:500;color:var(--mute);margin-top:12px;font-variation-settings:"opsz" 14}
-.rows{display:grid;gap:26px;padding-top:12px}
-.row{display:grid;grid-template-columns:72px 1fr auto;gap:4px 20px;align-items:baseline}
-.row time{color:var(--quiet);font-variant-numeric:tabular-nums;font-size:.95rem;white-space:nowrap}
-.row .who{font-size:1.22rem;font-weight:600;letter-spacing:-.015em;line-height:1.25;text-decoration:none}
-.row .who:hover{text-decoration:underline;text-decoration-color:var(--sand);text-underline-offset:4px}
-.row .what{grid-column:2;color:var(--quiet);font-size:.95rem;max-width:68ch}
-.row .what .k{font-weight:600}
-.row .what .k.leak,.row .what .k.breach,.row .what .k.stealer{color:var(--alarm)}
-.row .what .k.ransomware{color:var(--amber)}
-.row .what .k.defacement,.row .what .k.ddos{color:var(--violet)}
-.row .what .crit{color:var(--alarm)}
-.row .src{grid-column:3;grid-row:1/3;text-align:right;font-size:.86rem;color:var(--mute);display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-.row .src a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--rule)}
-.row .src a:hover{color:var(--paper);border-bottom-color:var(--paper)}
-.row .sum{grid-column:2;color:var(--mute);font-size:.9rem;max-width:68ch}
-.empty{padding:40px 0;color:var(--mute)}
-
-.about{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:32px;font-size:.97rem;color:var(--quiet)}
-.about h3{color:var(--paper);font-size:1.05rem;font-weight:600;margin-bottom:8px}
-.about p+p{margin-top:10px}
-.about a{color:var(--paper)}
-.demo-note{margin:14px 0 28px;max-width:880px;font-size:.86rem;color:var(--quiet);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:color-mix(in srgb,var(--ink) 70%,transparent)}.demo-note strong{color:var(--paper)}.demo-note .ar{margin-top:6px}
-.about .ar{direction:rtl;text-align:right;font-size:1.02rem;line-height:1.9}
-
-footer{padding:34px 0 46px;margin-top:40px;border-top:1px solid var(--rule);color:var(--mute);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--quiet);text-decoration:none}
-footer a:hover{color:var(--paper)}
-
-@media(max-width:820px){
-  .mast{min-height:360px}.lead{padding-top:120px}.strip .row-s{height:40px}.strip .yrs button{font-size:.8rem}.strip .yrs button small{display:none}
-  .year{grid-template-columns:1fr;gap:12px}
-  .year h2{position:static;font-size:3rem}
-  .year h2 small{display:inline;margin-left:12px}
-  .row{grid-template-columns:1fr;gap:3px}
-  .row .what,.row .sum{grid-column:1}
-  .row .src{grid-column:1;grid-row:auto;text-align:left;flex-direction:row;flex-wrap:wrap;gap:14px;margin-top:4px}
-  .about{grid-template-columns:1fr}
-  .navlinks a:not(:last-child){display:none}
+@media (max-width: 760px) {
+  .year { grid-template-columns: minmax(0, 1fr); }
+  .year h2 { display: flex; align-items: baseline; gap: 12px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row .src { display: flex; align-items: center; gap: 16px; }
+  .read .wrap { grid-template-columns: minmax(0, 1fr); }
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.6v6.2c0 4.7 3.2 9 7.5 10.2 4.3-1.2 7.5-5.5 7.5-10.2V5.6z"/><path d="m9 12 2 2 4-4"/></svg>KWTCyberWatch</a>
-    <div class="navlinks"><a href="./#features">Features</a><a href="./#how">How it works</a><a href="https://github.com/SiteQ8/KWTCyberWatch" target="_blank" rel="noopener">GitHub</a><a href="demo/">Open the console</a></div>
-  </nav>
-
-  <div class="mast">
-    <img src="docs/attacks-hero.jpg" alt="" aria-hidden="true">
-    <div class="in">
-      <header class="lead">
-        <h1 id="h1">Loading the register of attack claims against Kuwaiti organisations.</h1>
-        <p class="latest" id="latest"></p>
-        <div class="demo-note" role="note">
-          <p><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
-          <p class="ar" dir="rtl" lang="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، وكل العلامات التجارية والنطاقات والجهات الواردة فيها وهمية.</p>
-        </div>
-      </header>
-      <span class="credit">Kuwait City, illustration</span>
-    </div>
+<a class="skip" href="#main"><span data-l="en">Skip to the content</span><span data-l="ar">انتقل إلى المحتوى</span></a>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="./"><img src="demo/icon.svg" width="40" height="40" alt=""><span>KWTCyberWatch</span></a>
+    <nav class="nav" aria-label="KWTCyberWatch">
+      <a class="sec" href="./#how"><span data-l="en">How it works</span><span data-l="ar">طريقة العمل</span></a>
+      <a class="sec" href="./#console"><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></a>
+      <a class="sec" href="./#run"><span data-l="en">Run it yourself</span><span data-l="ar">على خادمك</span></a>
+      <a href="about/"><span data-l="en">About</span><span data-l="ar">عن الأداة</span></a>
+      <a href="https://github.com/SiteQ8/KWTCyberWatch">GitHub</a>
+      <button type="button" class="lang" id="lang"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
+    </nav>
+    <a class="btn" href="demo/"><span data-l="en">Open the console</span><span data-l="ar">افتح الأداة</span></a>
   </div>
+</header>
 
-  <div class="strip" id="strip" aria-label="Claims per month"></div>
-
-  <div class="tools">
-    <input id="q" type="search" placeholder="Find an organisation, a group or a sector" aria-label="Search the register">
-    <div class="kinds" id="kinds" role="group" aria-label="Filter by kind"></div>
-  </div>
-
-  <div class="ledger" id="ledger"></div>
-
-  <section class="about">
-    <div>
-      <h3>How to read this register</h3>
-      <p>Each entry is what a public tracker, a press report or a forum post claims. Criminals inflate, recycle and sometimes invent their listings, so an entry is a reason to check, not a fact. If your organisation appears here, verify through your own incident response process and notify the authorities and your regulator as required.</p>
-      <p>The register collects only the organisation named, the date, the actor and a link to the public page. No leaked data is hosted, copied or linked. If an entry is wrong, fake or resolved, use the report link on the entry or write to <a href="mailto:site@hotmail.com">site@hotmail.com</a>. The raw list is available as <a href="feed/kuwait-attacks.json">JSON</a>.</p>
-    </div>
-    <div class="ar">
-      <h3>كيف تُقرأ هذه القائمة</h3>
-      <p>كل سطر هنا ادعاء منشور على موقع تسريب أو في الصحافة أو في منتدى وليس حادثة مؤكدة، فالمجرمون يبالغون ويعيدون نشر القديم وأحياناً يختلقون، لذلك السطر سبب للتحقق لا حقيقة ثابتة، وإذا ظهرت جهتك هنا فتحقق عبر إجراءات الاستجابة للحوادث لديك وأبلغ الجهات المختصة حسب المتطلبات.</p>
-      <p>لا تُستضاف هنا أي بيانات مسربة ولا تُنسخ ولا يُربط إليها، وإذا وجدت سطراً خاطئاً أو مزيفاً أو انتهت الحادثة فأبلغ من رابط الإبلاغ في السطر أو راسل site@hotmail.com.</p>
+<main id="main">
+  <section class="mast">
+    <img src="docs/attacks-hero.jpg" width="1344" height="576" alt="Illustration of Kuwait City at night from the sea, with the Kuwait Towers | رسم لمدينة الكويت ليلا من البحر وفيه أبراج الكويت">
+    <div class="wrap">
+      <h1><span data-l="en">A register of attack claims against organisations in Kuwait</span><span data-l="ar">سجل ادعاءات الهجمات على جهات في الكويت</span></h1>
+      <p id="latest"><span data-l="en">Loading the register</span><span data-l="ar">جار تحميل السجل</span></p>
+      <p class="sample" role="note"><span data-l="en"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</span><span data-l="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط، وكل علامة ونطاق وجهة فيها وهمية.</span></p>
     </div>
   </section>
 
-  <footer>
-    <span>© Ali AlEnezi (SiteQ8). KWTCyberWatch is MIT licensed. <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">Disclaimer</a></span>
-    <span><a href="./">Home</a> &nbsp; <a href="demo/">Console</a> &nbsp; <a href="feed/kuwait-attacks.json">JSON feed</a></span>
-  </footer>
-</div>
+  <div class="wrap">
+    <div class="strip" id="strip"></div>
+    <div class="find">
+      <input id="q" type="search" aria-label="Search the register | ابحث في السجل">
+      <div class="kinds" id="kinds" role="group" aria-label="Kind of claim | نوع الادعاء"></div>
+    </div>
+    <div id="ledger" aria-live="polite"></div>
+  </div>
+
+  <section class="read">
+    <div class="wrap">
+      <h2><span data-l="en">How to read it</span><span data-l="ar">كيف تقرأ السجل</span></h2>
+      <div>
+        <p><span data-l="en">Each entry is what a public tracker, a press report or a forum post claims. Criminals inflate their listings, publish old ones again and sometimes invent them, so an entry is a reason to check and not a fact. If your organisation appears here, verify it with your own incident response procedure, and notify the authorities and your regulator as required.</span><span data-l="ar">كل سطر هنا ادعاء منشور في موقع تسريب أو في الصحافة أو في منتدى وليس حادثة مؤكدة، فالمجرمون يبالغون ويعيدون نشر القديم ويختلقون أحيانا، لذلك عد السطر سببا للتحقق لا حقيقة ثابتة، وإذا ظهرت جهتك هنا فتحقق بإجراءات الاستجابة للحوادث عندك، وأبلغ الجهات المختصة بحسب المتطلبات.</span></p>
+        <p><span data-l="en">The register holds the name of the organisation, the date, who claimed it and a link to the public page. No leaked data is hosted, copied or linked. If an entry is wrong, fake or settled, use the report link beside it or write to <a href="mailto:site@hotmail.com">site@hotmail.com</a>. The list is also available as <a href="feed/kuwait-attacks.json">JSON</a>.</span><span data-l="ar">في السجل اسم الجهة والتاريخ ومن تبنى الادعاء ورابط الصفحة العامة، ولا تستضاف فيه بيانات مسربة ولا تنسخ ولا يوضع رابط إليها، وإذا وجدت سطرا خاطئا أو مزيفا أو انتهت حادثته فأبلغ من الرابط المجاور له أو راسل <a href="mailto:site@hotmail.com">site@hotmail.com</a>، والقائمة متاحة أيضا بصيغة <a href="feed/kuwait-attacks.json">JSON</a>.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2><span data-l="en">Disclaimer</span><span data-l="ar">تنويه</span></h2>
+      <p><span data-l="en">KWTCyberWatch is independent work by Ali AlEnezi and represents no government body or company. An entry in this register is an allegation made by others, not a finding of the tool.</span><span data-l="ar">KWTCyberWatch عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية أو شركة، وما في هذا السجل ادعاءات نشرها غيره وليست نتائج توصلت إليها الأداة.</span></p>
+    </div>
+    <ul>
+      <li><a href="./"><span data-l="en">Home</span><span data-l="ar">الصفحة الرئيسية</span></a></li>
+      <li><a href="demo/"><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></a></li>
+      <li><a href="https://github.com/SiteQ8/KWTCyberWatch"><span data-l="en">Code on GitHub</span><span data-l="ar">الشيفرة على GitHub</span></a></li>
+      <li><a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md"><span data-l="en">Terms of use</span><span data-l="ar">شروط الاستخدام</span></a></li>
+    </ul>
+  </div>
+</footer>
+
 <script>
-(async()=>{
-  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const day=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[+m-1]}`;};
-  const long=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[+m-1]} ${y}`;};
-  const KIND={ransomware:'listed on a ransomware leak site',leak:'data offered or leaked',breach:'access or breach claimed',stealer:'credentials in stealer logs',defacement:'website defaced',ddos:'service knocked offline'};
-  const report=i=>'mailto:site@hotmail.com?subject='+encodeURIComponent(`Attacks on Kuwait register: ${i.victim} (${i.id})`)+'&body='+encodeURIComponent(`Entry: ${i.victim}\nDate: ${i.date}\nSource: ${i.url}\n\nWhat is wrong (error, fake claim, resolved, other):\n`);
-  const h1=document.getElementById('h1'),latest=document.getElementById('latest'),ledger=document.getElementById('ledger'),q=document.getElementById('q'),kinds=document.getElementById('kinds');
+(async function () {
+  'use strict';
+  const root = document.documentElement, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const two = (en, ar) => `<span data-l="en">${en}</span><span data-l="ar">${ar}</span>`;
+  const bdi = (s) => `<bdi>${esc(s)}</bdi>`;
+  const MONTH = [['January', 'يناير'], ['February', 'فبراير'], ['March', 'مارس'], ['April', 'أبريل'], ['May', 'مايو'], ['June', 'يونيو'], ['July', 'يوليو'], ['August', 'أغسطس'], ['September', 'سبتمبر'], ['October', 'أكتوبر'], ['November', 'نوفمبر'], ['December', 'ديسمبر']];
+  const KIND = {
+    ransomware: ['Listed on a ransomware site', 'اسمها على موقع لبرمجيات الفدية', 'Ransomware', 'برمجيات الفدية'],
+    leak: ['Data offered or leaked', 'بيانات معروضة أو مسربة', 'Leaks', 'التسريبات'],
+    breach: ['Access or breach claimed', 'ادعاء دخول أو اختراق', 'Breaches', 'الاختراقات'],
+    stealer: ['Passwords in stealer logs', 'كلمات مرور في سجلات برمجيات السرقة', 'Stealer logs', 'سجلات برمجيات السرقة'],
+    defacement: ['Website defaced', 'تشويه الموقع', 'Defacements', 'تشويه المواقع'],
+    ddos: ['Service knocked offline', 'تعطيل الخدمة', 'Outages', 'تعطيل الخدمات']
+  };
+  const SECTOR = { Retail: 'التجزئة', Finance: 'المال', Telecom: 'الاتصالات', Energy: 'الطاقة', Transport: 'النقل', Government: 'الحكومة', Health: 'الصحة', Education: 'التعليم', Technology: 'التقنية', Industry: 'الصناعة' };
+  const claims = (n) => [`${n} ${n === 1 ? 'claim' : 'claims'}`, n === 1 ? 'ادعاء واحد' : n === 2 ? 'ادعاءان' : n < 11 ? `${n} ادعاءات` : `${n} ادعاء`];
+  const day = (d, y) => { const t = d.split('-'), m = MONTH[t[1] - 1]; return [`${+t[2]} ${m[0]}${y ? ' ' + t[0] : ''}`, `${+t[2]} ${m[1]}${y ? ' ' + t[0] : ''}`]; };
+
+  function words() {
+    const ar = root.lang === 'ar';
+    document.title = ar ? 'سجل ادعاءات الهجمات على جهات في الكويت' : 'A register of attack claims against organisations in Kuwait';
+    $('q').placeholder = ar ? 'اسم جهة أو مجموعة أو قطاع' : 'An organisation, a group or a sector';
+    document.querySelectorAll('a[href="about/"], a[href="about/en/"]').forEach((a) => a.setAttribute('href', ar ? 'about/' : 'about/en/'));
+  }
+  $('lang').addEventListener('click', () => {
+    const ar = root.lang !== 'ar'; root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr';
+    try { localStorage.setItem('kcw_lang', root.lang); } catch (e) { /* storage is off */ }
+    words();
+  });
+  words();
+
   let d;
-  try{d=await (await fetch('feed/kuwait-attacks.json',{cache:'no-store'})).json();}
-  catch(e){h1.textContent='The register could not be loaded. Reload the page or open the JSON feed directly.';return;}
-  const items=d.items;const years=Object.keys(d.by_year).sort();
-  h1.innerHTML=`<em>${d.count}</em> public claims of attacks on Kuwaiti organisations since ${esc(years[0])}.`;
-  const l=items[0];
-  if(l){latest.innerHTML=`The latest is <b>${esc(l.victim)}</b>, ${long(l.date)}: ${esc(KIND[l.kind]||l.kind)}${l.actor?` by ${esc(l.actor)}`:''}, reported by <a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.source)}</a>. Register updated ${long(d.generated.slice(0,10))}.`;}
-  // month strip: one bar per month from the first year to now; red when a critical sector was hit
-  const strip=document.getElementById('strip');let year='';
-  const now=new Date();const y0=+years[0];const months=[];
-  for(let y=y0;y<=now.getFullYear();y++)for(let m=0;m<12;m++){if(y===now.getFullYear()&&m>now.getMonth())break;months.push({y,m,n:0,hi:0});}
-  items.forEach(i=>{const [y,m]=i.date.split('-').map(Number);const c=months.find(x=>x.y===y&&x.m===m-1);if(c){c.n++;if(i.severity==='high')c.hi++;}});
-  const max=Math.max(1,...months.map(x=>x.n));
-  const yrs=[...new Set(months.map(x=>x.y))];
-  strip.style.setProperty('--n',months.length);strip.style.setProperty('--y',yrs.length);
-  strip.innerHTML=`<div class="row-s">${months.map((x,k)=>`<button class="m${x.n?' has':''}${x.hi?' hi':''}" data-k="${k}" data-y="${x.y}" aria-label="${MON[x.m]} ${x.y}: ${x.n} ${x.n===1?'claim':'claims'}"><i style="height:${x.n?Math.max(14,Math.round(x.n/max*100)):4}%"></i></button>`).join('')}</div>
-    <div class="yrs">${yrs.map(y=>`<button data-y="${y}" class="${year===String(y)?'on':''}">${y}<small>${d.by_year[y]||0}</small></button>`).join('')}</div>
-    <p class="hint" id="hint">Each bar is a month. Red months include a critical sector. Pick a year to narrow the list.</p>`;
-  const hint=document.getElementById('hint');
-  strip.addEventListener('mouseover',e=>{const b=e.target.closest('.m');if(!b)return;const x=months[+b.dataset.k];hint.textContent=`${MON[x.m]} ${x.y}: ${x.n} ${x.n===1?'claim':'claims'}${x.hi?`, ${x.hi} in a critical sector`:''}.`;});
-  strip.addEventListener('mouseout',e=>{if(e.target.closest('.m'))hint.textContent='Each bar is a month. Red months include a critical sector. Pick a year to narrow the list.';});
-  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.y;year=(year===y)?'':y;[...strip.querySelectorAll('.yrs button')].forEach(c=>c.classList.toggle('on',c.dataset.y===year));[...strip.querySelectorAll('.m')].forEach(c=>c.classList.toggle('dim',!!year&&c.dataset.y!==year));render();if(b.classList.contains('m'))document.getElementById('ledger').scrollIntoView({behavior:'smooth',block:'start'});});
-  const kindSet=[...new Set(items.map(i=>i.kind))];let kind='';
-  kinds.innerHTML=`<button class="on" data-k="">Everything<small>${items.length}</small></button>`+kindSet.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${items.filter(i=>i.kind===k).length}</small></button>`).join('');
-  kinds.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;[...kinds.children].forEach(c=>c.classList.toggle('on',c===b));render();});
-  q.addEventListener('input',render);
-  function render(){
-    const s=q.value.trim().toLowerCase();
-    const out=items.filter(i=>(!kind||i.kind===kind)&&(!year||i.date.startsWith(year))&&(!s||[i.victim,i.actor,i.sectors.join(' '),i.source,i.summary].join(' ').toLowerCase().includes(s)));
-    if(!out.length){ledger.innerHTML='<p class="empty">Nothing matches. Clear the search, the year or the kind.</p>';return;}
-    const byYear={};out.forEach(i=>{(byYear[i.date.slice(0,4)]=byYear[i.date.slice(0,4)]||[]).push(i);});
-    ledger.innerHTML=Object.keys(byYear).sort().reverse().map(y=>`<section class="year"><h2>${y}<small>${byYear[y].length} ${byYear[y].length===1?'claim':'claims'}</small></h2><div class="rows">${byYear[y].map(i=>`
-      <article class="row">
-        <time datetime="${esc(i.date)}">${day(i.date)}</time>
-        <a class="who" href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.victim)}</a>
-        <div class="src"><span>${esc(i.source)}</span><a href="${report(i)}" title="Report an error or a fake claim">Report</a></div>
-        <p class="what"><span class="k ${esc(i.kind)}">${esc(KIND[i.kind]||i.kind)}</span>${i.actor?`, claimed by ${esc(i.actor)}`:''}${i.sectors.length?`. ${esc(i.sectors.join(', '))}`:''}${i.severity==='high'?` <span class="crit">(critical sector)</span>`:''}</p>
-        ${i.summary?`<p class="sum">${esc(i.summary)}</p>`:''}
-      </article>`).join('')}</div></section>`).join('');
+  try { d = await (await fetch('feed/kuwait-attacks.json', { cache: 'no-store' })).json(); }
+  catch (e) { $('latest').innerHTML = two('The register did not load. Try again, or open the JSON list.', 'لم يحمل السجل، فحاول مرة أخرى أو افتح القائمة بصيغة JSON.'); return; }
+  const items = d.items, years = Object.keys(d.by_year).sort();
+  const last = items[0];
+  if (last) {
+    const n = claims(d.count), t = day(last.date, true), k = KIND[last.kind] || [last.kind, last.kind];
+    $('latest').innerHTML = two(`${n[0]} since ${esc(years[0])}. The latest is about <b>${esc(last.victim)}</b>, on ${t[0]}: ${k[0].toLowerCase()}.`, `${n[1]} منذ ${esc(years[0])}، وآخرها عن <b>${bdi(last.victim)}</b> في ${t[1]}: ${k[1]}.`);
+  }
+
+  /* a bar for each month, red when a critical sector was named */
+  const strip = $('strip'), now = new Date(), months = [];
+  for (let y = +years[0]; y <= now.getFullYear(); y++) for (let m = 0; m < 12; m++) { if (y === now.getFullYear() && m > now.getMonth()) break; months.push({ y, m, n: 0, hi: 0 }); }
+  items.forEach((i) => { const t = i.date.split('-').map(Number), c = months.find((x) => x.y === t[0] && x.m === t[1] - 1); if (c) { c.n++; if (i.severity === 'high') c.hi++; } });
+  const max = Math.max(1, ...months.map((x) => x.n)), yrs = [...new Set(months.map((x) => x.y))];
+  strip.style.setProperty('--n', months.length);
+  strip.style.setProperty('--cols', yrs.map((y) => months.filter((x) => x.y === y).length + 'fr').join(' '));
+  const help = two('Each bar is a month, and a red one has a claim about a critical sector. Choose a year to see it alone.', 'كل عمود شهر، والأحمر فيه ادعاء عن قطاع حيوي، واختر سنة لتعرضها وحدها.');
+  strip.innerHTML = `<div class="bars">${months.map((x, k) => { const c = claims(x.n); return `<button type="button" class="m${x.hi ? ' hi' : ''}" data-k="${k}" data-y="${x.y}" aria-label="${MONTH[x.m][0]} ${x.y}: ${c[0]} | ${MONTH[x.m][1]} ${x.y}: ${x.n ? c[1] : 'لا ادعاء'}"><i style="height:${x.n ? Math.round(x.n / max * 100) : 0}%"></i></button>`; }).join('')}</div>
+    <div class="yrs">${yrs.map((y) => `<button type="button" data-y="${y}">${y}</button>`).join('')}</div><p id="hint">${help}</p>`;
+  let year = '', kind = '';
+  const tell = (b) => { const x = months[+b.dataset.k], c = claims(x.n); $('hint').innerHTML = two(`${MONTH[x.m][0]} ${x.y}: ${x.n ? c[0] : 'no claims'}`, `${MONTH[x.m][1]} ${x.y}: ${x.n ? c[1] : 'لا ادعاء'}`); };
+  strip.addEventListener('pointerover', (e) => { const b = e.target.closest('.m'); if (b) tell(b); });
+  strip.addEventListener('pointerout', (e) => { if (e.target.closest('.m')) $('hint').innerHTML = help; });
+  strip.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    year = year === b.dataset.y ? '' : b.dataset.y;
+    strip.querySelectorAll('.yrs button').forEach((c) => c.classList.toggle('on', c.dataset.y === year));
+    strip.querySelectorAll('.m').forEach((c) => c.classList.toggle('dim', !!year && c.dataset.y !== year));
+    render();
+  });
+
+  const kinds = $('kinds'), set = [...new Set(items.map((i) => i.kind))];
+  kinds.innerHTML = `<button type="button" class="on" data-k="">${two('Everything', 'الكل')}</button>` + set.map((k) => { const w = KIND[k] || [0, 0, k, k]; return `<button type="button" data-k="${esc(k)}">${two(esc(w[2]), esc(w[3]))}</button>`; }).join('');
+  kinds.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; [...kinds.children].forEach((c) => c.classList.toggle('on', c === b)); render(); });
+  $('q').addEventListener('input', render);
+
+  const report = (i) => 'mailto:site@hotmail.com?subject=' + encodeURIComponent(`Attack register: ${i.victim} (${i.id})`) + '&body=' + encodeURIComponent(`Entry: ${i.victim}\nDate: ${i.date}\nSource: ${i.url}\n\nWhat is wrong with it:\n`);
+  function row(i) {
+    const t = day(i.date), k = KIND[i.kind] || [i.kind, i.kind], hi = i.severity === 'high';
+    const en = esc(k[0]) + (i.actor ? `, claimed by ${esc(i.actor)}` : '') + (i.sectors.length ? `. ${esc(i.sectors.join(', '))}${hi ? ', a critical sector' : ''}` : '');
+    const ar = esc(k[1]) + (i.actor ? `، وتبنى ذلك ${bdi(i.actor)}` : '') + (i.sectors.length ? `، والقطاع ${esc(i.sectors.map((s) => SECTOR[s] || s).join('، '))}${hi ? ' وهو قطاع حيوي' : ''}` : '');
+    return `<article class="row"><time datetime="${esc(i.date)}">${two(t[0], t[1])}</time><div><h3><a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${bdi(i.victim)}</a></h3><p class="k">${two(en, ar)}</p>${i.summary ? `<p>${two(esc(i.summary), i.summary_ar ? esc(i.summary_ar) : bdi(i.summary))}</p>` : ''}</div><div class="src"><bdi>${esc(i.source)}</bdi><a href="${report(i)}">${two('Report an error', 'أبلغ عن خطأ')}</a></div></article>`;
+  }
+  function render() {
+    const s = $('q').value.trim().toLowerCase();
+    const out = items.filter((i) => (!kind || i.kind === kind) && (!year || i.date.startsWith(year)) && (!s || [i.victim, i.actor, i.sectors.join(' '), i.sectors.map((x) => SECTOR[x] || '').join(' '), i.source, i.summary, i.summary_ar].join(' ').toLowerCase().includes(s)));
+    if (!out.length) { $('ledger').innerHTML = `<p class="none">${two('Nothing matches. Clear the search, the year or the kind.', 'لا شيء يطابق بحثك، فامسح البحث أو السنة أو النوع.')}</p>`; return; }
+    const by = {};
+    out.forEach((i) => { (by[i.date.slice(0, 4)] = by[i.date.slice(0, 4)] || []).push(i); });
+    $('ledger').innerHTML = Object.keys(by).sort().reverse().map((y) => { const c = claims(by[y].length); return `<section class="year"><h2>${y} <span>${two(c[0], c[1])}</span></h2><div>${by[y].map(row).join('')}</div></section>`; }).join('');
   }
   render();
 })();

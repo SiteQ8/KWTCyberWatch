@@ -1,238 +1,389 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="KWTCyberWatch — open-source phishing detection and brand protection for Kuwait. Live Certificate Transparency tailing, typosquat hunting and brand-impersonation alerts, running entirely in your browser or self-hosted with a Python API.">
-<meta name="theme-color" content="#060a14">
-<meta property="og:title" content="KWTCyberWatch — Kuwait Phishing Detection & Brand Protection">
-<meta property="og:description" content="Live CT log monitoring, typosquat hunting and brand-impersonation alerts for Kuwait. No third-party feed. Runs in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KWTCyberWatch, phishing detection and brand protection for Kuwait</title>
+<meta name="description" content="KWTCyberWatch reads the public certificate logs as they are written, finds the names that imitate the brands you protect in Kuwait, and opens an alert for each one. It runs in the browser or on your own server.">
+<meta name="author" content="Ali AlEnezi">
+<meta name="theme-color" content="#071527">
+<link rel="canonical" href="https://kwtcyberwatch.3li.info/">
+<meta property="og:title" content="KWTCyberWatch, phishing detection and brand protection for Kuwait">
+<meta property="og:description" content="Reads the public certificate logs, finds the names that imitate the brands you protect, and opens an alert for each one.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kwtcyberwatch.3li.info/">
-<link rel="canonical" href="https://kwtcyberwatch.3li.info/">
-<meta property="og:image" content="https://kwtcyberwatch.3li.info/docs/screenshots/02-dashboard.png">
 <link rel="icon" href="demo/icon.svg" type="image/svg+xml">
-<title>KWTCyberWatch — Kuwait Phishing Detection & Brand Protection</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+  // the language of the last visit, or the browser's own
+  (function () {
+    var l = ''; try { l = localStorage.getItem('kcw_lang') || ''; } catch (e) { /* storage is off */ }
+    if (l === 'ar' || (!l && /^ar\b/.test(navigator.language || ''))) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  })();
+</script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#060a14;--bg-deep:#0b1424;--card:#101c30;--border:#1c2f4d;--cyan:#00d4ff;--cyan-glow:#00d4ff30;--purple:#b388ff;--green:#00e676;--red:#ff3355;--orange:#ff8c00;--text:#e9eef7;--dim:#8c9db8;--muted:#5a6b86;--grad:linear-gradient(135deg,#00d4ff,#0090ff);--grid:#ffffff07;--radius:14px;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#eef2f8;--bg-deep:#fff;--card:#fff;--border:#d9e1ee;--cyan:#0077cc;--cyan-glow:#0077cc1f;--purple:#6b4fd8;--green:#0b9a55;--red:#d81b45;--orange:#c96a00;--text:#0f1b2d;--dim:#4d5d77;--muted:#7d8ca5;--grid:#0f1b2d08;color-scheme:light}}
-html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--cyan);text-decoration:none}
-code,pre{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(1100px 600px at 10% -10%,#0d2a52 0%,transparent 60%),radial-gradient(900px 500px at 100% 100%,#2a1a5a40 0%,transparent 60%),var(--bg)}
-.bg::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%)}
-@media(prefers-color-scheme:light){.bg{background:radial-gradient(1100px 600px at 10% -10%,#d6e8ff 0%,transparent 60%),radial-gradient(900px 500px at 100% 100%,#ece4ff 0%,transparent 60%),var(--bg)}}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--text)}
-.brand span{color:var(--cyan)}.brand svg{width:26px;height:26px}
-.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.links a{padding:8px 12px;border-radius:9px;font-size:.85rem;font-weight:600;color:var(--dim)}
-.links a:hover{color:var(--text);background:var(--card)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:.92rem;background:var(--grad);color:#fff;box-shadow:0 8px 24px var(--cyan-glow);transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:none}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:56px 0 40px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #00e67626;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:22px 0 18px}
-h1 .g{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:1.08rem;color:var(--dim);max-width:56ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.stats{display:flex;flex-wrap:wrap;margin-top:32px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);width:fit-content;max-width:100%}
-.stats>div{display:flex;flex-direction:column;padding:14px 22px;border-right:1px solid var(--border);min-width:120px}
-.stats>div:last-child{border-right:none}
-.stats b{font-family:'JetBrains Mono',monospace;font-size:1.35rem}
-.stats span{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.shot{border-radius:16px;border:1px solid var(--border);box-shadow:0 30px 80px #00000080;overflow:hidden;background:var(--card)}
-.shot img{display:block;width:100%;height:auto}
-section{padding:56px 0}
-h2{font-size:1.9rem;letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
-.sub{color:var(--dim);max-width:70ch;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{padding:20px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(180deg,#ffffff05,transparent 50%),var(--card);transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-2px);border-color:var(--cyan)}
-.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cyan-glow);color:var(--cyan);margin-bottom:12px}
-.ico svg{width:18px;height:18px}
-.card h3{font-size:1rem;margin-bottom:6px}
-.card p{font-size:.84rem;color:var(--dim)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
-.step{padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);position:relative}
-.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--cyan);font-size:.8rem;letter-spacing:.1em}
-.step h3{margin:8px 0 6px;font-size:1.02rem}.step p{font-size:.85rem;color:var(--dim)}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.shots figure{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
-.shots img{display:block;width:100%;height:auto}
-.shots figcaption{padding:10px 14px;font-size:.78rem;color:var(--dim);border-top:1px solid var(--border)}
-pre{background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:18px 20px;font-size:.8rem;line-height:1.7;overflow:auto;color:var(--text)}
-pre .c{color:var(--muted)}pre .k{color:var(--cyan)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.84rem}
-.kv dt{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:.76rem;white-space:nowrap}
-.kv dd{color:var(--dim)}
-footer{padding:36px 0 44px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--dim)}
-.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--cyan-glow);color:var(--cyan);border:1px solid #00d4ff55;margin-left:8px;vertical-align:middle}
-.reg{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
-.reg .big{font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;letter-spacing:-.04em;font-weight:800}
-.reg .big em{font-style:normal;color:var(--orange)}
-.reg .say{color:var(--dim);margin-top:14px;max-width:44ch}
-.reg .say a{color:var(--text);border-bottom:1px solid var(--border)}
-.reg ol{list-style:none;display:grid;gap:14px;border-top:1px solid var(--border);padding-top:16px}
-.reg li{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline}
-.reg li time{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
-.reg li a{color:var(--text);font-weight:700;font-size:1.02rem}
-.reg li small{display:block;color:var(--dim);font-size:.84rem;margin-top:2px}
-.reg li .k{font-weight:600}
-.reg li .k.ransomware{color:var(--orange)}.reg li .k.leak,.reg li .k.breach,.reg li .k.stealer{color:var(--red)}.reg li .k.defacement,.reg li .k.ddos{color:var(--purple)}
-.reg .more{margin-top:18px;font-size:.9rem}
-.reg .more a{color:var(--text);border-bottom:1px solid var(--border)}
-.reg .note{margin-top:8px;font-size:.78rem;color:var(--muted)}
-@media(max-width:960px){.reg{grid-template-columns:1fr}}
-@media(max-width:960px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.two{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
-@media(max-width:560px){.stats>div{min-width:0;flex:1 1 40%;padding:12px 14px}nav .links a:not(.btn){display:none}}
+.hero { padding-block: clamp(40px, 5vw, 72px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px 72px; align-items: center; }
+.hero h1 { font-size: clamp(2.125rem, 1.3rem + 2.9vw, 3.5rem); line-height: 1.16; letter-spacing: -.015em; overflow-wrap: break-word; }
+html[lang='ar'] .hero h1 { line-height: 1.38; letter-spacing: 0; }
+.lead { max-width: 32em; margin-block: 24px 32px; color: var(--soft); font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.65; }
+html[lang='ar'] .lead { line-height: 1.9; }
+
+/* the check, with the address bar of the logo */
+.check { padding: clamp(20px, 2.4vw, 32px); background: var(--deep); border: 1px solid var(--line); border-radius: 10px; }
+.check h2 { font-size: 1.25rem; }
+.bar { display: flex; align-items: stretch; margin-top: 16px; background: var(--paper); border-radius: 8px; overflow: hidden; }
+.bar:focus-within { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.bar input { flex: 1; min-width: 0; min-height: 56px; padding: 8px 20px; border: 0; background: none; color: var(--on-paper); font: 400 1.125rem/1.4 var(--mono); direction: ltr; text-align: left; }
+.bar input:focus { outline: 0; }
+.bar input::placeholder { color: var(--paper-soft); }
+.bar button { display: grid; place-items: center; width: 64px; padding: 0; border: 0; background: var(--cyan); color: var(--on-cyan); cursor: pointer; }
+.bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.try { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+.try button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--soft); font: 400 .9375rem/1.3 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; cursor: pointer; }
+.found { margin-top: 12px; }
+.found .name { font-size: 1.25rem; line-height: 1.5; }
+.found .name mark { background: none; color: var(--cyan); }
+.score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.score b { font-weight: 600; }
+.score .n { font-size: 1.75rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.lv-critical b { color: var(--red); } .lv-high b { color: var(--amber); } .lv-medium b { color: var(--yellow); } .lv-low b, .lv-clean b { color: var(--green); }
+.why { margin-top: 12px; border-top: 1px solid var(--line); }
+.why li { display: flex; justify-content: space-between; gap: 16px; padding-block: 6px; border-bottom: 1px solid var(--line); font-size: .9375rem; line-height: 1.6; }
+.why li > :last-child { flex: none; color: var(--soft); direction: ltr; font-variant-numeric: tabular-nums; }
+.check .small { margin-top: 16px; color: var(--soft); font-size: .875rem; }
+
+.band { padding-block: clamp(56px, 6vw, 88px); }
+.band.deep { background: var(--deep); border-block: 1px solid var(--line); }
+.band h2 + p { margin-top: 12px; color: var(--soft); max-width: 62ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px 72px; align-items: start; }
+.rows > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 24px; padding-block: 24px; border-top: 1px solid var(--line); }
+.rows > div:last-child { border-bottom: 1px solid var(--line); }
+.rows dt { font-weight: 600; }
+.rows dd { color: var(--soft); }
+
+.screen { display: block; margin-top: 40px; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; background: var(--deep); }
+.screen img { width: 100%; }
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 72px; margin-top: 32px; }
+.parts > div { padding-block: 20px; border-top: 1px solid var(--line); }
+.parts dt { font-weight: 600; }
+.parts dd { margin-top: 4px; color: var(--soft); }
+
+.sample { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 6px; font-size: .9375rem; color: var(--soft); }
+.sample strong { color: var(--ink); font-weight: 600; }
+.claims li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+.claims li:last-child { border-bottom: 1px solid var(--line); }
+.claims time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.claims b { font-weight: 600; }
+.claims p { color: var(--soft); font-size: .9375rem; }
+.split .btn { margin-top: 24px; }
+
+.run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; margin-top: 32px; align-items: start; }
+pre { padding: 24px; background: var(--deep); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: .875rem; line-height: 1.75; direction: ltr; text-align: left; overflow-x: auto; }
+pre i { color: var(--soft); font-style: normal; }
+.run .rows > div { padding-block: 14px; }
+
+@media (max-width: 960px) {
+  .hero .wrap, .split, .run { grid-template-columns: minmax(0, 1fr); }
+  .parts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .rows > div, .claims li { grid-template-columns: minmax(0, 1fr); }
+  .bar input { font-size: 1rem; padding-inline: 14px; }
+  .bar button { width: 56px; }
+  pre { padding: 16px; font-size: .8125rem; }
+}
 </style>
+<meta property="og:image" content="https://kwtcyberwatch.3li.info/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<div class="bg"></div>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.6v6.2c0 4.7 3.2 9 7.5 10.2 4.3-1.2 7.5-5.5 7.5-10.2V5.6z"/><path d="m9 12 2 2 4-4"/></svg>KWT<span>CyberWatch</span></a>
-    <div class="links">
-      <a href="#attacks">Attacks on Kuwait</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#selfhost">Self-host</a><a href="#legal">Legal</a>
-      <a href="https://github.com/SiteQ8/KWTCyberWatch" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="demo/">Open the console →</a>
-    </div>
-  </nav>
+<a class="skip" href="#main"><span data-l="en">Skip to the content</span><span data-l="ar">انتقل إلى المحتوى</span></a>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="./"><img src="demo/icon.svg" width="40" height="40" alt=""><span>KWTCyberWatch</span></a>
+    <nav class="nav" aria-label="KWTCyberWatch">
+      <a class="sec" href="#how"><span data-l="en">How it works</span><span data-l="ar">طريقة العمل</span></a>
+      <a class="sec" href="#console"><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></a>
+      <a class="sec" href="#attacks"><span data-l="en">Attack register</span><span data-l="ar">سجل الهجمات</span></a>
+      <a class="sec" href="#run"><span data-l="en">Run it yourself</span><span data-l="ar">على خادمك</span></a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <a href="https://github.com/SiteQ8/KWTCyberWatch">GitHub</a>
+      <button type="button" class="lang" id="lang"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
+    </nav>
+    <a class="btn" href="demo/"><span data-l="en">Open the console</span><span data-l="ar">افتح الأداة</span></a>
+  </div>
+</header>
 
-  <header class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Live · open source · runs in your browser</div>
-      <h1>Phishing detection &amp; brand protection for <span class="g">Kuwait</span></h1>
-      <p class="lede">KWTCyberWatch watches Certificate Transparency logs the moment certificates are issued, hunts typosquats of Kuwaiti banks, telecoms and government services, and turns every look-alike into a triaged alert. No third-party feed. Nothing leaves your browser.</p>
-      <div class="cta">
-        <a class="btn" href="demo/">Open the live console</a>
-        <a class="btn ghost" href="https://github.com/SiteQ8/KWTCyberWatch" target="_blank" rel="noopener">Source on GitHub</a>
-      </div>
-      <div class="stats">
-        <div><b>26</b><span>brand profiles</span></div>
-        <div><b>84</b><span>Kuwait keywords</span></div>
-        <div><b>2</b><span>CT log APIs</span></div>
-        <div><b>440+</b><span>tests</span></div>
-      </div>
-    </div>
-    <div class="shot"><img src="docs/screenshots/02-dashboard.png" alt="KWTCyberWatch dashboard" loading="eager"></div>
-  </header>
-
-  <section id="attacks">
-    <div class="reg">
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <p class="big" id="reg-big">Attack claims against Kuwaiti organisations</p>
-        <p class="say" id="reg-say">Public ransomware listings, leak sales and breach claims, gathered from public trackers and press for awareness. Every entry is an allegation, not a confirmed incident.</p>
-        <p class="more"><a href="attacks.html">Open the full register</a></p>
-        <p class="note"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
+        <h1><span data-l="en">Phishing detection and brand protection for Kuwait</span><span data-l="ar">رصد التصيد وحماية العلامات التجارية في الكويت</span></h1>
+        <p class="lead"><span data-l="en">KWTCyberWatch reads the public certificate logs as they are written, catches names that imitate the brands you protect, and opens an alert for each one.</span><span data-l="ar">تقرأ الأداة سجلات الشهادات العامة أولا بأول، وتلتقط الأسماء التي تقلد العلامات التي تحميها، ثم تفتح لكل اسم تنبيها تراجعه وتتابعه.</span></p>
+        <div class="actions">
+          <a class="btn" href="demo/"><span data-l="en">Open the console</span><span data-l="ar">افتح الأداة</span></a>
+          <a class="btn line" href="https://github.com/SiteQ8/KWTCyberWatch"><span data-l="en">Code on GitHub</span><span data-l="ar">الشيفرة على GitHub</span></a>
+        </div>
       </div>
-      <ol id="reg-list"><li><time></time><span style="color:var(--muted)">Loading the register.</span></li></ol>
+
+      <div class="check" id="check">
+        <h2><span data-l="en">Check a domain name</span><span data-l="ar">افحص اسم نطاق</span></h2>
+        <form class="bar" id="form">
+          <input id="q" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="dba-secure-login.xyz" aria-label="Domain name | اسم النطاق">
+          <button type="submit" aria-label="Check | افحص"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+        </form>
+        <div class="try">
+          <button type="button" data-try="dbа.com"><span data-l="en">Another alphabet</span><span data-l="ar">أبجدية أخرى</span></button>
+          <button type="button" data-try="moi-kw-fines.online"><span data-l="en">A government name</span><span data-l="ar">اسم جهة حكومية</span></button>
+          <button type="button" data-try="login.dba.example"><span data-l="en">The brand itself</span><span data-l="ar">العلامة نفسها</span></button>
+        </div>
+        <div class="found" id="found" aria-live="polite">
+          <p class="name"><bdi class="host" dir="ltr"><mark>dba</mark>-secure-login.xyz</bdi></p>
+          <p class="score lv-critical"><b class="n" dir="ltr">97</b> <span><span data-l="en">of 100, <b>critical risk</b></span><span data-l="ar">من 100، <b>خطر حرج</b></span></span></p>
+          <ul class="why">
+            <li><span><span data-l="en">The brand name dba joined to secure, login</span><span data-l="ar">اسم العلامة <bdi>dba</bdi> مركب مع <bdi>secure, login</bdi></span></span><span>+35</span></li>
+            <li><span><span data-l="en">Lure word: login</span><span data-l="ar">كلمة استدراج: <bdi>login</bdi></span></span><span>+12</span></li>
+            <li><span><span data-l="en">Lure word: secure</span><span data-l="ar">كلمة استدراج: <bdi>secure</bdi></span></span><span>+12</span></li>
+            <li><span><span data-l="en">A brand of critical priority</span><span data-l="ar">علامة ذات أولوية حرجة</span></span><span>+10</span></li>
+            <li><span><span data-l="en">An ending that is often abused: .xyz</span><span data-l="ar">نهاية يكثر استغلالها: <bdi dir="ltr">.xyz</bdi></span></span><span>+10</span></li>
+            <li><span><span data-l="en">Brand and lure word together</span><span data-l="ar">اجتماع العلامة وكلمة الاستدراج</span></span><span>+10</span></li>
+            <li><span><span data-l="en">A brand name on such an ending</span><span data-l="ar">اسم علامة على هذه النهاية</span></span><span>+8</span></li>
+          </ul>
+        </div>
+        <p class="small"><span data-l="en">The check runs in this page and looks nothing up. The brand dba, Demo Bank A, is fictional.</span><span data-l="ar">يجري الفحص داخل هذه الصفحة ولا يستعلم عن أي نطاق، والعلامة <bdi>dba</bdi> وهمية واسمها <bdi>Demo Bank A</bdi>.</span></p>
+      </div>
     </div>
   </section>
 
-  <section id="features">
-    <h2>Built for analysts, not demos</h2>
-    <p class="sub">Every number in the console comes from real Certificate Transparency entries, real DNS answers and real registration data. The full detection engine is ported to JavaScript and parity-tested against the Python backend.</p>
-    <div class="grid">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg></div><h3>Direct CT log tailing</h3><p>Reads RFC 6962 and Static CT API logs itself, parses every DER certificate with a built-in reader and scores each hostname as it is logged.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div><h3>Typosquat Hunter &amp; Watchtower</h3><p>Generates typos, homoglyphs, leet, combo-squats and TLD swaps for any brand, resolves them over DNS-over-HTTPS and sweeps protected brands on a schedule.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4a4 4 0 0 0-4 4v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5h1a3 3 0 0 0 3 2 3 3 0 0 0 3-2h1a3 3 0 0 0 2-5 3 3 0 0 0-2-5V8a4 4 0 0 0-4-4z"/></svg></div><h3>IDN &amp; Arabic aware engine</h3><p>Detects Cyrillic homoglyphs such as nbк.com, mixed scripts and Arabic lures like البنك-التجريبي-ب-تحديث, with a character inspector and a look-alike diff for every verdict.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m12 3 9.5 16.5H2.5z"/><path d="M12 10v4M12 17.5v.5"/></svg></div><h3>Alert lifecycle</h3><p>Open → investigating → resolved / false positive, notes, assignee, timeline, bulk triage, one-click allowlisting, consolidated per domain.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></div><h3>Custom detection rules</h3><p>Regular-expression rules with severity, tested inline and applied to every certificate and scan. Deep match runs the brand engine on every hostname, keyword or not.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Real enrichment</h3><p>DNS-over-HTTPS (Google, Cloudflare fallback), crt.sh certificate history, RDAP registration age and URLhaus reputation, fetched directly from the browser.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Reports &amp; exports</h3><p>STIX 2.1 bundles, CSV, per-alert and weekly HTML reports, IOC copy, and a JSON backup of the whole workspace.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div><h3>Installable console</h3><p>Command palette (Ctrl+K), deep links, keyboard shortcuts, light and dark themes, and a service worker so the console opens offline as a PWA.</p></div>
-    </div>
-  </section>
-
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="sub">Three sources feed one engine. Everything is computed locally, so the console behaves the same on GitHub Pages and on an air-gapped analyst laptop.</p>
-    <div class="steps">
-      <div class="step"><h3>Discover</h3><p>Certificates arrive from the CT logs you tail directly; look-alikes come from the Typosquat Hunter and the scheduled Watchtower sweep; anything else you paste into the scanner or the bulk scanner.</p></div>
-      <div class="step"><h3>Detect</h3><p>The engine parses the registrable domain, folds confusables and leetspeak, checks 25 brand profiles (fictional demo brands plus the Kuwait government services) and the watch keywords, scores lures, risky TLDs, entropy and hosting platforms, then applies your custom rules.</p></div>
-      <div class="step"><h3>Triage</h3><p>Alerts are enriched with DNS and registration age, consolidated per domain, and worked in a drawer with evidence, diff, notes and timeline. Export STIX or a report when you hand off.</p></div>
-    </div>
-  </section>
-
-  <section id="screens">
-    <h2>Inside the console</h2>
-    <p class="sub">Screens captured from the console while tailing a live Certificate Transparency log.</p>
-    <div class="shots">
-      <figure><img src="docs/screenshots/03-certstream.png" alt="Certificate Transparency live feed" loading="lazy"><figcaption>Certificate Transparency live feed with per-log coverage</figcaption></figure>
-      <figure><img src="docs/screenshots/04-scanner.png" alt="Domain scanner verdict" loading="lazy"><figcaption>Domain scanner: risk gauge, indicators, look-alike diff</figcaption></figure>
-      <figure><img src="docs/screenshots/06-alerts.png" alt="Alerts triage" loading="lazy"><figcaption>Alert triage with bulk actions and STIX export</figcaption></figure>
-      <figure><img src="docs/screenshots/05-brands.png" alt="Brand monitor" loading="lazy"><figcaption>Fictional demo brands and Kuwait government services with Arabic aliases</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="selfhost">
-    <h2>Self-host the backend <span class="tag">optional</span></h2>
-    <p class="sub">The browser console needs no server. For 24/7 monitoring, notifications to Slack, Teams, Telegram, e-mail or Syslog/CEF, and a REST API with OpenAPI docs, run the Python backend.</p>
-    <div class="two">
-      <pre><span class="c"># clone and install</span>
-git clone https://github.com/SiteQ8/KWTCyberWatch.git
-cd KWTCyberWatch &amp;&amp; pip install -r requirements.txt
-
-<span class="c"># scan a domain</span>
-python main.py scan dba-secure-login.xyz
-
-<span class="c"># tail CT logs directly (no third party)</span>
-python main.py monitor
-
-<span class="c"># proactive typosquat watcher + API + dashboard</span>
-python main.py watch-squats
-python main.py api            <span class="c"># http://localhost:5000</span>
-
-<span class="c"># or everything at once</span>
-docker compose up -d</pre>
-      <dl class="kv">
-        <dt>Engine</dt><dd>Python 3.10+, dependency-free X.509 parser, SQLite with migrations</dd>
-        <dt>CT sources</dt><dd>RFC 6962 and Static CT API logs discovered from Google's log list; legacy CertStream WebSocket optional</dd>
-        <dt>Intel</dt><dd>OpenPhish and URLhaus out of the box; VirusTotal, URLScan, PhishTank and Google Safe Browsing with a key</dd>
-        <dt>Outputs</dt><dd>STIX 2.1, CSV, Markdown/JSON reports, Prometheus metrics, Syslog/CEF</dd>
-        <dt>API</dt><dd>Signed bearer tokens, roles, rate limiting, OpenAPI at <code>/api/v1/docs</code></dd>
-        <dt>License</dt><dd>MIT · built by Ali AlEnezi (SiteQ8)</dd>
+  <section class="band deep" id="how">
+    <div class="wrap split">
+      <div>
+        <h2><span data-l="en">From a certificate to an alert</span><span data-l="ar">من الشهادة إلى التنبيه</span></h2>
+        <p><span data-l="en">The same engine works in the browser and on a server, and the tests compare the two on the same names.</span><span data-l="ar">المحرك نفسه يعمل في المتصفح وعلى الخادم، والاختبارات تقارن بين نتيجتيهما على الأسماء نفسها.</span></p>
+      </div>
+      <dl class="rows">
+        <div><dt><span data-l="en">Read</span><span data-l="ar">القراءة</span></dt><dd><span data-l="en">It follows the certificate logs that still accept new entries, opens each certificate and takes every name in it. The typosquat hunter adds the likely misspellings of your brands that are already in use.</span><span data-l="ar">تتابع الأداة السجلات التي ما زالت تستقبل شهادات جديدة، وتفتح كل شهادة وتأخذ ما فيها من أسماء، ثم يضيف إليها صائد الأسماء المشابهة ما هو مستخدم فعلا من الأخطاء الإملائية المحتملة في أسماء علاماتك.</span></dd></div>
+        <div><dt><span data-l="en">Score</span><span data-l="ar">التقييم</span></dt><dd><span data-l="en">A name is split at the domain someone registered, its look-alike letters are turned back into the ones they imitate, and it is compared with your brands and watch words in Arabic and English. Every point it gets is explained.</span><span data-l="ar">يفصل المحرك النطاق المسجل عن بقية الاسم، ويرد الحروف المتشابهة إلى الحروف التي تقلدها، ثم يقارن الاسم بعلاماتك وكلمات المراقبة بالعربية والإنجليزية، ويذكر سبب كل نقطة يضيفها.</span></dd></div>
+        <div><dt><span data-l="en">Review</span><span data-l="ar">المراجعة</span></dt><dd><span data-l="en">Alerts for one domain are kept together, with its DNS records and the age of its registration. You investigate it, resolve it or mark it as a false alarm, and hand it over as STIX 2.1, CSV or a report.</span><span data-l="ar">تجتمع تنبيهات النطاق الواحد في مكان واحد ومعها سجلات DNS وعمر تسجيله، فتتحقق منه أو تغلقه أو تعده تنبيها كاذبا، ثم تسلمه بصيغة STIX 2.1 أو CSV أو في تقرير.</span></dd></div>
       </dl>
     </div>
   </section>
 
-  <section id="legal" style="padding-top:8px">
-    <div class="card" style="transform:none">
-      <h3 style="font-size:1rem;margin-bottom:6px">Important notice</h3>
-      <p style="font-size:.84rem;color:var(--dim)">KWTCyberWatch produces <strong>automated heuristic findings</strong> from public data. A flagged domain is a candidate for review, not an accusation, and legitimate services will appear among the results. Verify independently before blocking, reporting or attributing. Brand names are used for identification only and remain the property of their owners. The software, site and published feed are provided as is, without warranty or liability. The console stores data only in your browser; this site sets no cookies and runs no analytics. Read the full <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">disclaimer and terms of use</a>.</p>
+  <section class="band" id="console">
+    <div class="wrap">
+      <h2><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></h2>
+      <p><span data-l="en">It is one page that runs in your browser: it reads the logs from there, keeps its data there, and opens without a connection once it has loaded.</span><span data-l="ar">هي صفحة واحدة تعمل في متصفحك، فمنه تقرأ السجلات وفيه تحفظ بياناتها، وتفتح بلا اتصال بعد أول تحميل.</span></p>
+      <a class="screen" href="demo/"><img src="docs/screenshots/02-dashboard.png" width="1400" height="900" alt="The dashboard of the console with sample data | شاشة المحلل وفيها بيانات تجريبية" loading="lazy"></a>
+      <dl class="parts">
+        <div><dt><span data-l="en">Live feed</span><span data-l="ar">البث الحي</span></dt><dd><span data-l="en">Certificates that match your words as they are logged, and the state of each log it reads.</span><span data-l="ar">الشهادات المطابقة لكلماتك لحظة تسجيلها، وحالة كل سجل تقرأ منه.</span></dd></div>
+        <div><dt><span data-l="en">Domain scanner</span><span data-l="ar">فاحص النطاقات</span></dt><dd><span data-l="en">One name or a whole list, compared letter by letter with the brand, with the code of every character.</span><span data-l="ar">اسم واحد أو قائمة كاملة، مع مقارنة بالعلامة حرفا بحرف ورمز كل حرف.</span></dd></div>
+        <div><dt><span data-l="en">Typosquat hunter</span><span data-l="ar">صائد الأسماء المشابهة</span></dt><dd><span data-l="en">Builds the likely misspellings of a brand and lists the ones that answer in DNS.</span><span data-l="ar">يولد الأخطاء الإملائية المحتملة لاسم العلامة ويعرض ما له سجل DNS منها.</span></dd></div>
+        <div><dt><span data-l="en">Domain intel</span><span data-l="ar">التحري عن نطاق</span></dt><dd><span data-l="en">DNS, crt.sh, RDAP and URLhaus for one domain, on one screen.</span><span data-l="ar">ما تقوله DNS وcrt.sh وRDAP وURLhaus عن النطاق في شاشة واحدة.</span></dd></div>
+        <div><dt><span data-l="en">Alerts</span><span data-l="ar">التنبيهات</span></dt><dd><span data-l="en">Each has a status, an owner, notes and a history, and many can be handled at once.</span><span data-l="ar">لكل تنبيه حالة ومسؤول وملاحظات وسجل، ويمكن أن تعالج عدة تنبيهات معا.</span></dd></div>
+        <div><dt><span data-l="en">Your own rules</span><span data-l="ar">قواعدك أنت</span></dt><dd><span data-l="en">Regular expressions with a severity, tried on a name before you save them.</span><span data-l="ar">تعابير نمطية تحدد خطورتها وتجربها على اسم قبل حفظها.</span></dd></div>
+      </dl>
     </div>
   </section>
 
-  <footer>
-    <span>© Ali AlEnezi (SiteQ8) · KWTCyberWatch is MIT licensed · <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">Disclaimer</a></span>
-    <span><a href="demo/">Console</a> · <a href="https://github.com/SiteQ8/KWTCyberWatch">GitHub</a> · <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/SECURITY.md">Security policy</a></span>
-  </footer>
-</div>
+  <section class="band deep" id="attacks">
+    <div class="wrap split">
+      <div>
+        <h2><span data-l="en">A register of attack claims</span><span data-l="ar">سجل ادعاءات الهجمات</span></h2>
+        <p><span data-l="en">Ransomware listings, leak sales and breach claims about organisations in Kuwait, in one dated list. An entry is an allegation to verify, not a confirmed incident.</span><span data-l="ar">قائمة مؤرخة بما ينشر من ادعاءات عن جهات في الكويت، من مواقع برمجيات الفدية وعروض بيع البيانات ومزاعم الاختراق، وكل سطر فيها ادعاء يحتاج إلى تحقق وليس حادثة مؤكدة.</span></p>
+        <p class="sample"><span data-l="en"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</span><span data-l="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط، وكل علامة ونطاق وجهة فيها وهمية.</span></p>
+        <a class="btn line" href="attacks.html"><span data-l="en">Open the register</span><span data-l="ar">افتح السجل</span></a>
+      </div>
+      <ol class="claims" id="claims">
+        <li><time></time><p><span data-l="en">Loading the register</span><span data-l="ar">جار تحميل السجل</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="run">
+    <div class="wrap">
+      <h2><span data-l="en">Run it on your own server</span><span data-l="ar">شغلها على خادمك</span></h2>
+      <p><span data-l="en">The console needs no server. The Python version is there for watching around the clock, sending notifications and answering a REST API.</span><span data-l="ar">الشاشة لا تحتاج إلى خادم، أما المراقبة على مدار الساعة وإرسال التنبيهات وواجهة البرمجة فلها نسخة Python تشغلها عندك.</span></p>
+      <div class="run">
+<pre><i># install</i>
+git clone https://github.com/SiteQ8/KWTCyberWatch.git
+cd KWTCyberWatch
+pip install -r requirements.txt
+
+<i># score one name</i>
+python main.py scan dba-secure-login.xyz
+
+<i># follow the certificate logs</i>
+python main.py monitor
+
+<i># look for misspellings that are in use</i>
+python main.py watch-squats
+
+<i># REST API and console on http://localhost:5000</i>
+python main.py api
+
+<i># or all of it in containers</i>
+docker compose up -d</pre>
+        <dl class="rows">
+          <div><dt><span data-l="en">Certificate logs</span><span data-l="ar">سجلات الشهادات</span></dt><dd><span data-l="en">RFC 6962 and Static CT API logs, found from Google’s public list</span><span data-l="ar">سجلات RFC 6962 وStatic CT API من القائمة التي تنشرها Google</span></dd></div>
+          <div><dt><span data-l="en">Threat feeds</span><span data-l="ar">مصادر التهديدات</span></dt><dd><span data-l="en">OpenPhish and URLhaus without a key, VirusTotal, URLScan, PhishTank and Google Safe Browsing with one</span><span data-l="ar">OpenPhish وURLhaus بلا مفتاح، وVirusTotal وURLScan وPhishTank وGoogle Safe Browsing بمفتاح</span></dd></div>
+          <div><dt><span data-l="en">Notifications</span><span data-l="ar">قنوات التنبيه</span></dt><dd><span data-l="en">Email, Slack, Teams, Telegram, a signed webhook and Syslog</span><span data-l="ar">البريد وSlack وTeams وTelegram وSyslog، وwebhook يحمل توقيعا</span></dd></div>
+          <div><dt><span data-l="en">Output</span><span data-l="ar">المخرجات</span></dt><dd><span data-l="en">STIX 2.1, CSV, Markdown and JSON reports, Prometheus metrics</span><span data-l="ar">STIX 2.1 وCSV وتقارير Markdown وJSON ومقاييس Prometheus</span></dd></div>
+          <div><dt><span data-l="en">Licence</span><span data-l="ar">الرخصة</span></dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2><span data-l="en">Disclaimer</span><span data-l="ar">تنويه</span></h2>
+      <p><span data-l="en">KWTCyberWatch is independent work by Ali AlEnezi and represents no government body or company. Its findings are automatic estimates from public data, so a name it flags is a candidate for review and not an accusation. Verify before you block, report or name anyone, and read the <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">terms of use</a>.</span><span data-l="ar">KWTCyberWatch عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية أو شركة، ونتائجه تقدير آلي من بيانات عامة، فالاسم الذي ينبه إليه مرشح للمراجعة وليس متهما، لذلك تحقق قبل أن تحجب أو تبلغ أو تسمي أحدا، واقرأ <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">شروط الاستخدام</a>.</span></p>
+      <p><span data-l="en">The site sets no cookies and tracks no one.</span><span data-l="ar">لا يستخدم الموقع ملفات تعريف الارتباط ولا يتتبع أحدا.</span></p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/SiteQ8/KWTCyberWatch"><span data-l="en">Code on GitHub</span><span data-l="ar">الشيفرة على GitHub</span></a></li>
+      <li><a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/CHANGELOG.md"><span data-l="en">What changed</span><span data-l="ar">سجل التغييرات</span></a></li>
+      <li><a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/SECURITY.md"><span data-l="en">Security policy</span><span data-l="ar">سياسة الأمن</span></a></li>
+      <li><a href="https://github.3li.info"><span data-l="en">All the tools</span><span data-l="ar">كل الأدوات</span></a></li>
+    </ul>
+  </div>
+</footer>
+
 <script>
-(async()=>{
-  const list=document.getElementById('reg-list'),big=document.getElementById('reg-big');
-  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const KIND={ransomware:'ransomware listing',leak:'data leak',breach:'breach claim',stealer:'stealer logs',defacement:'defacement',ddos:'service outage'};
-  try{
-    const d=await (await fetch('feed/kuwait-attacks.json',{cache:'no-store'})).json();
-    const yrs=Object.keys(d.by_year).sort();
-    big.innerHTML=`<em>${d.count}</em> attack claims against Kuwaiti organisations since ${esc(yrs[0])}`;
-    list.innerHTML=d.items.slice(0,6).map(i=>{const [y,m,dd]=i.date.split('-');return `<li><time datetime="${esc(i.date)}">${+dd} ${MON[+m-1]} ${y}</time><div><a href="${esc(i.url)}" target="_blank" rel="noopener nofollow">${esc(i.victim)}</a><small><span class="k ${esc(i.kind)}">${esc(KIND[i.kind]||i.kind)}</span>${i.actor?`, claimed by ${esc(i.actor)}`:''}${i.sectors.length?`. ${esc(i.sectors.join(', '))}`:''}</small></div></li>`;}).join('');
-  }catch(e){list.innerHTML='<li><time></time><span>The register could not be loaded.</span></li>';}
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var two = function (en, ar) { return '<span data-l="en">' + en + '</span><span data-l="ar">' + ar + '</span>'; };
+  var ltr = function (s) { return '<bdi dir="ltr">' + esc(s) + '</bdi>'; };
+
+  /* language */
+  function about() {
+    var ar = root.lang === 'ar';
+    document.querySelectorAll('a[href="about/"], a[href="about/en/"]').forEach(function (a) { a.setAttribute('href', ar ? 'about/' : 'about/en/'); });
+    document.title = ar ? 'KWTCyberWatch، رصد التصيد وحماية العلامات التجارية في الكويت' : 'KWTCyberWatch, phishing detection and brand protection for Kuwait';
+  }
+  $('lang').addEventListener('click', function () {
+    var ar = root.lang !== 'ar';
+    root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr';
+    try { localStorage.setItem('kcw_lang', root.lang); } catch (e) { /* storage is off */ }
+    about();
+  });
+  about();
+
+  /* the check: the engine of the console, loaded when it is first needed */
+  var LEVEL = { critical: ['critical risk', 'خطر حرج'], high: ['high risk', 'خطر مرتفع'], medium: ['medium risk', 'خطر متوسط'], low: ['low risk', 'خطر منخفض'], clean: ['no strong sign', 'لا علامة قوية'] };
+  var tail = function (i) { return (String(i.detail).split(/: | with /).pop() || '').replace(/^'|'$/g, ''); };
+  var SAY = {
+    phishing_keyword: function (i) { return ['Lure word: ' + esc(i.keyword), 'كلمة استدراج: ' + ltr(i.keyword)]; },
+    brand_combo: function (i) { return ['The brand name ' + esc(i.token) + ' joined to ' + esc(tail(i)), 'اسم العلامة ' + ltr(i.token) + ' مركب مع ' + ltr(tail(i))]; },
+    brand_typosquat: function (i) { return ['A misspelling of ' + esc(i.token), 'خطأ إملائي في اسم العلامة ' + ltr(i.token)]; },
+    brand_hyphenation: function (i) { return ['The brand name ' + esc(i.token) + ' split by hyphens', 'اسم العلامة ' + ltr(i.token) + ' مقطع بشرطات']; },
+    brand_keyword: function (i) { return ['The brand name ' + esc(i.token) + ' inside a longer word', 'اسم العلامة ' + ltr(i.token) + ' داخل كلمة أطول']; },
+    brand_tld_swap: function (i) { return ['The brand name ' + esc(i.token) + ' under another ending', 'اسم العلامة ' + ltr(i.token) + ' بنهاية أخرى']; },
+    brand_in_subdomain: function (i) { return ['The brand name ' + esc(i.token) + ' in front of another domain', 'اسم العلامة ' + ltr(i.token) + ' أمام نطاق آخر']; },
+    leet_brand: function (i) { return ['Digits in place of letters in ' + esc(i.token), 'أرقام بدل الحروف في ' + ltr(i.token)]; },
+    idn_homograph: function (i) { return ['Letters that look like ' + esc(i.token), 'حروف تشبه ' + ltr(i.token)]; },
+    brand_priority: function () { return ['A brand of critical priority', 'علامة ذات أولوية حرجة']; },
+    brand_lure_synergy: function () { return ['Brand and lure word together', 'اجتماع العلامة وكلمة الاستدراج']; },
+    brand_on_risky_tld: function () { return ['A brand name on such an ending', 'اسم علامة على هذه النهاية']; },
+    medium_risk_tld: function (i) { return ['An ending that is often abused: ' + esc(tail(i)), 'نهاية يكثر استغلالها: ' + ltr(tail(i))]; },
+    high_risk_tld: function (i) { return ['An ending known for abuse: ' + esc(tail(i)), 'نهاية معروفة بالاستغلال: ' + ltr(tail(i))]; },
+    punycode_idn: function () { return ['Written with letters outside plain Latin', 'اسم فيه حروف غير لاتينية']; },
+    mixed_script: function () { return ['Letters of two alphabets in one name', 'حروف من أبجديتين في اسم واحد']; },
+    fake_official: function (i) { return ['Government wording outside gov.kw', 'عبارة حكومية خارج ' + ltr('gov.kw')]; },
+    embedded_tld_token: function (i) { return ['A country or domain ending inside the name: ' + esc(tail(i)), 'رمز دولة أو نهاية نطاق داخل الاسم: ' + ltr(tail(i))]; },
+    excessive_hyphens: function () { return ['Many hyphens in the name', 'شرطات كثيرة في الاسم']; },
+    excessive_subdomains: function () { return ['Many parts before the domain', 'أجزاء كثيرة قبل النطاق']; },
+    long_domain: function () { return ['An unusually long name', 'اسم أطول من المعتاد']; },
+    numeric_padding: function () { return ['Many digits in the name', 'أرقام كثيرة في الاسم']; },
+    high_entropy: function () { return ['Letters that look random', 'حروف تبدو عشوائية']; },
+    free_hosting_platform: function () { return ['On a free hosting platform', 'على منصة استضافة مجانية']; },
+    arabic_lure_keyword: function () { return ['An Arabic lure word', 'كلمة استدراج عربية']; },
+    arabic_brand_keyword: function () { return ['The brand name in Arabic', 'اسم العلامة بالعربية']; },
+    ip_address_host: function () { return ['An IP address instead of a name', 'عنوان IP بدل الاسم']; },
+    invalid_hostname: function () { return ['Characters a domain cannot have', 'رموز لا تصح في اسم نطاق']; },
+    protected_brand_domain: function () { return ['The official domain of the brand', 'النطاق الرسمي للعلامة']; }
+  };
+  var engine = null, loading = null;
+  function script(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function ready() {
+    if (engine) return Promise.resolve(engine);
+    if (!loading) loading = script('demo/engine-data.js').then(function () { return script('demo/engine.js'); }).then(function () { engine = window.KCW.createEngine({}); return engine; });
+    return loading;
+  }
+  function show(name) {
+    ready().then(function (e) {
+      var r = e.scan(name, {}, 'site', false), p = r.phishing, lv = LEVEL[p.risk_level] || LEVEL.clean;
+      var seen = (p.parsed && p.parsed.unicode_hostname) || r.domain, hit = '';
+      p.indicators.forEach(function (i) { if (!hit && i.token && seen.indexOf(i.token) >= 0) hit = i.token; });
+      var at = hit ? seen.indexOf(hit) : -1;
+      var shown = at < 0 ? esc(seen) : esc(seen.slice(0, at)) + '<mark>' + esc(hit) + '</mark>' + esc(seen.slice(at + hit.length));
+      var rows = p.indicators.slice().sort(function (a, b) { return b.weight - a.weight; }).map(function (i) {
+        var w = SAY[i.type] ? SAY[i.type](i) : [esc(i.detail), ltr(i.detail)];
+        return '<li><span>' + two(w[0], w[1]) + '</span><span>' + (i.weight ? '+' + i.weight : '0') + '</span></li>';
+      }).join('');
+      $('found').innerHTML = '<p class="name"><bdi class="host" dir="ltr">' + shown + '</bdi></p><p class="score lv-' + esc(p.risk_level) + '"><b class="n" dir="ltr">' + Math.round(p.risk_score) + '</b> <span>' + two('of 100, <b>' + lv[0] + '</b>', 'من 100، <b>' + lv[1] + '</b>') + '</span></p>' + (rows ? '<ul class="why">' + rows + '</ul>' : '');
+    }).catch(function () {
+      $('found').innerHTML = '<p>' + two('The engine did not load. Use the scanner in the console.', 'لم يحمل المحرك، فاستخدم الفاحص داخل الأداة.') + '</p>';
+    });
+  }
+  $('q').addEventListener('focus', function () { ready().catch(function () { /* shown on submit */ }); }, { once: true });
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('q').value.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '');
+    if (v) show(v); else $('q').focus();
+  });
+  document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { $('q').value = b.dataset.try; show(b.dataset.try); }); });
+
+  /* the first entries of the register */
+  var MONTH = [['Jan', 'يناير'], ['Feb', 'فبراير'], ['Mar', 'مارس'], ['Apr', 'أبريل'], ['May', 'مايو'], ['Jun', 'يونيو'], ['Jul', 'يوليو'], ['Aug', 'أغسطس'], ['Sep', 'سبتمبر'], ['Oct', 'أكتوبر'], ['Nov', 'نوفمبر'], ['Dec', 'ديسمبر']];
+  var KIND = { ransomware: ['Listed on a ransomware site', 'اسمها على موقع لبرمجيات الفدية'], leak: ['Data offered or leaked', 'بيانات معروضة أو مسربة'], breach: ['Access or breach claimed', 'ادعاء دخول أو اختراق'], stealer: ['Passwords in stealer logs', 'كلمات مرور في سجلات برمجيات السرقة'], defacement: ['Website defaced', 'تشويه الموقع'], ddos: ['Service knocked offline', 'تعطيل الخدمة'] };
+  fetch('feed/kuwait-attacks.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    $('claims').innerHTML = d.items.slice(0, 5).map(function (i) {
+      var t = i.date.split('-'), m = MONTH[t[1] - 1], k = KIND[i.kind] || [i.kind, i.kind];
+      return '<li><time datetime="' + esc(i.date) + '">' + two(+t[2] + ' ' + m[0] + ' ' + t[0], +t[2] + ' ' + m[1] + ' ' + t[0]) + '</time><div><b><bdi>' + esc(i.victim) + '</bdi></b><p>' + two(k[0] + (i.actor ? ', by ' + esc(i.actor) : ''), k[1] + (i.actor ? '، وتبنى ذلك ' + ltr(i.actor) : '')) + '</p></div></li>';
+    }).join('');
+  }).catch(function () { $('claims').innerHTML = '<li><time></time><p>' + two('The register did not load.', 'لم يحمل السجل.') + '</p></li>'; });
 })();
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">KWTCyberWatch عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية أو شركة، ونتائجه تقدير آلي من بيانات عامة، فالاسم الذي ينبه إليه مرشح للمراجعة وليس متهما، والعلامات التجارية المضمنة فيه وهمية.</span><span data-l="en" lang="en" dir="ltr">KWTCyberWatch is independent work by Ali AlEnezi and represents no government body or company. Its findings are automatic estimates from public data, so a name it flags is a candidate for review and not an accusation. The commercial brands built into it are fictional.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#check" hidden><h2><span data-l="ar" lang="ar" dir="rtl">افحص اسم نطاق</span><span data-l="en" lang="en" dir="ltr">Check a domain name</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسما أو اختر مثالا، فتظهر درجته وسبب كل نقطة فيها.</span><span data-l="en" lang="en" dir="ltr">Type a name or pick an example, and see its score with the reason for every point.</span></p></div>
+      <div class="sq-step" data-at="#how .rows" hidden><h2><span data-l="ar" lang="ar" dir="rtl">من الشهادة إلى التنبيه</span><span data-l="en" lang="en" dir="ltr">From a certificate to an alert</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا ما يمر به الاسم من لحظة تسجيل شهادته حتى تراجعه.</span><span data-l="en" lang="en" dir="ltr">What a name goes through, from the moment its certificate is logged until you review it.</span></p></div>
+      <div class="sq-step" data-at="#console .screen" hidden><h2><span data-l="ar" lang="ar" dir="rtl">شاشة المحلل</span><span data-l="en" lang="en" dir="ltr">The console</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط الصورة لتفتح الأداة، ثم اكتب اسمك لتبدأ العمل.</span><span data-l="en" lang="en" dir="ltr">Choose the picture to open the console, then type your name to start.</span></p></div>
+      <div class="sq-step" data-at="#claims" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سجل ادعاءات الهجمات</span><span data-l="en" lang="en" dir="ltr">The attack register</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هذه أول عينات السجل، وفي صفحته تبحث فيها كلها وتصفيها بالسنة والنوع.</span><span data-l="en" lang="en" dir="ltr">These are the first sample entries. On its own page you search them all and filter by year and kind.</span></p></div>
+      <div class="sq-step" data-at="#run pre" hidden><h2><span data-l="ar" lang="ar" dir="rtl">على خادمك</span><span data-l="en" lang="en" dir="ltr">On your own server</span></h2><p><span data-l="ar" lang="ar" dir="rtl">انسخ هذه الأوامر إذا أردت مراقبة مستمرة وتنبيهات تصلك بالبريد أو غيره.</span><span data-l="en" lang="en" dir="ltr">Copy these commands if you want constant watching and notifications by email or chat.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="kwtcyberwatch-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

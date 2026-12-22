@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is an About page, a notice on the first visit and a tour.
+- The console says plainly that scans run in the browser even when a backend address is set.
 - The built-in commercial brand profiles, keywords, examples, tests and screenshots now use fictional demo brands (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) on `.example` domains. The Kuwait government services stay. Add your own brands in `config.yaml`.
 - The attack register (`feed/kuwait-attacks.json`) now holds fictional sample entries and its scheduled refresh is off. The CT relay feed drops any row that names a real company before publishing (`scripts/brand_scrub.py`). The console, the attack register and the README label the sample data.
 
@@ -41,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.4.0] - 2026-09-24
 
 ### Fixed
-- Short keywords (3–4 characters) now only match at the edge of a hostname label, so random
+- Short keywords (3 to 4 characters) now only match at the edge of a hostname label, so random
   strings such as `...jskuw` or `cbkfmcdt...` no longer show up; `kwi` was retired as too noisy.
   Mid-label brand names are still caught by deep match.
 - The 404 page and canonical links work on the custom domain (kwtcyberwatch.3li.info).
@@ -51,11 +53,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Relay feed**: `.github/workflows/ct-relay.yml` runs `scripts/ct_snapshot.py` (the project's own
-  tailer) every 30 minutes for ~25 minutes and publishes Kuwait keyword matches to
+  tailer) several times a day, for about 25 minutes each, and publishes Kuwait keyword matches to
   `demo/feed/latest.json` plus a 14-day archive. The console loads this same-origin feed next to
   direct tailing, so real matches arrive even where a browser cannot read a CT log directly.
 - **Disclaimer and terms** (`DISCLAIMER.md`), surfaced on the website, the console landing page
-  and sidebar, in generated reports and inside the published feed: findings are automated
+  and sidebar, in saved reports and inside the published feed: findings are automated
   heuristics from public data, not accusations; brand names are used for identification only;
   no warranty; local-only data, no tracking.
 - **Project website** at the GitHub Pages root (`index.html`, `404.html`, `.nojekyll`): features,
@@ -81,7 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.3.0] - 2026-09-24
 
 ### Added
-- **Direct Certificate Transparency tailing — no third-party feed.** The public CertStream
+- **Direct Certificate Transparency tailing, no third-party feed.** The public CertStream
   server (`certstream.calidog.io`) is no longer available, so the live feed was empty. Both the
   browser console (`demo/discovery.js`) and the backend (`src/core/ct_tailer.py`) now read the
   public CT logs themselves over RFC 6962 (`get-sth` / `get-entries`), discover current shards
@@ -111,7 +113,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Browser-native detection engine** (`demo/engine.js`): a JavaScript port of the phishing
-  detector, brand monitor and domain analyzer — registrable-domain parsing, IDN/punycode,
+  detector, brand monitor and domain analyzer, registrable-domain parsing, IDN/punycode,
   mixed-script and Arabic handling, confusable skeletons, leet folding, technique detection,
   brand ranking, scoring and the permutation generator. `scripts/export_engine_data.py` generates
   `demo/engine-data.js` from the Python tables and `tests/test_js_engine.py` asserts verdict
@@ -272,14 +274,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Generic webhook support with HMAC signing
   - Central dispatcher with severity routing
 - **REST API** (Flask-based)
-  - `/api/v1/scan/domain` — Single domain analysis
-  - `/api/v1/scan/bulk` — Bulk domain scanning (up to 100)
-  - `/api/v1/brands` — List monitored brands
-  - `/api/v1/brands/permutations` — Generate squatting permutations
-  - `/api/v1/alerts` — Retrieve and filter alerts
-  - `/api/v1/stats` — Dashboard statistics
-  - `/api/v1/certstream/status` — Monitor status
-  - `/api/v1/health` — Health check
+  - `/api/v1/scan/domain`: Single domain analysis
+  - `/api/v1/scan/bulk`: Bulk domain scanning (up to 100)
+  - `/api/v1/brands`: List monitored brands
+  - `/api/v1/brands/permutations`: Generate squatting permutations
+  - `/api/v1/alerts`: Retrieve and filter alerts
+  - `/api/v1/stats`: Dashboard statistics
+  - `/api/v1/certstream/status`: Monitor status
+  - `/api/v1/health`: Health check
 - **Threat Intelligence Integration** framework
   - VirusTotal API v3
   - URLScan.io

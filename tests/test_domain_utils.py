@@ -173,7 +173,7 @@ class TestScripts:
     def test_arabic(self):
         assert contains_arabic("بنك") is True
         assert contains_arabic("bank") is False
-        assert normalize_arabic("بَنْكُ الوطنيّ") == "بنك الوطني"
+        assert normalize_arabic("الْبَنْكُ التَّجْرِيبِيّ") == "البنك التجريبي"
         assert normalize_arabic("أحمد") == "احمد"
 
 

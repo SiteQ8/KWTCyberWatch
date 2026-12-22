@@ -207,7 +207,7 @@ class TestTeamsNotifier:
         assert payload["themeColor"] == "FF3355"
         assert payload["summary"] == alert.title
         section = payload["sections"][0]
-        assert section["activityTitle"] == f"🛡️ KWTCyberWatch — {alert.title}"
+        assert section["activityTitle"] == f"KWTCyberWatch: {alert.title}"
         assert section["activitySubtitle"] == alert.timestamp
         assert section["markdown"] is True
         assert section["text"] == alert.message

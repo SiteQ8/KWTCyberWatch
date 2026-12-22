@@ -140,7 +140,7 @@ def render_markdown(summary: Dict[str, Any]) -> str:
         lines += ["", "## Open alerts", ""]
         for a in recent:
             lines.append(
-                f"- **[{a.get('severity', '').upper()}]** `{a.get('domain', '')}` — {a.get('brand_name') or a.get('alert_type')} "
+                f"- **[{a.get('severity', '').upper()}]** `{a.get('domain', '')}`: {a.get('brand_name') or a.get('alert_type')} "
                 f"({a.get('alert_type')}, {a.get('created_at', '')[:19]})"
             )
 
