@@ -221,7 +221,7 @@ The findings are automatic estimates from public data. A flagged name is a candi
 
 KWTCyberWatch is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the logs show a new way of imitating a name, its rule goes into the engine and its example into the book's account of phishing. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every new way of imitating a name that appears in the logs becomes a rule in the engine and an example in the book’s account of phishing. It adds:
 
 - Reading the certificate logs to see phishing before the message arrives (chapter 7, Cryptography and Trust Infrastructure)
 - The signs that give an imitation away, from its name alone (chapter 19, Security Operations, Threat Intelligence and Incident Response)
@@ -243,11 +243,11 @@ The [About page](https://kwtcyberwatch.3li.info/about/en/) shows where each of t
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تظهر في السجلات حيلة جديدة لتقليد الأسماء تضاف قاعدتها إلى المحرك، ثم يضاف مثالها إلى شرح التصيد في الكتاب.
+كل حيلة جديدة في تقليد الأسماء تظهر في السجلات تصير قاعدة في المحرك ومثالا في شرح التصيد في الكتاب.
 
 - الدلائل التي تكشف النطاق المقلد من اسمه وحده (الفصل 2، التهديدات والمهاجمون)
 - قراءة سجلات شفافية الشهادات لكشف التصيد قبل وصول الرسالة (الفصل 5، التشفير)
-- مسار التنبيه من رصد الاسم إلى إغلاقه أو تسليمه (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- مسار التنبيه من رصد الاسم إلى إغلاق التنبيه أو تسليمه (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
 في [صفحة عن الأداة](https://kwtcyberwatch.3li.info/about/) موضع كل إضافة من فصول الكتاب.
 
