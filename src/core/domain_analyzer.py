@@ -400,12 +400,14 @@ def detect_techniques(
 
     # 3. Typosquatting (edit distance, scaled to the brand's length)
     if not techniques and allow_typo and len(skeleton) >= 3:
-        if skeleton in brand and len(skeleton) < len(brand):
+        # the digits of the label were read as letters, so read those of the brand the same way
+        plain_brand = brand_skeleton(brand)
+        if skeleton in plain_brand and len(skeleton) < len(plain_brand):
             return _empty(False)  # generic word contained in a longer brand
         threshold = typo_threshold(len(brand))
         if max_distance is not None:
             threshold = min(threshold, max_distance)
-        typo = None if skeleton in excluded else _typo_of(skeleton, brand, threshold)
+        typo = None if skeleton in excluded else _typo_of(skeleton, plain_brand, threshold)
         if typo:
             distance, subtype = typo
             techniques.extend(["typosquat", subtype])
@@ -416,7 +418,7 @@ def detect_techniques(
             for tok in tokens:
                 if tok == skeleton or tok in excluded:
                     continue
-                typo = _typo_of(tok, brand, threshold)
+                typo = _typo_of(tok, plain_brand, threshold)
                 if not typo:
                     continue
                 others = [t for t in tokens if t != tok]

@@ -346,3 +346,39 @@ def test_browser_x509_parser_matches_python():
             "not_before": want["not_before"].replace("+00:00", ".000Z"),
             "serial": want["serial_number"],
         }
+
+
+TECHNIQUES_HARNESS = r"""
+const path = require("path");
+require(path.join(process.argv[1], "demo", "engine-data.js"));
+const KCW = require(path.join(process.argv[1], "demo", "engine.js"));
+const pairs = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const out = pairs.map(([label, brand]) => {
+  const info = KCW.detectTechniques(label, brand);
+  return [info.techniques, info.distance, info.weak];
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_short_brand_with_a_digit_agrees_in_both_engines():
+    from src.core.domain_analyzer import detect_techniques
+
+    pairs = [
+        ["3ll", "3li"],
+        ["3ll-login", "3li"],
+        ["31i", "3li"],
+        ["q8pau", "q8pay"],
+        ["abc", "3li"],
+    ]
+    proc = subprocess.run(
+        [NODE, "-e", TECHNIQUES_HARNESS, str(ROOT)],
+        input=json.dumps(pairs),
+        capture_output=True,
+        text=True,
+        check=True,
+        cwd=str(ROOT),
+    )
+    want = [detect_techniques(label, brand) for label, brand in pairs]
+    assert json.loads(proc.stdout) == [[i["techniques"], i["distance"], i["weak"]] for i in want]

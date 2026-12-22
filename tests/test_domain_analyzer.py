@@ -75,6 +75,15 @@ class TestDetectTechniques:
         assert info["weak"] is True
         assert detect_techniques("dab", "dba")["weak"] is False
 
+    def test_a_short_brand_with_a_digit_is_compared_letter_for_letter(self):
+        # "3li" is read as "eli", and its slip "3ll" as "ell": one edit apart, not two
+        info = detect_techniques("3ll", "3li")
+        assert "typosquat" in info["techniques"]
+        assert info["distance"] == 1 and info["weak"] is True
+        assert "combo_squat" in techniques("3ll-login", "3li")
+        assert techniques("3li", "3li") == []
+        assert techniques("abc", "3li") == []
+
     def test_generic_word_inside_long_brand_is_ignored(self):
         assert techniques("kuwait", "dbaauwait") == []
 

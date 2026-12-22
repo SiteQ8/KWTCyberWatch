@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The index of the feed archive listed itself as a day.
+- A slip in a short brand name that holds a digit, such as `3ll-login` for `3li`, was never caught, because the digits were read as letters on one side only.
 - Arabic typed into the fields of the console and of the register lost the dots and tails of its letters.
 - The typosquat hunter counted no name as "not known" when DNS was switched off, although every row said so.
 

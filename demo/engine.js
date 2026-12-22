@@ -437,10 +437,12 @@
       if (techniques.length && isHomoglyph) techniques.push("homoglyph");
     }
     if (!techniques.length && allowTypo && skeleton.length >= 3) {
-      if (brand.includes(skeleton) && skeleton.length < brand.length) return emptyInfo(false);
+      // the digits of the label were read as letters, so those of the brand are too ("3li" is "eli")
+      const plainBrand = brandSkeleton(brand);
+      if (plainBrand.includes(skeleton) && skeleton.length < plainBrand.length) return emptyInfo(false);
       let threshold = typoThreshold(brand.length);
       if (maxDistance !== undefined && maxDistance !== null) threshold = Math.min(threshold, maxDistance);
-      let typo = excluded.has(skeleton) ? null : typoOf(skeleton, brand, threshold);
+      let typo = excluded.has(skeleton) ? null : typoOf(skeleton, plainBrand, threshold);
       if (typo) {
         distance = typo[0];
         techniques.push("typosquat", typo[1]);
@@ -449,7 +451,7 @@
         const toks = tokensOf(hyphenated).filter((t) => t.length >= 3);
         for (const tok of toks) {
           if (tok === skeleton || excluded.has(tok)) continue;
-          typo = typoOf(tok, brand, threshold);
+          typo = typoOf(tok, plainBrand, threshold);
           if (!typo) continue;
           const others = toks.filter((t) => t !== tok);
           if (others.length && others.every((o) => decompose(o, vocabulary) !== null)) {
