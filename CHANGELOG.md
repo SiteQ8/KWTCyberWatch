@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The built-in commercial brand profiles, keywords, examples, tests and screenshots now use fictional demo brands (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) on `.example` domains. The Kuwait government services stay. Add your own brands in `config.yaml`.
 - The attack register (`feed/kuwait-attacks.json`) now holds fictional sample entries and its scheduled refresh is off. The CT relay feed drops any row that names a real company before publishing (`scripts/brand_scrub.py`). The console, the attack register and the README label the sample data.
 
+### Fixed
+- The index of the feed archive listed itself as a day.
+
 ### Security
 - **Placeholder credentials are no longer honoured.** The API used to start with the admin login `admin` / `admin`, the analyst login `analyst` / `analyst` and the token signing key `change-me-in-production`, and only logged a warning, so a deployment left on its defaults accepted a public password and tokens anyone could forge. Now an account whose password is empty or a published placeholder cannot sign in, and a missing or placeholder signing key is replaced by a random key that lasts for one process. `config.yaml` and `docker-compose.yml` ship with no credentials. Set `KCW_ADMIN_PASSWORD`, `KCW_ANALYST_PASSWORD` and `KCW_API_SECRET` to enable the logins and keep tokens across restarts.
 - The relay workflow passes its manual `seconds` input through an environment variable instead of expanding it inside the shell command.
