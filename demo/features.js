@@ -519,10 +519,10 @@
   const origSettingsHook = A.PAGE_HOOKS.settings;
   A.PAGE_HOOKS.settings = function () { if (origSettingsHook) origSettingsHook(); renderStorage(); };
 
-  // first-run tip
+  // first-run tip, where there is a keyboard
   on("enter", () => {
     try {
-      if (!localStorage.getItem("kcw_tip_seen")) { localStorage.setItem("kcw_tip_seen", "1"); setTimeout(() => toast("Press Ctrl+K to search, or ? for the shortcuts"), 1800); }
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches && !localStorage.getItem("kcw_tip_seen")) { localStorage.setItem("kcw_tip_seen", "1"); setTimeout(() => toast("Press Ctrl+K to search, or ? for the shortcuts"), 1800); }
     } catch (e) { /* ignore */ }
     if (location.hash) applyHash();
   });
