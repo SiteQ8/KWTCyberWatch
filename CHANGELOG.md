@@ -9,12 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is an About page, a notice on the first visit and a tour.
+- On a phone the tables of the console are read from top to bottom, with the name and the score first, and the search shows what each command does.
+- The console and its reports use one word for one thing (sample, feed, false positive), write numbers and nouns that agree, and say "not known" where a lookup gave no answer. The advice under a scan is in plain sentences.
+- The website says how much of the logs the last published reading covered.
 - The console says plainly that scans run in the browser even when a backend address is set.
 - The built-in commercial brand profiles, keywords, examples, tests and screenshots now use fictional demo brands (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) on `.example` domains. The Kuwait government services stay. Add your own brands in `config.yaml`.
 - The attack register (`feed/kuwait-attacks.json`) now holds fictional sample entries and its scheduled refresh is off. The CT relay feed drops any row that names a real company before publishing (`scripts/brand_scrub.py`). The console, the attack register and the README label the sample data.
 
 ### Fixed
 - The index of the feed archive listed itself as a day.
+- Arabic typed into the fields of the console and of the register lost the dots and tails of its letters.
+- The typosquat hunter counted no name as "not known" when DNS was switched off, although every row said so.
 
 ### Security
 - **Placeholder credentials are no longer honoured.** The API used to start with the admin login `admin` / `admin`, the analyst login `analyst` / `analyst` and the token signing key `change-me-in-production`, and only logged a warning, so a deployment left on its defaults accepted a public password and tokens anyone could forge. Now an account whose password is empty or a published placeholder cannot sign in, and a missing or placeholder signing key is replaced by a random key that lasts for one process. `config.yaml` and `docker-compose.yml` ship with no credentials. Set `KCW_ADMIN_PASSWORD`, `KCW_ANALYST_PASSWORD` and `KCW_API_SECRET` to enable the logins and keep tokens across restarts.

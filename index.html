@@ -34,7 +34,7 @@ html[lang='ar'] .lead { line-height: 1.9; }
 .check h2 { font-size: 1.25rem; }
 .bar { display: flex; align-items: stretch; margin-top: 16px; background: var(--paper); border-radius: 8px; overflow: hidden; }
 .bar:focus-within { outline: 3px solid var(--cyan); outline-offset: 3px; }
-.bar input { flex: 1; min-width: 0; min-height: 56px; padding: 8px 20px; border: 0; background: none; color: var(--on-paper); font: 400 1.125rem/1.4 var(--mono); direction: ltr; text-align: left; }
+.bar input { flex: 1; min-width: 0; min-height: 56px; padding: 8px 20px; border: 0; background: none; color: var(--on-paper); font: 400 1.125rem/1.85 var(--mono); direction: ltr; text-align: left; }
 .bar input:focus { outline: 0; }
 .bar input::placeholder { color: var(--paper-soft); }
 .bar button { display: grid; place-items: center; width: 64px; padding: 0; border: 0; background: var(--cyan); color: var(--on-cyan); cursor: pointer; }
@@ -55,7 +55,7 @@ html[lang='ar'] .lead { line-height: 1.9; }
 
 .band { padding-block: clamp(56px, 6vw, 88px); }
 .band.deep { background: var(--deep); border-block: 1px solid var(--line); }
-.band h2 + p { margin-top: 12px; color: var(--soft); max-width: 62ch; }
+.band h2 + p, #reading { margin-top: 12px; color: var(--soft); max-width: 62ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px 72px; align-items: start; }
 .rows > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 24px; padding-block: 24px; border-top: 1px solid var(--line); }
 .rows > div:last-child { border-bottom: 1px solid var(--line); }
@@ -153,7 +153,7 @@ pre i { color: var(--soft); font-style: normal; }
             <li><span><span data-l="en">A brand name on such an ending</span><span data-l="ar">اسم علامة على هذه النهاية</span></span><span>+8</span></li>
           </ul>
         </div>
-        <p class="small"><span data-l="en">The check runs in this page and looks nothing up. The brand dba, Demo Bank A, is fictional.</span><span data-l="ar">يجري الفحص داخل هذه الصفحة ولا يستعلم عن أي نطاق، والعلامة <bdi>dba</bdi> وهمية واسمها <bdi>Demo Bank A</bdi>.</span></p>
+        <p class="small"><span data-l="en">The check runs in this page and looks nothing up. The brand dba, Demo Bank A, is fictional.</span><span data-l="ar">يجري الفحص داخل هذه الصفحة ولا يستعلم عن أي نطاق، والعلامة <bdi>dba</bdi> وهمية واسمها <bdi class="nb">Demo Bank A</bdi>.</span></p>
       </div>
     </div>
   </section>
@@ -162,12 +162,13 @@ pre i { color: var(--soft); font-style: normal; }
     <div class="wrap split">
       <div>
         <h2><span data-l="en">From a certificate to an alert</span><span data-l="ar">من الشهادة إلى التنبيه</span></h2>
-        <p><span data-l="en">The same engine works in the browser and on a server, and the tests compare the two on the same names.</span><span data-l="ar">المحرك نفسه يعمل في المتصفح وعلى الخادم، والاختبارات تقارن بين نتيجتيهما على الأسماء نفسها.</span></p>
+        <p><span data-l="en">The same engine works in the browser and on a server, and the tests compare the two on the same names.</span><span data-l="ar">يعمل المحرك نفسه في المتصفح وعلى الخادم، وتقارن الاختبارات بين نتيجتيهما على الأسماء نفسها.</span></p>
+        <p id="reading"><span data-l="en">In the last published reading, on 22 December 2026, the tool opened 422,144 certificates from 52 logs in 25 minutes. That is 8% of what the logs took in meanwhile, because it skips certificates to keep up with the new ones.</span><span data-l="ar">في آخر قراءة منشورة، يوم 22 ديسمبر 2026، فتحت الأداة 422,144 شهادة من 52 سجلا خلال 25 دقيقة، وهي 8% مما دخل السجلات في تلك المدة، لأن الأداة تتخطى بعض الشهادات حتى تلحق بالجديد.</span></p>
       </div>
       <dl class="rows">
         <div><dt><span data-l="en">Read</span><span data-l="ar">القراءة</span></dt><dd><span data-l="en">It follows the certificate logs that still accept new entries, opens each certificate and takes every name in it. The typosquat hunter adds the likely misspellings of your brands that are already in use.</span><span data-l="ar">تتابع الأداة السجلات التي ما زالت تستقبل شهادات جديدة، وتفتح كل شهادة وتأخذ ما فيها من أسماء، ثم يضيف إليها صائد الأسماء المشابهة ما هو مستخدم فعلا من الأخطاء الإملائية المحتملة في أسماء علاماتك.</span></dd></div>
         <div><dt><span data-l="en">Score</span><span data-l="ar">التقييم</span></dt><dd><span data-l="en">A name is split at the domain someone registered, its look-alike letters are turned back into the ones they imitate, and it is compared with your brands and watch words in Arabic and English. Every point it gets is explained.</span><span data-l="ar">يفصل المحرك النطاق المسجل عن بقية الاسم، ويرد الحروف المتشابهة إلى الحروف التي تقلدها، ثم يقارن الاسم بعلاماتك وكلمات المراقبة بالعربية والإنجليزية، ويذكر سبب كل نقطة يضيفها.</span></dd></div>
-        <div><dt><span data-l="en">Review</span><span data-l="ar">المراجعة</span></dt><dd><span data-l="en">Alerts for one domain are kept together, with its DNS records and the age of its registration. You investigate it, resolve it or mark it as a false alarm, and hand it over as STIX 2.1, CSV or a report.</span><span data-l="ar">تجتمع تنبيهات النطاق الواحد في مكان واحد ومعها سجلات DNS وعمر تسجيله، فتتحقق منه أو تغلقه أو تعده تنبيها كاذبا، ثم تسلمه بصيغة STIX 2.1 أو CSV أو في تقرير.</span></dd></div>
+        <div><dt><span data-l="en">Review</span><span data-l="ar">المراجعة</span></dt><dd><span data-l="en">Alerts for one domain are kept together, with its DNS records and the age of its registration. You investigate, resolve or dismiss each one, and hand it over as STIX 2.1, CSV or a report.</span><span data-l="ar">تجتمع تنبيهات النطاق الواحد في مكان واحد ومعها سجلات DNS وعمر تسجيله، فتراجع التنبيه ثم تغلقه أو تعده كاذبا، وتسلم النتيجة ملف <bdi class="nb">STIX 2.1</bdi> أو CSV أو تقريرا.</span></dd></div>
       </dl>
     </div>
   </section>
@@ -175,7 +176,7 @@ pre i { color: var(--soft); font-style: normal; }
   <section class="band" id="console">
     <div class="wrap">
       <h2><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></h2>
-      <p><span data-l="en">It is one page that runs in your browser: it reads the logs from there, keeps its data there, and opens without a connection once it has loaded.</span><span data-l="ar">هي صفحة واحدة تعمل في متصفحك، فمنه تقرأ السجلات وفيه تحفظ بياناتها، وتفتح بلا اتصال بعد أول تحميل.</span></p>
+      <p><span data-l="en">It is one page that runs in your browser: it reads the logs from there, keeps its data there, and opens without a connection once it has loaded.</span><span data-l="ar">صفحة واحدة بالإنجليزية تعمل في متصفحك، تقرأ السجلات منه وتحفظ بياناتها فيه، وتفتح بلا اتصال بعد أول تحميل.</span></p>
       <a class="screen" href="demo/"><img src="docs/screenshots/02-dashboard.png" width="1400" height="900" alt="The dashboard of the console with sample data | شاشة المحلل وفيها بيانات تجريبية" loading="lazy"></a>
       <dl class="parts">
         <div><dt><span data-l="en">Live feed</span><span data-l="ar">البث الحي</span></dt><dd><span data-l="en">Certificates that match your words as they are logged, and the state of each log it reads.</span><span data-l="ar">الشهادات المطابقة لكلماتك لحظة تسجيلها، وحالة كل سجل تقرأ منه.</span></dd></div>
@@ -183,7 +184,7 @@ pre i { color: var(--soft); font-style: normal; }
         <div><dt><span data-l="en">Typosquat hunter</span><span data-l="ar">صائد الأسماء المشابهة</span></dt><dd><span data-l="en">Builds the likely misspellings of a brand and lists the ones that answer in DNS.</span><span data-l="ar">يولد الأخطاء الإملائية المحتملة لاسم العلامة ويعرض ما له سجل DNS منها.</span></dd></div>
         <div><dt><span data-l="en">Domain intel</span><span data-l="ar">التحري عن نطاق</span></dt><dd><span data-l="en">DNS, crt.sh, RDAP and URLhaus for one domain, on one screen.</span><span data-l="ar">ما تقوله DNS وcrt.sh وRDAP وURLhaus عن النطاق في شاشة واحدة.</span></dd></div>
         <div><dt><span data-l="en">Alerts</span><span data-l="ar">التنبيهات</span></dt><dd><span data-l="en">Each has a status, an owner, notes and a history, and many can be handled at once.</span><span data-l="ar">لكل تنبيه حالة ومسؤول وملاحظات وسجل، ويمكن أن تعالج عدة تنبيهات معا.</span></dd></div>
-        <div><dt><span data-l="en">Your own rules</span><span data-l="ar">قواعدك أنت</span></dt><dd><span data-l="en">Regular expressions with a severity, tried on a name before you save them.</span><span data-l="ar">تعابير نمطية تحدد خطورتها وتجربها على اسم قبل حفظها.</span></dd></div>
+        <div><dt><span data-l="en">Your own rules</span><span data-l="ar">قواعدك الخاصة</span></dt><dd><span data-l="en">Regular expressions with a severity, tried on a name before you save them.</span><span data-l="ar">تعابير نمطية تحدد خطورتها وتجربها على اسم قبل حفظها.</span></dd></div>
       </dl>
     </div>
   </section>
@@ -192,7 +193,7 @@ pre i { color: var(--soft); font-style: normal; }
     <div class="wrap split">
       <div>
         <h2><span data-l="en">A register of attack claims</span><span data-l="ar">سجل ادعاءات الهجمات</span></h2>
-        <p><span data-l="en">Ransomware listings, leak sales and breach claims about organisations in Kuwait, in one dated list. An entry is an allegation to verify, not a confirmed incident.</span><span data-l="ar">قائمة مؤرخة بما ينشر من ادعاءات عن جهات في الكويت، من مواقع برمجيات الفدية وعروض بيع البيانات ومزاعم الاختراق، وكل سطر فيها ادعاء يحتاج إلى تحقق وليس حادثة مؤكدة.</span></p>
+        <p><span data-l="en">One dated list for ransomware listings, leak sales and breach claims about organisations in Kuwait. An entry is an allegation to verify, not a confirmed incident.</span><span data-l="ar">قائمة مؤرخة لما ينشر من ادعاءات عن جهات في الكويت، من مواقع برمجيات الفدية وعروض بيع البيانات ومزاعم الاختراق، وكل سطر فيها ادعاء يحتاج إلى تحقق وليس حادثة مؤكدة.</span></p>
         <p class="sample"><span data-l="en"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</span><span data-l="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط، وكل علامة ونطاق وجهة فيها وهمية.</span></p>
         <a class="btn line" href="attacks.html"><span data-l="en">Open the register</span><span data-l="ar">افتح السجل</span></a>
       </div>
@@ -331,7 +332,7 @@ docker compose up -d</pre>
       }).join('');
       $('found').innerHTML = '<p class="name"><bdi class="host" dir="ltr">' + shown + '</bdi></p><p class="score lv-' + esc(p.risk_level) + '"><b class="n" dir="ltr">' + Math.round(p.risk_score) + '</b> <span>' + two('of 100, <b>' + lv[0] + '</b>', 'من 100، <b>' + lv[1] + '</b>') + '</span></p>' + (rows ? '<ul class="why">' + rows + '</ul>' : '');
     }).catch(function () {
-      $('found').innerHTML = '<p>' + two('The engine did not load. Use the scanner in the console.', 'لم يحمل المحرك، فاستخدم الفاحص داخل الأداة.') + '</p>';
+      $('found').innerHTML = '<p>' + two('The engine did not load. Use the scanner in the console.', 'تعذر تحميل المحرك، فاستخدم الفاحص داخل الأداة.') + '</p>';
     });
   }
   $('q').addEventListener('focus', function () { ready().catch(function () { /* shown on submit */ }); }, { once: true });
@@ -342,15 +343,23 @@ docker compose up -d</pre>
   });
   document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { $('q').value = b.dataset.try; show(b.dataset.try); }); });
 
+  /* the last reading the relay published: how much it read, and how much it did not */
+  var count = function (n, few, many) { var m = n % 100; return Number(n).toLocaleString('en-US') + ' ' + (m >= 3 && m <= 10 ? few : many); };
+  fetch('demo/feed/latest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    var t = d.generated_at.slice(0, 10).split('-'), en = new Date(d.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), min = Math.round(d.window_seconds / 60), n = d.logs.length;
+    $('reading').innerHTML = two('In the last published reading, on ' + en + ', the tool opened ' + Number(d.entries).toLocaleString('en-US') + ' certificates from ' + n + ' logs in ' + min + ' minutes. That is ' + d.coverage + '% of what the logs took in meanwhile, because it skips certificates to keep up with the new ones.',
+      'في آخر قراءة منشورة، يوم ' + (+t[2]) + ' ' + MONTH[t[1] - 1][1] + ' ' + t[0] + '، فتحت الأداة ' + count(d.entries, 'شهادات', 'شهادة') + ' من ' + count(n, 'سجلات', n % 100 >= 11 ? 'سجلا' : 'سجل') + ' خلال ' + count(min, 'دقائق', 'دقيقة') + '، وهي ' + d.coverage + '% مما دخل السجلات في تلك المدة، لأن الأداة تتخطى بعض الشهادات حتى تلحق بالجديد.');
+  }).catch(function () { /* the dated sentence of the page stays */ });
+
   /* the first entries of the register */
   var MONTH = [['Jan', 'يناير'], ['Feb', 'فبراير'], ['Mar', 'مارس'], ['Apr', 'أبريل'], ['May', 'مايو'], ['Jun', 'يونيو'], ['Jul', 'يوليو'], ['Aug', 'أغسطس'], ['Sep', 'سبتمبر'], ['Oct', 'أكتوبر'], ['Nov', 'نوفمبر'], ['Dec', 'ديسمبر']];
-  var KIND = { ransomware: ['Listed on a ransomware site', 'اسمها على موقع لبرمجيات الفدية'], leak: ['Data offered or leaked', 'بيانات معروضة أو مسربة'], breach: ['Access or breach claimed', 'ادعاء دخول أو اختراق'], stealer: ['Passwords in stealer logs', 'كلمات مرور في سجلات برمجيات السرقة'], defacement: ['Website defaced', 'تشويه الموقع'], ddos: ['Service knocked offline', 'تعطيل الخدمة'] };
+  var KIND = { ransomware: ['Listed on a ransomware site', 'ورد اسمها في موقع لبرمجيات الفدية'], leak: ['Data offered or leaked', 'بيانات معروضة أو مسربة'], breach: ['Access or breach claimed', 'ادعاء دخول أو اختراق'], stealer: ['Passwords in stealer logs', 'كلمات مرور في سجلات برمجيات السرقة'], defacement: ['Website defaced', 'تشويه الموقع'], ddos: ['Service knocked offline', 'تعطيل الخدمة'] };
   fetch('feed/kuwait-attacks.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     $('claims').innerHTML = d.items.slice(0, 5).map(function (i) {
       var t = i.date.split('-'), m = MONTH[t[1] - 1], k = KIND[i.kind] || [i.kind, i.kind];
-      return '<li><time datetime="' + esc(i.date) + '">' + two(+t[2] + ' ' + m[0] + ' ' + t[0], +t[2] + ' ' + m[1] + ' ' + t[0]) + '</time><div><b><bdi>' + esc(i.victim) + '</bdi></b><p>' + two(k[0] + (i.actor ? ', by ' + esc(i.actor) : ''), k[1] + (i.actor ? '، وتبنى ذلك ' + ltr(i.actor) : '')) + '</p></div></li>';
+      return '<li><time datetime="' + esc(i.date) + '">' + two(+t[2] + ' ' + m[0] + ' ' + t[0], +t[2] + ' ' + m[1] + ' ' + t[0]) + '</time><div><b><bdi>' + esc(i.victim) + '</bdi></b><p>' + two(k[0] + (i.actor ? ', by ' + esc(i.actor) : ''), k[1] + (i.actor ? '، وتبنى ذلك <bdi class="nb" dir="ltr">' + esc(i.actor) + '</bdi>' : '')) + '</p></div></li>';
     }).join('');
-  }).catch(function () { $('claims').innerHTML = '<li><time></time><p>' + two('The register did not load.', 'لم يحمل السجل.') + '</p></li>'; });
+  }).catch(function () { $('claims').innerHTML = '<li><time></time><p>' + two('The register did not load.', 'تعذر تحميل السجل.') + '</p></li>'; });
 })();
 </script>
 <!-- guide -->

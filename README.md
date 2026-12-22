@@ -23,7 +23,7 @@ Phishing detection and brand protection for Kuwait. KWTCyberWatch reads the publ
 
 Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.
 
-The samples are the built-in commercial brand profiles (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) with their `.example` domains, the example domains in this README, the command line and the console, the replay feed, the screenshots, and the attack register on `attacks.html` (`feed/kuwait-attacks.json`). The Kuwait government services in the profiles (CBK, eGov and Sahel, MOI, PACI, MOH, MOE) are real.
+The samples are the built-in commercial brand profiles (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) with their `.example` domains, the example domains in this README, the command line and the console, the sample feed that the console replays, the screenshots, and the attack register on `attacks.html` (`feed/kuwait-attacks.json`). The Kuwait government services in the profiles (CBK, eGov and Sahel, MOI, PACI, MOH, MOE) are real.
 
 What runs live: every scan uses the real engine, the DNS, RDAP, crt.sh and URLhaus lookups ask the real services, and the relay feed (`demo/feed/latest.json`) lists real hostnames from public certificate logs, after any row that names a real company is dropped. Add your own brands under `brands:` in `config.yaml` or in the settings of the console.
 
@@ -46,7 +46,7 @@ Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your br
 | Typosquat hunter | Build the likely imitations of a brand and look each one up in DNS. The ones that resolve become sightings |
 | Domain intel | See DNS, crt.sh, RDAP and URLhaus for one domain together |
 | CT log explorer, DNS, RDAP | Ask each of those sources on its own |
-| Alerts | Give each alert a status, an owner and notes, one by one or many at once, and put false alarms on the allowlist |
+| Alerts | Give each alert a status, an owner and notes, one by one or many at once, and put false positives on the allowlist |
 | Sightings | Follow the look-alikes that are in use, and let the Watchtower sweep check your brands on a schedule |
 | Analytics, settings | See the week, set watch words, brands and detection rules, and back up or restore the workspace |
 
@@ -54,7 +54,7 @@ Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your br
 
 ![A scan of a sample name, with what it was scored for](docs/screenshots/04-scanner.png)
 
-A scheduled job on GitHub Actions also runs the Python tailer several times a day and publishes what it matched to `demo/feed/`, so the console has matches for Kuwait even when a browser cannot read a log. The format is described in [demo/feed/README.md](demo/feed/README.md).
+A scheduled job on GitHub Actions also runs the Python tailer several times a day and publishes what it matched to `demo/feed/`, so the console has matches for Kuwait even when a browser cannot read a log. A run reads the logs for about 25 minutes: the one of 22 December 2026 opened 422,144 certificates from 52 logs. The format is described in [demo/feed/README.md](demo/feed/README.md).
 
 ## Run it on a server
 
@@ -212,7 +212,11 @@ python scripts/export_engine_data.py  # after changing the tables of the engine
 
 ## Limits
 
-The findings are automatic estimates from public data. A flagged name is a candidate for review, not an accusation, and honest sites do appear among the results. Verify before you block, report or name anyone. The tool only reads public sources and never connects to the names it flags, except for the TLS details you ask for with `?tls=1`. The full terms are in [DISCLAIMER.md](DISCLAIMER.md).
+The findings are automatic estimates from public data. A flagged name is a candidate for review, not an accusation, and honest sites do appear among the results. Verify before you block, report or name anyone.
+
+A reading does not cover every certificate. When the logs grow faster than it can read, the tailer skips entries to keep up with the new ones, and both the console and `demo/feed/latest.json` show the share that was read (`coverage`, 8% on 22 December 2026). A name that was not flagged has not been cleared.
+
+The tool only reads public sources and never connects to the names it flags, except for the TLS details you ask for with `?tls=1`. The full terms are in [DISCLAIMER.md](DISCLAIMER.md).
 
 <!-- about -->
 ## The author and the book
