@@ -65,6 +65,7 @@ def build_data() -> dict:
         "phishing_keywords": sorted(constants.PHISHING_KEYWORDS),
         "combo_keywords": sorted(constants.COMBO_KEYWORDS),
         "context_tokens": sorted(constants.CONTEXT_TOKENS),
+        "ordinary_words": sorted(constants.ORDINARY_WORDS),
         "global_brands": sorted(constants.GLOBAL_BRANDS),
         "kuwait_brand_tokens": sorted(constants.KUWAIT_BRAND_TOKENS),
         "arabic_lures": dict(constants.ARABIC_PHISHING_KEYWORDS),

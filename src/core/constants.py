@@ -189,6 +189,8 @@ COMBO_KEYWORDS: FrozenSet[str] = frozenset(
         "zakat",
         "loan",
         "loans",
+        "apply",
+        "finance",
         "credit",
         "transfer",
         "customer",
@@ -266,6 +268,41 @@ COMBO_KEYWORDS: FrozenSet[str] = frozenset(
         "hr",
         "verifyid",
         "sahelapp",
+    }
+)
+
+#: Words of every day that stand one or two letters from a world brand. A name with one of them in it
+#: is not a slip of that brand: "finance" is not "binance", and "apply" is not "apple".
+ORDINARY_WORDS: FrozenSet[str] = frozenset(
+    {
+        "adore",
+        "ample",
+        "apply",
+        "case",
+        "casebook",
+        "cease",
+        "chafe",
+        "chaise",
+        "chasm",
+        "chaste",
+        "chose",
+        "coinage",
+        "dapple",
+        "datebook",
+        "finance",
+        "grail",
+        "linked",
+        "microdot",
+        "overdrive",
+        "papal",
+        "phase",
+        "seam",
+        "stead",
+        "steak",
+        "steal",
+        "stem",
+        "stream",
+        "telegraph",
     }
 )
 
@@ -525,6 +562,7 @@ __all__ = [
     "COMBO_KEYWORDS",
     "CONTEXT_TOKENS",
     "GLOBAL_BRANDS",
+    "ORDINARY_WORDS",
     "HIGH_RISK_TLDS",
     "KUWAIT_BRAND_TOKENS",
     "KUWAIT_OFFICIAL_SUFFIXES",

@@ -157,6 +157,11 @@ class PhishingDetector:
         self._primary_tokens: Set[str] = set()
         for b in self.brands:
             self._primary_tokens |= getattr(b, "primary_labels", lambda: set())()
+        # A world brand is matched closely, one slip in a name of up to seven letters and two in a
+        # longer one, or half the dictionary would look like one: "sample" and "apple", "dream" and "steam".
+        self._closely: Dict[str, int] = {
+            t: 1 if len(t) <= 7 else 2 for t in GLOBAL_BRANDS if t not in self._primary_tokens
+        }
         self._primary_tokens |= {t for t in GLOBAL_BRANDS if len(t) >= 5}
         self._known_tokens: Set[str] = set(self.brand_tokens)
         self._kuwait_primary: Set[str] = set()
@@ -348,6 +353,7 @@ class PhishingDetector:
                         label,
                         token,
                         unicode_label,
+                        max_distance=self._closely.get(token),
                         allow_typo=token in self._primary_tokens,
                         exclude_tokens=self._known_tokens - {token},
                     )

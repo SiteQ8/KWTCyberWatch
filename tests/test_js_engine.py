@@ -54,6 +54,13 @@ CORPUS = [
     "q8car.com",
     "steampowered.com",
     "purchase.com",
+    "gulf-finance.com",
+    "sample-store.com",
+    "dream-online.com",
+    "email-support.com",
+    "dba-credit-card-apply.xyz",
+    "binnance-login.com",
+    "mircosoft-support.com",
     # squats
     "dba.xyz",
     "dbaa.com",

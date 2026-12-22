@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The index of the feed archive listed itself as a day.
+- An everyday word was taken for a slip of a world brand, "finance" for Binance and "apply" for Apple, and the reason printed beside such a name was wrong. World brands are now matched closely and everyday words are left alone, so the brand that is really in the name is the one reported.
 - The console told people on a phone to press Ctrl+K.
 - A slip in a short brand name that holds a digit, such as `3ll-login` for `3li`, was never caught, because the digits were read as letters on one side only.
 - Arabic typed into the fields of the console and of the register lost the dots and tails of its letters.

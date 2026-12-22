@@ -96,6 +96,40 @@ class TestLayers:
         assert v.matched_brands[0] == "DBA"
         assert v.risk_score >= 25
 
+    @pytest.mark.parametrize(
+        "domain",
+        [
+            "gulf-finance.com",
+            "apply-now.com",
+            "sample-store.com",
+            "dream-online.com",
+            "email-support.com",
+            "phase-group.com",
+            "small-cloud.com",
+            "notify.com",
+            "noodle-shop.com",
+        ],
+    )
+    def test_an_everyday_word_is_not_a_slip_of_a_world_brand(self, detector, domain):
+        assert detector.analyze(domain).matched_brands == []
+
+    @pytest.mark.parametrize(
+        "domain,brand",
+        [
+            ("binnance-login.com", "Binance"),
+            ("appel-support.com", "Apple"),
+            ("gmial.com", "Gmail"),
+            ("netflx-online.com", "Netflix"),
+            ("mircosoft-support.com", "Microsoft"),
+            ("facebok-login.com", "Facebook"),
+        ],
+    )
+    def test_a_slip_of_a_world_brand_is_still_caught(self, detector, domain, brand):
+        assert detector.analyze(domain).matched_brands == [brand]
+
+    def test_a_lure_beside_a_brand_is_not_read_as_another_brand(self, detector):
+        assert detector.analyze("dba-credit-card-apply.xyz").matched_brands == ["DBA"]
+
     def test_typosquat_and_weak_typo_needs_context(self, detector):
         assert "brand_typosquat" in types(detector.analyze("demoexchnge.com"))
         assert "brand_typosquat" not in types(detector.analyze("dbq.com"))

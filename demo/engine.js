@@ -109,6 +109,7 @@
   const COMBO_KEYWORDS = new Set(D.combo_keywords);
   const CONTEXT_TOKENS = new Set(D.context_tokens);
   const VOCABULARY = new Set([...COMBO_KEYWORDS, ...CONTEXT_TOKENS]);
+  const ORDINARY_WORDS = new Set(D.ordinary_words);
   const OFFICIAL_SUFFIXES = new Set(D.official_suffixes);
   const OFFICIAL_TOKENS = new Set(D.official_tokens);
   const EMBEDDED_TLD_TOKENS = new Set(D.embedded_tld_tokens);
@@ -442,7 +443,9 @@
       if (plainBrand.includes(skeleton) && skeleton.length < plainBrand.length) return emptyInfo(false);
       let threshold = typoThreshold(brand.length);
       if (maxDistance !== undefined && maxDistance !== null) threshold = Math.min(threshold, maxDistance);
-      let typo = excluded.has(skeleton) ? null : typoOf(skeleton, plainBrand, threshold);
+      // a word people use every day is a word, and not a slip of the brand
+      const plainWord = (w) => vocabulary.has(w) || ORDINARY_WORDS.has(w);
+      let typo = plainWord(skeleton) ? null : typoOf(skeleton, plainBrand, threshold);
       if (typo) {
         distance = typo[0];
         techniques.push("typosquat", typo[1]);
@@ -450,7 +453,7 @@
       } else {
         const toks = tokensOf(hyphenated).filter((t) => t.length >= 3);
         for (const tok of toks) {
-          if (tok === skeleton || excluded.has(tok)) continue;
+          if (tok === skeleton || plainWord(tok)) continue;
           typo = typoOf(tok, plainBrand, threshold);
           if (!typo) continue;
           const others = toks.filter((t) => t !== tok);
@@ -813,6 +816,8 @@
       for (const t of D.global_brands) setdefault(t, t.charAt(0).toUpperCase() + t.slice(1));
       this.primaryTokens = new Set();
       for (const b of this.brands) for (const l of b.primary_labels) this.primaryTokens.add(l);
+      // a world brand is matched closely, or half the dictionary would look like one: "sample" and "apple", "dream" and "steam"
+      this.closely = new Map(D.global_brands.filter((t) => !this.primaryTokens.has(t)).map((t) => [t, t.length <= 7 ? 1 : 2]));
       for (const t of D.global_brands) if (t.length >= 5) this.primaryTokens.add(t);
       this.knownTokens = new Set(this.brandTokens.keys());
       this.kuwaitPrimary = new Set();
@@ -903,7 +908,7 @@
             } else { weight = 25; kind = "brand_in_subdomain"; detail = `Brand label '${token}' (${brandName}) used as a subdomain`; cats.add("brand_impersonation"); cats.add("subdomain_abuse"); }
           } else {
             const excl = new Set(this.knownTokens); excl.delete(token);
-            const info = detectTechniques(label, token, ul, undefined, this.primaryTokens.has(token), excl);
+            const info = detectTechniques(label, token, ul, this.closely.get(token), this.primaryTokens.has(token), excl);
             const t = info.techniques;
             if (!t.length) continue;
             if (info.weak) {
