@@ -556,7 +556,7 @@
       const edge = (kw) => tokens.has(kw) || tokenList.some((t) => (t.startsWith(kw) || t.endsWith(kw)) && t.length <= kw.length + 8);
       for (const kw of synthetic ? KCW.data.sample_keywords.concat(this.keywords) : this.keywords) {
         if (kw.length < 3) { if (tokens.has(kw)) hits.push(kw); }
-        else if (kw.length <= 4 && /^[a-z0-9-]+$/.test(kw)) { if (edge(kw)) hits.push(kw); }
+        else if (kw.length <= 5 && /^[a-z0-9-]+$/.test(kw)) { if (edge(kw)) hits.push(kw); } // "visahelp" is not "sahel"
         else if (lower.includes(kw) || (uni !== lower && uni.includes(kw))) hits.push(kw);
       }
       return hits;

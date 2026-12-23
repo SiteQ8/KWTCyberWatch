@@ -49,7 +49,7 @@ Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your br
 
 ![A scan of a sample name, with what it was scored for](docs/screenshots/04-scanner.png)
 
-A scheduled job on GitHub Actions also runs the Python tailer several times a day and publishes what it matched to `demo/feed/`, so the console has matches for Kuwait even when a browser cannot read a log. A run reads the logs for about 25 minutes: the one of 22 December 2026 opened 422,144 certificates from 52 logs. The format is described in [demo/feed/README.md](demo/feed/README.md).
+A scheduled job on GitHub Actions also runs the Python tailer several times a day and publishes what it matched to `demo/feed/`, so the console has matches for Kuwait even when a browser cannot read a log. A run reads the logs for about 25 minutes: the one of 23 December 2026 opened 627,822 certificates from 52 logs and kept 20 names. The format is described in [demo/feed/README.md](demo/feed/README.md).
 
 ## Run it on a server
 
@@ -209,7 +209,7 @@ python scripts/export_engine_data.py  # after changing the tables of the engine
 
 The findings are automatic estimates from public data. A flagged name is a candidate for review, not an accusation, and honest sites do appear among the results. Verify before you block, report or name anyone.
 
-A reading does not cover every certificate. When the logs grow faster than it can read, the tailer skips entries to keep up with the new ones, and both the console and `demo/feed/latest.json` show the share that was read (`coverage`, 8% on 22 December 2026). A name that was not flagged has not been cleared.
+A reading does not cover every certificate. When the logs grow faster than it can read, the tailer skips entries to keep up with the new ones, and both the console and `demo/feed/latest.json` show the share that was read (`coverage`, 11.7% on 23 December 2026). A name that was not flagged has not been cleared.
 
 The tool only reads public sources and never connects to the names it flags, except for the TLS details you ask for with `?tls=1`. The full terms are in [DISCLAIMER.md](DISCLAIMER.md).
 

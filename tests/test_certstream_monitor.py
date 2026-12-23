@@ -135,6 +135,16 @@ class TestPersistence:
         m._handle_message(message(["dba-a.com"]))
         assert db.count_certstream_events() == 0
 
+    def test_arabic_word_is_found_in_its_xn_form(self):
+        monitor = CertStreamMonitor(CertStreamConfig(keywords=["الكويت", "sahel"]))
+        name = "بنك-الكويت.com".encode("idna").decode()
+        assert name.startswith("xn--") and monitor.match_keywords(name) == ["الكويت"]
+
+    def test_short_word_between_two_others_is_not_a_match(self):
+        monitor = CertStreamMonitor(CertStreamConfig(keywords=["sahel"]))
+        assert monitor.match_keywords("sahel-login.example") == ["sahel"]
+        assert monitor.match_keywords("visahelp.example") == []
+
     def test_addresses_of_cloud_machines_are_left_out(self, monitor):
         queue = "b-1.dba.c4.kafka.eu-west-1.amazonaws.com"
         assert monitor.process_certificate(message([queue])["data"]) == []

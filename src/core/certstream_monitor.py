@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
 from src.core.constants import CLOUD_SUFFIXES, tld_risk
-from src.utils.domain import parse_domain, shannon_entropy
+from src.utils.domain import parse_domain, shannon_entropy, to_unicode
 
 try:  # pragma: no cover - optional runtime dependency
     import certstream
@@ -116,14 +116,21 @@ class CertStreamMonitor:
         """Keywords that match ``domain`` (token match for short keywords)."""
         lowered = domain.lower()
         tokens = set(t for t in _TOKEN_SPLIT.split(lowered) if t)
+        shown = to_unicode(lowered)
         hits: List[str] = []
         for kw in self.keywords:
+            if not kw.isascii():
+                # an Arabic name stands in a certificate in its xn-- form
+                if kw in shown:
+                    hits.append(kw)
+                continue
             if len(kw) < self.min_keyword_length:
                 if kw in tokens:
                     hits.append(kw)
-            elif len(kw) <= 4:
+            elif len(kw) <= 5:
                 # short keywords must sit at a token edge ("kuwaitbank", "e-dba", "ldcs"),
-                # never buried inside a long random label ("...jskuw", "kkunalsanga")
+                # never buried inside a long random label ("...jskuw", "kkunalsanga") or between
+                # two other words ("visahelp" is not "sahel")
                 if kw in tokens or any(
                     (t.startswith(kw) or t.endswith(kw)) and len(t) <= len(kw) + 8 for t in tokens
                 ):
