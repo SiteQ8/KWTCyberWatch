@@ -548,8 +548,9 @@
       }, 1000);
     },
     matchKeywords(domain, synthetic) {
-      const lower = domain.toLowerCase();
-      const uni = lower.includes("xn--") ? KCW.toUnicode(lower) : lower;
+      const uni = KCW.toUnicode(domain.toLowerCase());
+      // a name in other letters is compared as it reads, with a Cyrillic a taken for the Latin one
+      const lower = domain.includes("xn--") ? KCW.confusableSkeleton(uni) : uni;
       const tokens = new Set(lower.split(/[^a-z0-9]+/).filter(Boolean));
       const hits = [];
       const tokenList = Array.from(tokens);
@@ -557,7 +558,7 @@
       for (const kw of synthetic ? KCW.data.sample_keywords.concat(this.keywords) : this.keywords) {
         if (kw.length < 3) { if (tokens.has(kw)) hits.push(kw); }
         else if (kw.length <= 5 && /^[a-z0-9-]+$/.test(kw)) { if (edge(kw)) hits.push(kw); } // "visahelp" is not "sahel"
-        else if (lower.includes(kw) || (uni !== lower && uni.includes(kw))) hits.push(kw);
+        else if (lower.includes(kw) || uni.includes(kw)) hits.push(kw);
       }
       return hits;
     },
@@ -633,10 +634,10 @@
       const bf = $("feedBrandFilter");
       if (bf && bf.value && !(row.brands || []).includes(bf.value)) return;
       if (el.firstElementChild && !el.firstElementChild.classList.contains("feed-row")) el.innerHTML = "";
-      const level = levelOf(row.score);
+      const level = levelOf(row.score), reads = KCW.toUnicode(row.domain);
       const div = document.createElement("div");
       div.className = "feed-row";
-      div.innerHTML = `<span class="feed-time">${esc(row.ts.slice(11, 19))}</span><span class="badge ${level}">${synthetic ? "sample" : level}</span><span class="feed-domain" title="${esc(row.issuer)}">${esc(row.domain)}${row.brands.length ? ` <em>imitates ${esc(row.brands.join(", "))}</em>` : ""}</span><span class="feed-keywords">${esc(row.keywords.join(", "))}</span><span class="feed-score" style="color:${scoreColor(row.score)}">${Math.round(row.score)}</span>`;
+      div.innerHTML = `<span class="feed-time">${esc(row.ts.slice(11, 19))}</span><span class="badge ${level}">${synthetic ? "sample" : level}</span><span class="feed-domain" title="${esc(row.issuer)}">${esc(row.domain)}${reads !== row.domain ? ` reads <bdi>${esc(reads)}</bdi>` : ""}${row.brands.length ? ` <em>imitates ${esc(row.brands.join(", "))}</em>` : ""}</span><span class="feed-keywords">${esc(row.keywords.join(", "))}</span><span class="feed-score" style="color:${scoreColor(row.score)}">${Math.round(row.score)}</span>`;
       div.style.cursor = "pointer";
       div.onclick = () => quickScan(row.domain);
       el.insertBefore(div, el.firstChild);

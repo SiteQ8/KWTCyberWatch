@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Nine of every ten names in the live feed and in the relay feed were there because of the fictional brands: a word such as `dbe` is inside thousands of machine names. The feed, the relay, `main.py monitor`, `main.py watch-squats` and the Watchtower now leave these brands out. They look for the government services and for the brands you add.
-- `main.py monitor` and the published feed never found an Arabic watch word, because a certificate writes an Arabic name in its `xn--` form. The console did find it.
+- `main.py monitor` and the published feed never found an Arabic watch word, because a certificate writes an Arabic name in its `xn--` form. The console did find it. A word with a letter of another alphabet in it, such as a Cyrillic а, is found in both now.
 - A watch word of five letters counts only at the start or the end of a word, as shorter ones did, so `visahelp` is no longer taken for `sahel`.
 - The addresses that the large clouds give to their own machines are left out of the feed and of the relay.
 - An address under gov.kw, edu.kw, mil.kw or emb.kw is no longer taken for an imitation of another official body, as `paci.kdipa.gov.kw` was.
