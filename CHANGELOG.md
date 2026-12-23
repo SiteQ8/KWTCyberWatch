@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A slip in a short brand name that holds a digit, such as `3ll-login` for `3li`, was never caught, because the digits were read as letters on one side only.
 - Arabic typed into the fields of the console and of the register lost the dots and tails of its letters.
 - The typosquat hunter counted no name as "not known" when DNS was switched off, although every row said so.
+- When a certificate held two names of one domain, the alert could lose its DNS and RDAP answers, or the second name. Both are kept now.
+- An alert carries the abuse mailbox of the registrar, which its own advice asks you to write to, and shows the day of registration in the same form as every other time.
 
 ### Security
 - **Placeholder credentials are no longer honoured.** The API used to start with the admin login `admin` / `admin`, the analyst login `analyst` / `analyst` and the token signing key `change-me-in-production`, and only logged a warning, so a deployment left on its defaults accepted a public password and tokens anyone could forge. Now an account whose password is empty or a published placeholder cannot sign in, and a missing or placeholder signing key is replaced by a random key that lasts for one process. `config.yaml` and `docker-compose.yml` ship with no credentials. Set `KCW_ADMIN_PASSWORD`, `KCW_ANALYST_PASSWORD` and `KCW_API_SECRET` to enable the logins and keep tokens across restarts.
