@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A watch word of five letters counts only at the start or the end of a word, as shorter ones did, so `visahelp` is no longer taken for `sahel`.
 - The addresses that the large clouds give to their own machines are left out of the feed and of the relay.
 - An address under gov.kw, edu.kw, mil.kw or emb.kw is no longer taken for an imitation of another official body, as `paci.kdipa.gov.kw` was.
-- The feed no longer shows a name of three letters as an imitation of another because one letter differs, as in `crk` and `cbk`.
+- The feed no longer shows a name of three or four letters as an imitation of another because one letter differs, as in `paca` and `paci`, unless a word such as login stands beside it.
 - The index of the feed archive listed itself as a day.
 - An everyday word was taken for a slip of a world brand, "finance" for Binance and "apply" for Apple, and the reason printed beside such a name was wrong. World brands are now matched closely and everyday words are left alone, so the brand that is really in the name is the one reported.
 - The console told people on a phone to press Ctrl+K.

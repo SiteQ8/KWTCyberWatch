@@ -616,15 +616,18 @@
       const parsed = KCW.parseDomain(host);
       const label = parsed.label || "";
       if (label.length < 3 || parsed.is_ip) return [];
-      const skel = KCW.brandSkeleton(parsed.unicode_label || label);
+      const shown = parsed.unicode_label || label, skel = KCW.brandSkeleton(shown);
+      const words = [skel, ...shown.split("-").filter((w) => w.length > 2 && w !== shown).map(KCW.brandSkeleton)]; // paoi-login is paoi and login
       let candidate = false;
       for (const b of synthetic ? this.deepIndex.sample : this.deepIndex.live) {
         if (b.bl.length >= 4 && (skel.includes(b.skel) || label.includes(b.bl))) { candidate = true; break; }
         // One letter apart says something about a name of four letters or more. A name of three is somebody's own
-        if (b.skel.length > 3 ? Math.abs(skel.length - b.skel.length) <= 1 && KCW.levenshtein(skel, b.skel, 1) <= 1 : skel === b.skel) { candidate = true; break; }
+        if (words.some((w) => (b.skel.length > 3 ? Math.abs(w.length - b.skel.length) <= 1 && KCW.levenshtein(w, b.skel, 1) <= 1 : w === b.skel))) { candidate = true; break; }
       }
       if (!candidate) return [];
-      try { return (synthetic ? engine : engine.live).monitor.checkDomain(host, "deep", false).map((a) => a.brand_short || a.brand_name); } catch (e) { return []; }
+      // the same between names of four letters, unless a word such as login stands beside it
+      const serious = (a) => a.alert_type !== "typosquat" || a.evidence.matched_label.length > 4;
+      try { return (synthetic ? engine : engine.live).monitor.checkDomain(host, "deep", false).filter(serious).map((a) => a.brand_short || a.brand_name); } catch (e) { return []; }
     },
     render(row, synthetic) {
       const el = $("liveFeed");
