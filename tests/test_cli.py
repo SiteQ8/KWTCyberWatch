@@ -155,17 +155,18 @@ def test_monitor_replay(workdir, capsys):
             "data": {
                 "source": {"name": "test"},
                 "leaf_cert": {
-                    "all_domains": ["dba-secure-login.tk", "*.dba-secure-login.tk"],
+                    "all_domains": ["cbk-secure-login.tk", "*.cbk-secure-login.tk"],
                     "issuer": {"O": "Let's Encrypt"},
                 },
             },
         },
-        {"leaf_cert": {"all_domains": ["dbb-verify.top"], "issuer": {"O": "ZeroSSL"}}},
+        {"leaf_cert": {"all_domains": ["sahel-verify.top"], "issuer": {"O": "ZeroSSL"}}},
+        {"leaf_cert": {"all_domains": ["dba-login.top"]}},  # a made-up brand is not watched
         {"message_type": "heartbeat"},
     ]
     capture.write_text("\n".join(json.dumps(m) for m in messages) + "\nnot json\n")
     code, out, _ = run(["monitor", "--replay", str(capture), "--no-notify"], capsys)
     assert code == 0
-    assert "Replayed 3 messages" in out
+    assert "Replayed 4 messages" in out
     assert "2 matching certificates" in out
     assert "2 alerts in database" in out

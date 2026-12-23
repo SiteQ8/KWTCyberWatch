@@ -39,7 +39,7 @@ def build_engines(
     Construct all engines for ``settings``.
 
     Returns a namespace with ``config, db, detector, analyzer, brand_monitor,
-    notifier`` plus helper callables ``intel()``, ``enrich()``,
+    live, notifier`` plus helper callables ``intel()``, ``enrich()``,
     ``add_allowlist()``, ``remove_allowlist()`` and ``make_watcher()``.
     """
     database = db or Database(settings.database.db_path)
@@ -52,6 +52,16 @@ def build_engines(
         analyzer.add_allowlist(entry)
         brand_monitor.add_allowlist(entry)
     detector = PhishingDetector(settings, allowlist=stored_allowlist, brands=brand_monitor.brands)
+    # Names from real certificates are compared with the real brands only, not with the made-up ones
+    live = SimpleNamespace(
+        detector=PhishingDetector(
+            settings, allowlist=stored_allowlist, brands=brand_monitor.brands, samples=False
+        ),
+        brand_monitor=BrandMonitor(
+            brands=[b for b in brand_monitor.brands if not b.is_sample],
+            allowlist=brand_monitor.allowlist,
+        ),
+    )
     dispatcher = (
         notifier if notifier is not None else NotificationDispatcher(settings.notifications)
     )
@@ -62,6 +72,7 @@ def build_engines(
         detector=detector,
         analyzer=analyzer,
         brand_monitor=brand_monitor,
+        live=live,
         notifier=dispatcher,
         resolver=resolver,
         started_at=time.time(),
@@ -85,6 +96,8 @@ def build_engines(
         analyzer.add_allowlist(domain)
         brand_monitor.add_allowlist(domain)
         detector.allowlist.add(domain)
+        live.brand_monitor.add_allowlist(domain)
+        live.detector.allowlist.add(domain)
         return created
 
     def remove_allowlist(domain: str) -> bool:
@@ -93,6 +106,8 @@ def build_engines(
         analyzer.allowlist = [d for d in analyzer.allowlist if d != domain]
         brand_monitor.remove_allowlist(domain)
         detector.allowlist.discard(domain)
+        live.brand_monitor.remove_allowlist(domain)
+        live.detector.allowlist.discard(domain)
         return removed
 
     def make_watcher(

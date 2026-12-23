@@ -43,8 +43,8 @@ class TestCandidates:
         assert "dbb.example" not in domains
 
     def test_default_brands_from_analyzer(self, analyzer):
-        w = make_watcher(analyzer)
-        assert w.brands == ["dba.example", "dbb.example"]
+        analyzer.protected_brands.append("cbk.gov.kw")
+        assert make_watcher(analyzer).brands == ["cbk.gov.kw"]  # not the made-up ones
         assert make_watcher(analyzer, brands=["dbb.example"]).brands == ["dbb.example"]
 
     def test_resolve_many_handles_errors(self, analyzer):

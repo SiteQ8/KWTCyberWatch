@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.config.settings import CertStreamConfig, Settings  # noqa: E402
-from src.core.brand_monitor import BrandMonitor  # noqa: E402
+from src.core.brand_monitor import KUWAIT_BRANDS, BrandMonitor  # noqa: E402
 from src.core.certstream_monitor import CertStreamMonitor  # noqa: E402
 from src.core.phishing_detector import PhishingDetector  # noqa: E402
 
@@ -62,8 +62,9 @@ def run_snapshot(
     if logs:
         cfg.ct_logs = list(logs)
     monitor = monitor or CertStreamMonitor(cfg, db=None)
-    detector = PhishingDetector()
-    brands = BrandMonitor(dedupe_window_seconds=0)
+    # these names come from real certificates, so the made-up brands of the sample stay out
+    detector = PhishingDetector(samples=False)
+    brands = BrandMonitor([b for b in KUWAIT_BRANDS if not b.is_sample], dedupe_window_seconds=0)
     matches: List[Dict[str, Any]] = []
     alerts: List[Dict[str, Any]] = []
     seen: set = set()

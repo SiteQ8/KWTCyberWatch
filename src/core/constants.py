@@ -9,7 +9,7 @@ means a new lure word or abused TLD only has to be added once.
 
 from __future__ import annotations
 
-from typing import Dict, FrozenSet, Set
+from typing import Dict, FrozenSet, Set, Tuple
 
 #: Generic phishing lure words seen in registrable labels and subdomains.
 PHISHING_KEYWORDS: FrozenSet[str] = frozenset(
@@ -355,35 +355,32 @@ GLOBAL_BRANDS: FrozenSet[str] = frozenset(
 #: Kuwait brand tokens used by the lightweight detector heuristics.
 KUWAIT_BRAND_TOKENS: FrozenSet[str] = frozenset(
     {
-        "dba",
-        "dbb",
         "cbk",
-        "dbc",
-        "dbd",
-        "dbe",
-        "dbf",
-        "dbg",
-        "dbh",
-        "dbi",
-        "democardswitch",
-        "dcspay",
-        "dta",
-        "dtb",
-        "dtc",
         "egov",
         "sahel",
         "paci",
         "moi",
         "moh",
         "moe",
-        "daa",
-        "dab",
-        "dea",
-        "deb",
-        "demoexchange",
-        "demodelivery",
         "kuna",
     }
+)
+
+#: Addresses that the large clouds give to their own machines, such as a data store or a message queue.
+#: The letters in them are drawn at random and nobody can choose one, so none of them imitates anybody.
+CLOUD_SUFFIXES: Tuple[str, ...] = (
+    ".amazonaws.com",
+    ".amazonaws.com.cn",
+    ".aws.dev",
+    ".on.aws",
+    ".a2z.com",
+    ".a2z.eu",
+    ".a2z.org.cn",
+    ".amazonwebservices.eu",
+    ".amazonwebservices.com.cn",
+    ".cloudflarestorage.com",
+    ".cloudflaressl.com",
+    ".microsoft-int.com",
 )
 
 #: Arabic-script lure words (normalised with ``normalize_arabic``).
@@ -559,6 +556,7 @@ def tld_risk(suffix: str) -> str:
 
 __all__ = [
     "ARABIC_PHISHING_KEYWORDS",
+    "CLOUD_SUFFIXES",
     "COMBO_KEYWORDS",
     "CONTEXT_TOKENS",
     "GLOBAL_BRANDS",

@@ -6,6 +6,7 @@ import json
 import pytest
 
 from src.config.settings import Settings
+from src.core.brand_monitor import BrandMonitor
 from src.core.phishing_detector import PhishingDetector
 
 
@@ -43,6 +44,18 @@ class TestCleanAndLegit:
         d = PhishingDetector(settings, allowlist=["dbb-login.com"])
         assert "allowlisted" in types(d.analyze("www.dba-login.com"))
         assert "allowlisted" in types(d.analyze("dbb-login.com"))
+
+    def test_official_address_imitates_nobody(self, detector):
+        for name in ("paci.kdipa.gov.kw", "cbk.auk.edu.kw"):
+            assert detector.analyze(name).matched_brands == []
+            assert BrandMonitor().check_domain(name) == []
+        assert detector.analyze("paci.gov.kw.verify.xyz").matched_brands
+
+    def test_made_up_brands_stay_out_of_live_names(self, detector):
+        live = PhishingDetector(Settings(), samples=False)
+        assert detector.analyze("dba-login.xyz").matched_brands == ["DBA"]
+        assert live.analyze("dba-login.xyz").matched_brands == []
+        assert live.analyze("cbk-login.xyz").matched_brands == ["CBK"]
 
     def test_false_positive_override(self, detector):
         assert detector.analyze("dba-login.com").is_phishing

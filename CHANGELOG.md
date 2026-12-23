@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The console reads the names of new certificates from three logs (Tuscolo, Gouda and Eszigno, with Trastevere in reserve), in the light files that these logs publish for the purpose, and opens a certificate only for a name that imitates a brand. It used to download the certificates of every log that lets a page in, about 100 MB a minute. It now takes about 1 MB a minute, counts a certificate once when several logs hold it, and downloads nothing while the feed is paused.
+- The CertStream address in the settings and in `config.yaml` is now that of a server on your own computer, such as [Tayyar](https://github.com/SiteQ8/Tayyar). The public server that stood there sends nothing any more.
+- The built-in addresses of the logs, for the time when Google's list cannot be read, follow the date and need no renewal at each half of a year.
 - The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is a notice on the first visit and a tour.
 - The website, the register and the page about the tool now share the navy and the typeface of the console. The check begins in the first screen and shows the score on its scale. The page about the tool runs a reading of the log at its true speed, then lets a visitor try four tricks on a name of their own.
 - Critical findings are orange in the dark theme of the console, and the marks beside a name are quieter in both themes.
@@ -19,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The attack register (`feed/kuwait-attacks.json`) now holds fictional sample entries and its scheduled refresh is off. The CT relay feed drops any row that names a real company before publishing (`scripts/brand_scrub.py`). The console, the attack register and the README label the sample data.
 
 ### Fixed
+- Nine of every ten names in the live feed and in the relay feed were there because of the fictional brands: a word such as `dbe` is inside thousands of machine names. The feed, the relay, `main.py monitor`, `main.py watch-squats` and the Watchtower now leave these brands out. They look for the government services and for the brands you add.
+- The addresses that the large clouds give to their own machines are left out of the feed and of the relay.
+- An address under gov.kw, edu.kw, mil.kw or emb.kw is no longer taken for an imitation of another official body, as `paci.kdipa.gov.kw` was.
+- The feed no longer shows a name of three letters as an imitation of another because one letter differs, as in `crk` and `cbk`.
 - The index of the feed archive listed itself as a day.
 - An everyday word was taken for a slip of a world brand, "finance" for Binance and "apply" for Apple, and the reason printed beside such a name was wrong. World brands are now matched closely and everyday words are left alone, so the brand that is really in the name is the one reported.
 - The console told people on a phone to press Ctrl+K.

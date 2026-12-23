@@ -79,7 +79,7 @@ def cmd_monitor(config: Settings, args: argparse.Namespace) -> int:
             "is_wildcard": event.is_wildcard,
             "source": "certstream",
         }
-        verdict = state.detector.analyze(event.domain, context)
+        verdict = state.live.detector.analyze(event.domain, context)
         db.add_domain(
             event.domain,
             verdict.risk_score,
@@ -89,7 +89,7 @@ def cmd_monitor(config: Settings, args: argparse.Namespace) -> int:
             source="certstream",
             keywords=event.matched_keywords,
         )
-        brand_alerts = state.brand_monitor.check_domain(event.domain, source="certstream")
+        brand_alerts = state.live.brand_monitor.check_domain(event.domain, source="certstream")
         for alert in brand_alerts:
             db.add_alert(alert, source="certstream", risk_score=verdict.risk_score)
             if notify:

@@ -201,7 +201,7 @@ class TestSystem:
         assert stats["monitor"]["status"] == "running"
         status = env.client.get("/api/v1/certstream/status").get_json()
         assert status["status"] == "running" and status["last_heartbeat"]
-        assert "dba" in status["keywords"]
+        assert "sahel" in status["keywords"]
         env.db.add_certstream_event(
             {"domain": "dba-x.com", "timestamp": "2026-01-01T00:00:00+00:00"}
         )

@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from src import __version__  # noqa: E402
 from src.config.settings import (  # noqa: E402
+    SAMPLE_KEYWORDS,
     DEFAULT_SQUAT_TLDS,
     CertStreamConfig,
     DomainAnalysisConfig,
@@ -61,6 +62,8 @@ def build_data() -> dict:
         "brands": brands,
         "protected_brands": list(DomainAnalysisConfig().protected_brands),
         "certstream_keywords": list(CertStreamConfig().keywords),
+        "sample_keywords": list(SAMPLE_KEYWORDS),
+        "cloud_suffixes": list(constants.CLOUD_SUFFIXES),
         "squat_tlds": list(DEFAULT_SQUAT_TLDS),
         "phishing_keywords": sorted(constants.PHISHING_KEYWORDS),
         "combo_keywords": sorted(constants.COMBO_KEYWORDS),

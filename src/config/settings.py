@@ -68,23 +68,8 @@ DEFAULT_CERTSTREAM_KEYWORDS: List[str] = [
     "kuw",
     "الكويت",
     "كويت",
-    # banking & payments (fictional demo brands; add your own)
-    "dba",
-    "dbaonline",
-    "demobanka",
-    "dbb",
-    "dbbonline",
-    "demobankb",
+    # banking & payments
     "cbk",
-    "dbc",
-    "dbd",
-    "dbe",
-    "dbf",
-    "dbg",
-    "dbh",
-    "dbi",
-    "democardswitch",
-    "dcspay",
     "kwpay",
     "kw-pay",
     "q8pay",
@@ -92,13 +77,6 @@ DEFAULT_CERTSTREAM_KEYWORDS: List[str] = [
     "kwbank",
     "kuwaitbank",
     "kuwaitpay",
-    # telecom (fictional demo brands)
-    "dta",
-    "dtb",
-    "dtc",
-    "demotela",
-    "demotelb",
-    "demotelc",
     # government & public services
     "moi-kw",
     "moi-gov",
@@ -120,7 +98,32 @@ DEFAULT_CERTSTREAM_KEYWORDS: List[str] = [
     "civilid",
     "civil-id",
     "kuna",
-    # energy, aviation, commerce (fictional demo brands)
+]
+
+# Watch words of the made-up brands, for the sample and a replay. A real certificate that carries one of
+# these has nothing to do with them, so the live monitor does not look for them.
+SAMPLE_KEYWORDS: List[str] = [
+    "dba",
+    "dbaonline",
+    "demobanka",
+    "dbb",
+    "dbbonline",
+    "demobankb",
+    "dbc",
+    "dbd",
+    "dbe",
+    "dbf",
+    "dbg",
+    "dbh",
+    "dbi",
+    "democardswitch",
+    "dcspay",
+    "dta",
+    "dtb",
+    "dtc",
+    "demotela",
+    "demotelb",
+    "demotelc",
     "demoenergya",
     "demoenergyb",
     "demoaira",
@@ -137,7 +140,7 @@ class CertStreamConfig:
     source: str = (
         "ctlogs"  # "ctlogs" = read CT logs directly (no third party), "certstream" = WebSocket
     )
-    url: str = "wss://certstream.calidog.io/"  # only used when source == "certstream"
+    url: str = "ws://127.0.0.1:4000/"  # your CertStream server, when source == "certstream"
     keywords: List[str] = field(default_factory=lambda: list(DEFAULT_CERTSTREAM_KEYWORDS))
     ct_logs: List[str] = field(
         default_factory=list

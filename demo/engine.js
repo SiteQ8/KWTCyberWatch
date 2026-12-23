@@ -662,7 +662,7 @@
       const parsed = parseDomain(domain);
       if (!parsed.valid || parsed.is_ip || !parsed.label) return [];
       if (matchesAny(parsed.hostname, this.allowlist)) return [];
-      if (this.brands.some((b) => BrandMonitor.legit(b, parsed.hostname))) return [];
+      if (this.brands.some((b) => BrandMonitor.legit(b, parsed.hostname)) || OFFICIAL_SUFFIXES.has(parsed.suffix)) return [];
       const known = new Set();
       for (const b of this.brands) for (const l of b.primary_labels) known.add(l);
       let matches = [];
@@ -892,7 +892,8 @@
     _brands(parsed) {
       const best = new Map();
       const labels = parsed.searchable_labels;
-      if (!labels.length) return { score: 0, inds: [], cats: new Set(), brands: [] };
+      // gov.kw, edu.kw, mil.kw and emb.kw go to official bodies only, so a name there imitates nobody
+      if (!labels.length || OFFICIAL_SUFFIXES.has(parsed.suffix)) return { score: 0, inds: [], cats: new Set(), brands: [] };
       const sigCache = new Map();
       labels.forEach((label, idx) => {
         const inReg = idx === labels.length - 1;
@@ -1058,9 +1059,16 @@
   // ------------------------------------------------------------------ //
   // Convenience engine (mirrors src/core/engine.py run_scan)
   // ------------------------------------------------------------------ //
+  // Nobody can register a name on .example (RFC 2606), so a brand that lives there is made up
+  const madeUp = (domain) => domain.toLowerCase().endsWith(".example");
+  // samples: false leaves the made-up brands out, for names from real certificates
   function createEngine(opts) {
-    opts = opts || {};
-    const brands = opts.brands || D.brands;
+    opts = Object.assign({}, opts);
+    let brands = opts.brands || D.brands;
+    if (opts.samples === false) {
+      brands = brands.filter((b) => !b.domains.length || !b.domains.every(madeUp));
+      opts.protectedBrands = (opts.protectedBrands || D.protected_brands).filter((d) => !madeUp(d));
+    }
     const monitor = new BrandMonitor({ brands, allowlist: opts.allowlist, dedupeWindowSeconds: opts.dedupeWindowSeconds });
     const analyzer = new DomainAnalyzer({ protectedBrands: opts.protectedBrands, allowlist: opts.allowlist, legitimateDomains: monitor.protectedDomains() });
     const detector = new PhishingDetector({ brands, allowlist: opts.allowlist, protectedBrands: opts.protectedBrands });

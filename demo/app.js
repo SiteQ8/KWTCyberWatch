@@ -91,8 +91,8 @@
   // ------------------------------------------------------------------ //
   // Settings & engine
   // ------------------------------------------------------------------ //
-  const KEYWORDS_VERSION = 4;
-  const RETIRED_KEYWORDS = ["kwi", "mosal"];
+  const KEYWORDS_VERSION = 5;
+  const RETIRED_KEYWORDS = ["kwi", "mosal"].concat(KCW.data.sample_keywords);
   const DEFAULTS = {
     soundAlerts: false, retentionDays: 90,
     feedSource: "ctlogs", ctLogs: [], keywordsVersion: 0,
@@ -105,7 +105,7 @@
     feedAlertSeverity: "high",
     notifMinSeverity: "high",
     notifEnabled: false,
-    certstreamUrl: "wss://certstream.calidog.io/",
+    certstreamUrl: "ws://127.0.0.1:4000/",
     apiUrl: "",
     analyst: "",
   };
@@ -151,6 +151,8 @@
     const brands = KCW.data.brands.concat(S.customBrands.map(customBrandToProfile));
     const protectedBrands = KCW.data.protected_brands.concat(S.customBrands.flatMap((b) => b.domains));
     engine = KCW.createEngine({ brands, protectedBrands, allowlist: S.allowlist, dedupeWindowSeconds: 3600 });
+    // what reads real names, the feed and the Watchtower, knows the real brands only
+    engine.live = KCW.createEngine({ brands, protectedBrands, allowlist: S.allowlist, dedupeWindowSeconds: 3600, samples: false });
     setText("statBrands", brands.length);
     const dl = $("brandList");
     if (dl) dl.innerHTML = engine.monitor.protectedDomains().map((d) => `<option value="${esc(d)}">`).join("");
@@ -503,8 +505,8 @@
     connect() {
       this.keywords = S.keywords.map((k) => k.toLowerCase());
       this.rules = compileRules();
-      this.deepIndex = [];
-      for (const b of engine.brands) for (const bl of b.primary_labels || []) if (bl.length >= 3) this.deepIndex.push({ bl, skel: KCW.brandSkeleton(bl), name: b.short_name || b.name });
+      const labelsOf = (brands) => brands.flatMap((b) => (b.primary_labels || []).filter((bl) => bl.length >= 3).map((bl) => ({ bl, skel: KCW.brandSkeleton(bl) })));
+      this.deepIndex = { live: labelsOf(engine.live.brands), sample: labelsOf(engine.brands) };
       this.stats.deep = this.stats.deep || 0;
       this.stop(false);
       if (!this.stats.startedAt) this.stats.startedAt = Date.now();
@@ -545,14 +547,14 @@
         setText("statCerts", this.stats.total.toLocaleString());
       }, 1000);
     },
-    matchKeywords(domain) {
+    matchKeywords(domain, synthetic) {
       const lower = domain.toLowerCase();
       const uni = lower.includes("xn--") ? KCW.toUnicode(lower) : lower;
       const tokens = new Set(lower.split(/[^a-z0-9]+/).filter(Boolean));
       const hits = [];
       const tokenList = Array.from(tokens);
       const edge = (kw) => tokens.has(kw) || tokenList.some((t) => (t.startsWith(kw) || t.endsWith(kw)) && t.length <= kw.length + 8);
-      for (const kw of this.keywords) {
+      for (const kw of synthetic ? KCW.data.sample_keywords.concat(this.keywords) : this.keywords) {
         if (kw.length < 3) { if (tokens.has(kw)) hits.push(kw); }
         else if (kw.length <= 4 && /^[a-z0-9-]+$/.test(kw)) { if (edge(kw)) hits.push(kw); }
         else if (lower.includes(kw) || (uni !== lower && uni.includes(kw))) hits.push(kw);
@@ -566,16 +568,17 @@
       const leaf = (msg.data && msg.data.leaf_cert) || {};
       const domains = leaf.all_domains || [];
       const issuer = leaf.issuer || {};
-      const issuerName = issuer.O || issuer.CN || "";
+      let issuerName = issuer.O || issuer.CN || "";
+      const { detector, monitor } = synthetic ? engine : engine.live;
       const seen = new Set();
       for (const raw of domains) {
         const host = KCW.normalizeDomain(raw);
-        if (!host || seen.has(host)) continue;
-        const hits = this.matchKeywords(host);
+        if (!host || seen.has(host) || KCW.data.cloud_suffixes.some((end) => host.endsWith(end))) continue;
+        const hits = this.matchKeywords(host, synthetic);
         const ruleHits = this.rules && this.rules.length ? this.rules.filter((r) => r.re.test(host)) : [];
         ruleHits.forEach((r) => hits.push("rule:" + r.name));
         if (!hits.length && S.feedDeepMatch) {
-          const deep = this.deepMatch(host);
+          const deep = this.deepMatch(host, synthetic);
           if (deep.length) { this.stats.deep += 1; deep.forEach((n) => hits.push("like " + n)); }
         }
         if (!hits.length) continue;
@@ -583,34 +586,44 @@
         this.stats.matched += 1;
         hits.forEach((k) => { this.stats.keywordHits[k] = (this.stats.keywordHits[k] || 0) + 1; });
         let verdict;
-        try { verdict = engine.detector.analyze(host, { issuer: issuerName, is_wildcard: raw.startsWith("*."), source: "certstream" }); } catch (e) { continue; }
+        try { verdict = detector.analyze(host, { issuer: issuerName, is_wildcard: raw.startsWith("*."), source: "certstream" }); } catch (e) { continue; }
+        if (!issuerName && verdict.matched_brands.length && msg.certificate) {
+          // The feed knows the names only. Who issued the certificate is asked when a name imitates a brand, for it counts in the score
+          try {
+            const by = (await msg.certificate()).issuer;
+            issuerName = by.O || by.CN || "";
+            verdict = detector.analyze(host, { issuer: issuerName, is_wildcard: raw.startsWith("*."), source: "certstream" });
+          } catch (e) { /* the name stays with the score it has */ }
+        }
         const score = verdict.risk_score;
         if (score >= 60) this.stats.high += 1;
         const feedSrc = (S.feedSource || "ctlogs") === "ctlogs" ? "ctlogs" : "certstream";
         const row = { domain: host, ts: new Date().toISOString(), score, keywords: hits, issuer: issuerName, source: synthetic ? "replay" : (msg.data.source && msg.data.source.name) || feedSrc, brands: verdict.matched_brands, categories: verdict.categories, synthetic: !!synthetic };
         if (score >= (S.feedMinScore || 0)) { try { await dbAdd("certs", row); } catch (e) { /* quota */ } }
         this.render(row, synthetic);
-        const alerts = engine.monitor.checkDomain(host, synthetic ? "replay" : feedSrc, true).concat(ruleAlerts(host, ruleHits, feedSrc));
+        const alerts = monitor.checkDomain(host, synthetic ? "replay" : feedSrc, true).concat(ruleAlerts(host, ruleHits, feedSrc));
         const keep = alerts.filter((a) => (SEV_RANK[a.severity] || 0) >= (SEV_RANK[S.feedAlertSeverity] || 3));
         if (keep.length) await persistBrandAlerts(keep, synthetic ? "replay" : feedSrc, { issuer: issuerName, risk_score: score, ct_log: (msg.data.source && msg.data.source.name) || "" });
       }
+      if (!seen.size) return;
       setText("matchedToday", (await dbCount("certs")).toLocaleString());
       setText("csHighRisk", this.stats.high);
       setText("feedCount", this.stats.matched);
     },
-    deepMatch(host) {
+    deepMatch(host, synthetic) {
       // Cheap prefilter (label contains / skeleton within edit distance 1 of a brand label), then the real brand monitor.
       const parsed = KCW.parseDomain(host);
       const label = parsed.label || "";
       if (label.length < 3 || parsed.is_ip) return [];
       const skel = KCW.brandSkeleton(parsed.unicode_label || label);
       let candidate = false;
-      for (const b of this.deepIndex) {
+      for (const b of synthetic ? this.deepIndex.sample : this.deepIndex.live) {
         if (b.bl.length >= 4 && (skel.includes(b.skel) || label.includes(b.bl))) { candidate = true; break; }
-        if (Math.abs(skel.length - b.skel.length) <= 1 && KCW.levenshtein(skel, b.skel, 1) <= 1) { candidate = true; break; }
+        // One letter apart says something about a name of four letters or more. A name of three is somebody's own
+        if (b.skel.length > 3 ? Math.abs(skel.length - b.skel.length) <= 1 && KCW.levenshtein(skel, b.skel, 1) <= 1 : skel === b.skel) { candidate = true; break; }
       }
       if (!candidate) return [];
-      try { return engine.monitor.checkDomain(host, "deep", false).map((a) => a.brand_short || a.brand_name); } catch (e) { return []; }
+      try { return (synthetic ? engine : engine.live).monitor.checkDomain(host, "deep", false).map((a) => a.brand_short || a.brand_name); } catch (e) { return []; }
     },
     render(row, synthetic) {
       const el = $("liveFeed");

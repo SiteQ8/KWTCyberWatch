@@ -106,3 +106,18 @@ class TestBrandMonitor:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+def test_allowlist_reaches_the_live_side(tmp_path):
+    from src.config.settings import Settings
+    from src.core.engine import build_engines
+    from src.models.database import Database
+
+    state = build_engines(Settings(), db=Database(str(tmp_path / "k.db")), notifier=object())
+    assert not [b for b in state.live.brand_monitor.brands if b.is_sample]
+    assert state.live.brand_monitor.check_domain("cbk-partner.com")
+    state.add_allowlist("cbk-partner.com")
+    assert state.live.brand_monitor.check_domain("cbk-partner.com") == []
+    assert state.live.detector.analyze("cbk-partner.com").risk_score == 0
+    state.remove_allowlist("cbk-partner.com")
+    assert state.live.detector.analyze("cbk-partner.com").matched_brands == ["CBK"]

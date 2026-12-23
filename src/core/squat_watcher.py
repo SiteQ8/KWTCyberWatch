@@ -28,6 +28,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional
 
+from src.core.brand_monitor import made_up
 from src.core.domain_analyzer import DomainAnalyzer
 
 logger = logging.getLogger("kwtcyberwatch.squat_watcher")
@@ -128,7 +129,10 @@ class SquatWatcher:
         self.max_candidates: int = int(getattr(config, "max_candidates_per_brand", 1500) or 1500)
         self.interval: int = int(getattr(config, "interval_seconds", 21600) or 21600)
         configured = list(brands or getattr(config, "brands", None) or [])
-        self.brands: List[str] = configured or list(analyzer.protected_brands)
+        # a sweep asks about real names, and nobody imitates the made-up brands
+        self.brands: List[str] = configured or [
+            b for b in analyzer.protected_brands if not made_up(b)
+        ]
         self.resolver: Resolver = resolver or make_resolver(self.dns_timeout)
         self._stop = threading.Event()
         self.stats: Dict[str, Any] = {"runs": 0, "candidates": 0, "live": 0, "new": 0}

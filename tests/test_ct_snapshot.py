@@ -13,7 +13,8 @@ from tests.test_ct_tailer import FakeLog, certificate, leaf_input, make_fetcher
 def test_snapshot_writes_latest_and_archive(tmp_path):
     log = FakeLog(
         [
-            leaf_input(certificate("login.dba-secure.xyz", ["login.dba-secure.xyz"]), 0),
+            leaf_input(certificate("login.cbk-secure.xyz", ["login.cbk-secure.xyz"]), 0),
+            leaf_input(certificate("dba-secure.xyz", ["dba-secure.xyz"]), 0),  # a made-up brand
             leaf_input(certificate("example.org", ["example.org"]), 0),
             leaf_input(certificate("kuwait-visa.online", ["kuwait-visa.online"]), 1),
         ]
@@ -42,13 +43,13 @@ def test_snapshot_writes_latest_and_archive(tmp_path):
         ),
     )
     assert [m["domain"] for m in result["matches"]] == [
-        "login.dba-secure.xyz",
+        "login.cbk-secure.xyz",
         "kuwait-visa.online",
     ]
-    assert result["matches"][0]["score"] > 50 and "DBA" in result["matches"][0]["brands"]
+    assert result["matches"][0]["score"] > 50 and "CBK" in result["matches"][0]["brands"]
     assert result["alert_candidates"] >= 1 and "alerts" not in result
     assert result["kind"] == "observations" and "not accusations" in result["notice"]
-    assert result["logs"][0]["name"] == "https://fake.log/" and result["entries"] == 3
+    assert result["logs"][0]["name"] == "https://fake.log/" and result["entries"] == 4
     latest = json.loads((tmp_path / "feed" / "latest.json").read_text())
     assert latest["generated_at"].startswith("2026-09-24") and len(latest["matches"]) == 2
     archive = tmp_path / "feed" / "archive"

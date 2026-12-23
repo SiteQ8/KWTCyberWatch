@@ -41,6 +41,8 @@ async def main(base_url: str) -> None:
             launch_kwargs = {"executable_path": os.environ["CHROME_PATH"], "args": ["--no-sandbox"]}
         browser = await p.chromium.launch(**launch_kwargs)
         page = await browser.new_page(viewport={"width": 1400, "height": 900})
+        # the pictures show the sample only, so no real name from the logs may come in
+        await page.route(lambda url: url.startswith("https://"), lambda route: route.abort())
 
         await page.goto(base_url)
         await page.wait_for_timeout(800)
@@ -62,7 +64,12 @@ async def main(base_url: str) -> None:
         else:
             await page.evaluate("replayFeed()")
             await page.wait_for_timeout(3500)
-        for domain in ("dba-secure-login.xyz", "xn--db-8kc.com", "dbb-verify.top", "login.dba.example"):
+        for domain in (
+            "dba-secure-login.xyz",
+            "xn--db-8kc.com",
+            "dbb-verify.top",
+            "login.dba.example",
+        ):
             await page.evaluate(f"KCW_APP.engine().scan({domain!r})")
         await page.click('[data-page="dashboard"]')
         await page.wait_for_timeout(800)

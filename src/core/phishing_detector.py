@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
-from src.core.brand_monitor import KUWAIT_BRANDS
+from src.core.brand_monitor import KUWAIT_BRANDS, made_up
 from src.core.constants import (
     ARABIC_PHISHING_KEYWORDS,
     GLOBAL_BRANDS,
@@ -119,7 +119,9 @@ class PhishingDetector:
         config: Any = None,
         allowlist: Optional[Iterable[str]] = None,
         brands: Optional[List[Any]] = None,
+        samples: bool = True,
     ):
+        """``samples=False`` leaves the made-up brands out, for names from real certificates."""
         self.config = config
         self.detection_count = 0
         self.false_positive_domains: Set[str] = set()
@@ -129,14 +131,18 @@ class PhishingDetector:
         self.allowlist.update(a.lower() for a in (getattr(domain_cfg, "allowlist", None) or []))
 
         self.brands = list(brands) if brands is not None else list(KUWAIT_BRANDS)
+        protected = [d.lower() for d in getattr(domain_cfg, "protected_brands", None) or []]
+        if not samples:
+            self.brands = [b for b in self.brands if not b.is_sample]
+            protected = [d for d in protected if not made_up(d)]
         self.protected_domains: List[str] = []
         for b in self.brands:
             for d in getattr(b, "domains", []) or []:
                 if d not in self.protected_domains:
                     self.protected_domains.append(d.lower())
-        for d in getattr(domain_cfg, "protected_brands", None) or []:
-            if d.lower() not in self.protected_domains:
-                self.protected_domains.append(d.lower())
+        for d in protected:
+            if d not in self.protected_domains:
+                self.protected_domains.append(d)
 
         # brand token -> display name
         self.brand_tokens: Dict[str, str] = {}
@@ -173,7 +179,7 @@ class PhishingDetector:
                 self.brand_priority.setdefault(label, prio)
             for label in getattr(b, "alias_labels", lambda: set())():
                 self.brand_priority.setdefault(label, prio)
-        for d in getattr(domain_cfg, "protected_brands", None) or []:
+        for d in protected:
             label = parse_domain(d).label
             if len(label) >= 3:
                 self._kuwait_primary.add(label)
@@ -323,7 +329,8 @@ class PhishingDetector:
     ) -> Tuple[float, List[Dict[str, Any]], Set[str], List[str]]:
         best: Dict[str, Tuple[float, Dict[str, Any], Set[str]]] = {}
         labels = parsed.searchable_labels
-        if not labels:
+        # gov.kw, edu.kw, mil.kw and emb.kw go to official bodies only, so a name there imitates nobody
+        if not labels or parsed.suffix in KUWAIT_OFFICIAL_SUFFIXES:
             return 0.0, [], set(), []
         signals_cache: Dict[str, Set[str]] = {}
 

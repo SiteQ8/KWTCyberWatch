@@ -33,7 +33,12 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
-from src.core.constants import PHISHING_KEYWORDS, bump_level, tld_risk
+from src.core.constants import (
+    KUWAIT_OFFICIAL_SUFFIXES,
+    PHISHING_KEYWORDS,
+    bump_level,
+    tld_risk,
+)
 from src.core.domain_analyzer import context_signals, detect_techniques
 from src.utils.domain import (
     ParsedDomain,
@@ -53,6 +58,11 @@ MIN_PHRASE_LEN = 8
 SEVERITY_SCORE = {"critical": 90.0, "high": 70.0, "medium": 50.0, "low": 30.0}
 
 
+def made_up(domain: str) -> bool:
+    """Whether a domain ends in ``.example``, which nobody can register (RFC 2606)."""
+    return domain.lower().endswith(".example")
+
+
 @dataclass
 class BrandProfile:
     """Defines a brand to protect."""
@@ -67,6 +77,11 @@ class BrandProfile:
     arabic_keywords: List[str] = field(default_factory=list)
     aliases: List[str] = field(default_factory=list)
     short_name: str = ""
+
+    @property
+    def is_sample(self) -> bool:
+        """A brand of the sample. No name in a real certificate can imitate it."""
+        return bool(self.domains) and all(made_up(d) for d in self.domains)
 
     def primary_labels(self) -> Set[str]:
         """Registrable labels of the brand's own domains (typo detection applies)."""
@@ -533,6 +548,8 @@ class BrandMonitor:
             self.stats["allowlisted"] += 1
             return []
         if any(b.is_legitimate(parsed.hostname) for b in self.brands):
+            return []
+        if parsed.suffix in KUWAIT_OFFICIAL_SUFFIXES:  # given to official bodies only
             return []
 
         known_labels: Set[str] = set()
