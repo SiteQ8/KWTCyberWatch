@@ -1,23 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="KWTCyberWatch">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> KWTCyberWatch
 
-# KWTCyberWatch
+<!-- film -->
+![Ten seconds of KWTCyberWatch: sample names go by in the live feed with their scores, then one is opened and the reason for every point appears](about/flow.gif)
+
+New domain names that imitate yours, or a government service in Kuwait.
+
+**[Open it](https://kwtcyberwatch.3li.info/)** | [How it works](https://kwtcyberwatch.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 Phishing detection and brand protection for Kuwait. KWTCyberWatch reads the public Certificate Transparency logs as they are written, catches names that imitate the brands you protect, and opens an alert for each one. It works as a console in the browser with nothing to install, or as a Python service with notifications and a REST API.
 
-[Website](https://kwtcyberwatch.3li.info/) and [console](https://kwtcyberwatch.3li.info/demo/)
-
 [![CI](https://github.com/SiteQ8/KWTCyberWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/SiteQ8/KWTCyberWatch/actions/workflows/ci.yml)
-![Version 2.5.0](https://img.shields.io/badge/version-2.5.0-0b1f3a)
-[![MIT licence](https://img.shields.io/badge/licence-MIT-0b1f3a)](LICENSE)
-
-![The dashboard of the console with sample data](docs/screenshots/02-dashboard.png)
+![Version 2.5.0](https://img.shields.io/badge/version-2.5.0-17181b)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-17181b)](LICENSE)
 
 ## Demo data
 
@@ -110,7 +105,7 @@ With Docker, `docker compose up -d` starts the API, the monitor and the watcher.
 ## What the engine looks at
 
 - **The name someone registered.** `login.paci.gov.kw`, `paci.gov.kw.verify-login.tk` and `paci-login.web.app` are three different things. The engine knows the suffixes of Kuwait, the Gulf and the wider region, and 77 free hosting platforms.
-- **Imitation of a brand.** Misspellings (letters left out, added, swapped, repeated or mistyped), look-alike letters, digits in place of letters, hyphens, added words, other endings, and a brand name placed in front of another domain. The distance it allows depends on the length of the name, so `debate.com` and `pacific.com` stay clean.
+- **Imitation of a brand.** Misspellings (letters left out, added, swapped, repeated or mistyped), look-alike letters, digits in place of letters, hyphens, added words, other endings, and a brand name placed in front of another domain. The distance it allows depends on the length of the name, so `debate.com` and `pacific.com` stay clean. World brands are matched more closely and everyday words are left alone, so `finance` is not taken for a slip of a brand one letter away from it.
 - **Other alphabets.** Names written with Cyrillic, Greek or mixed letters, and Arabic brand names such as `البنك-التجريبي-ب-تحديث.com`.
 - **The rest of the name.** Lure words in English and Arabic, endings that are often abused, government wording outside `gov.kw`, unusual length, digits or randomness, and free or wildcard certificates.
 
@@ -175,7 +170,7 @@ domain_analysis:
   allowlist: [marketing-dba.example]
 brands:                                   # added to the built-in profiles
   - name: My Bank
-    domains: [mybank.com.kw]
+    domains: [mybank.example]
     keywords: [mybank, my bank kuwait]
     arabic_keywords: [بنكي]
     priority: critical
@@ -219,41 +214,31 @@ A reading does not cover every certificate. When the logs grow faster than it ca
 The tool only reads public sources and never connects to the names it flags, except for the TLS details you ask for with `?tls=1`. The full terms are in [DISCLAIMER.md](DISCLAIMER.md).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-KWTCyberWatch is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 7 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), explains why these logs often give the first sign of a phishing campaign. This tool puts that to work for names in Kuwait.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every new way of imitating a name that appears in the logs becomes a rule in the engine and an example in the book’s account of phishing. It adds:
-
-- Reading the certificate logs to see phishing before the message arrives (chapter 7, Cryptography and Trust Infrastructure)
-- The signs that give an imitation away, from its name alone (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- The path of an alert, from the name that was seen to its closure (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://kwtcyberwatch.3li.info/about/en/) shows where each of these lands in the book.
+KWTCyberWatch is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+أسماء المواقع الجديدة التي تقلد اسمك أو الجهات الحكومية في الكويت.
 
-&rlm;KWTCyberWatch أداة لفرق الأمن ترصد في سجلات الشهادات العامة النطاقات التي تقلد العلامات التجارية والجهات الحكومية في الكويت.
+**[افتحها](https://kwtcyberwatch.3li.info/)** | [شرحها](https://kwtcyberwatch.3li.info/about/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+في الفصل الخامس من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) أن سجلات الشهادات من أنفع ما يكشف التصيد مبكرا، وهذه الأداة تطبيق لذلك على أسماء الكويت.
 
-كل حيلة جديدة في تقليد الأسماء تظهر في السجلات تصير قاعدة في المحرك ومثالا في شرح التصيد في الكتاب.
-
-- الدلائل التي تكشف النطاق المقلد من اسمه وحده (الفصل 2، التهديدات والمهاجمون)
-- قراءة سجلات شفافية الشهادات لكشف التصيد قبل وصول الرسالة (الفصل 5، التشفير)
-- مسار التنبيه من رصد الاسم إلى إغلاق التنبيه أو تسليمه (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-
-في [صفحة عن الأداة](https://kwtcyberwatch.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+&rlm;KWTCyberWatch من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is an About page, a notice on the first visit and a tour.
+- The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is a notice on the first visit and a tour.
+- The website, the register and the page about the tool now share the navy and the typeface of the console. The check begins in the first screen and shows the score on its scale. The page about the tool runs a reading of the log at its true speed, then lets a visitor try four tricks on a name of their own.
+- Critical findings are orange in the dark theme of the console, and the marks beside a name are quieter in both themes.
 - On a phone the tables of the console are read from top to bottom, with the name and the score first, and the search shows what each command does.
 - The console and its reports use one word for one thing (sample, feed, false positive), write numbers and nouns that agree, and say "not known" where a lookup gave no answer. The advice under a scan is in plain sentences.
 - The website says how much of the logs the last published reading covered.

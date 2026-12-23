@@ -12,7 +12,7 @@
 <meta property="og:description" content="Ransomware listings, data leak sales and breach claims that name organisations in Kuwait, in one dated list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kwtcyberwatch.3li.info/attacks.html">
-<meta property="og:image" content="https://kwtcyberwatch.3li.info/docs/attacks-hero.jpg">
+<meta property="og:image" content="https://kwtcyberwatch.3li.info/docs/attacks-share.jpg">
 <link rel="icon" href="demo/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>
@@ -22,52 +22,48 @@
   })();
 </script>
 <style>
-.mast { position: relative; background: var(--deep); border-bottom: 1px solid var(--line); }
-.mast img { display: block; width: 100%; height: clamp(180px, 34vw, 460px); object-fit: cover; object-position: 60% 62%; }
-.mast .wrap { padding-block: 32px 40px; }
-.mast h1 { max-width: 17em; font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem); line-height: 1.2; letter-spacing: -.01em; overflow-wrap: break-word; }
-html[lang='ar'] .mast h1 { line-height: 1.45; letter-spacing: 0; }
-.mast p { max-width: 62ch; margin-top: 16px; color: var(--soft); }
-.mast p b { color: var(--ink); font-weight: 600; }
-.sample { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 6px; color: var(--soft); font-size: .9375rem; }
-.sample strong { color: var(--ink); font-weight: 600; }
+.mast { padding-top: clamp(30px, 4.4vw, 66px); }
+.mast p { max-width: 46rem; margin-top: 14px; }
+.mast p b { font-weight: 600; }
+.mast .sample { margin-top: 22px; }
 
-.strip { padding-top: 48px; }
-.strip .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; height: 72px; border-bottom: 1px solid var(--edge); }
+.strip { margin-top: 34px; padding: 22px clamp(18px, 2.4vw, 30px) 14px; }
+.strip .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; height: 84px; border-bottom: 1px solid var(--edge); }
 .strip .m { display: flex; align-items: flex-end; height: 100%; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-.strip .m i { display: block; width: 100%; background: var(--cyan); }
+.strip .m i { display: block; width: 100%; background: var(--edge); }
 .strip .m.hi i { background: var(--red); }
 .strip .m.dim i { opacity: .3; }
 .strip .yrs { display: grid; grid-template-columns: var(--cols); }
-.strip .yrs button { min-height: 44px; padding: 0; border: 0; border-top: 3px solid transparent; background: none; color: var(--soft); font: 400 .9375rem/1.3 var(--sans); text-align: start; cursor: pointer; }
-.strip .yrs button.on { border-top-color: var(--cyan); color: var(--ink); font-weight: 600; }
-.strip p { margin-top: 4px; color: var(--soft); font-size: .9375rem; }
+.strip .yrs button { min-height: 44px; padding: 0; border: 0; border-top: 3px solid transparent; background: none; color: var(--ink); font: 600 1rem/1.3 var(--sans); text-align: start; cursor: pointer; }
+.strip .yrs button.on { border-top-color: var(--accent); color: var(--accent); }
+.strip p { margin-top: 2px; color: var(--soft); font-size: 1rem; }
 
-.find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 28px 20px; }
-.find input { flex: 1 1 260px; min-width: 0; min-height: 48px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 6px; background: var(--deep); color: var(--ink); font: 400 1rem/1.85 var(--sans); }
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 26px 18px; }
+.find input { flex: 1 1 260px; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 0; background: var(--panel); color: var(--ink); font: 400 1.0625rem/1.3 var(--sans); }
 .find input::placeholder { color: var(--soft); opacity: 1; }
 .kinds { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.kinds button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 400 .9375rem/1.3 var(--sans); cursor: pointer; }
-.kinds button.on { border-bottom-color: var(--cyan); color: var(--ink); font-weight: 600; }
+.kinds button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); font: 400 1rem/1.3 var(--sans); cursor: pointer; }
+.kinds button.on { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
 
-.year { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 32px; padding-block: 8px; border-top: 1px solid var(--edge); }
-.year h2 { padding-top: 18px; font-size: 1.75rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.year h2 span { display: block; color: var(--soft); font-weight: 400; font-size: .9375rem; }
-.row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 2px 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+#ledger { padding-inline: clamp(18px, 2.4vw, 30px); }
+.year { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 32px; padding-block: 6px; }
+.year + .year { border-top: 1px solid var(--edge); }
+.year h2 { padding-top: 14px; font-size: 1.75rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.year h2 span { display: block; color: var(--soft); font: 400 1rem/1.6 var(--sans); }
+.row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 2px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
 .row:last-child { border-bottom: 0; }
-.row time { color: var(--soft); font-variant-numeric: tabular-nums; }
-.row h3 a { color: var(--ink); }
-.row p { color: var(--soft); font-size: .9375rem; }
+.row time { color: var(--soft); font-size: 1rem; }
+.row h3 { font-size: 1.125rem; }
+.row p { color: var(--soft); }
 .row .k { color: var(--ink); }
-.row .src { display: grid; align-content: start; justify-items: end; gap: 0; color: var(--soft); font-size: .875rem; }
-.row .src a { display: inline-flex; align-items: center; min-height: 32px; color: var(--soft); }
-.none { padding-block: 40px; color: var(--soft); }
+.row .src { display: grid; align-content: start; justify-items: end; color: var(--soft); font-size: 1rem; }
+.row .src a { display: inline-flex; align-items: center; min-height: 32px; }
+.none { padding-block: 34px; }
 
-.read { margin-top: 48px; padding-block: 56px; background: var(--deep); border-top: 1px solid var(--line); }
-.read .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 24px 72px; }
+.read { margin-top: clamp(64px, 8vw, 110px); }
+.read .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 80px); align-items: start; }
 .read p { color: var(--soft); }
 .read p + p { margin-top: 12px; }
-.foot { background: var(--bg); }
 
 @media (max-width: 760px) {
   .year { grid-template-columns: minmax(0, 1fr); }
@@ -82,12 +78,11 @@ html[lang='ar'] .mast h1 { line-height: 1.45; letter-spacing: 0; }
 <a class="skip" href="#main"><span data-l="en">Skip to the content</span><span data-l="ar">انتقل إلى المحتوى</span></a>
 <header class="top">
   <div class="wrap">
-    <a class="home" href="./"><img src="demo/icon.svg" width="40" height="40" alt=""><span>KWTCyberWatch</span></a>
+    <a class="home" href="./"><img src="demo/icon.svg" width="32" height="32" alt="">KWTCyberWatch</a>
     <nav class="nav" aria-label="KWTCyberWatch">
-      <a class="sec" href="./#how"><span data-l="en">How it works</span><span data-l="ar">طريقة العمل</span></a>
+      <a href="about/"><span data-l="en">How it works</span><span data-l="ar">كيف يعمل</span></a>
       <a class="sec" href="./#console"><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></a>
       <a class="sec" href="./#run"><span data-l="en">Run it yourself</span><span data-l="ar">على خادمك</span></a>
-      <a href="about/"><span data-l="en">About</span><span data-l="ar">عن الأداة</span></a>
       <a href="https://github.com/SiteQ8/KWTCyberWatch">GitHub</a>
       <button type="button" class="lang" id="lang"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
     </nav>
@@ -97,21 +92,20 @@ html[lang='ar'] .mast h1 { line-height: 1.45; letter-spacing: 0; }
 
 <main id="main">
   <section class="mast">
-    <img src="docs/attacks-hero.jpg" width="1344" height="576" alt="Illustration of Kuwait City at night from the sea, with the Kuwait Towers | رسم لمدينة الكويت ليلا من البحر وفيه أبراج الكويت">
     <div class="wrap">
-      <h1><span data-l="en">A register of attack claims against organisations in Kuwait</span><span data-l="ar">سجل ادعاءات الهجمات على جهات في الكويت</span></h1>
+      <h1><span data-l="en">A register of attack claims in Kuwait</span><span data-l="ar">سجل ادعاءات الهجمات في الكويت</span></h1>
       <p id="latest"><span data-l="en">Loading the register</span><span data-l="ar">جار تحميل السجل</span></p>
       <p class="sample" role="note"><span data-l="en"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</span><span data-l="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط، وكل علامة ونطاق وجهة فيها وهمية.</span></p>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="strip" id="strip"></div>
+    <div class="strip panel" id="strip"></div>
     <div class="find">
       <input id="q" type="search" aria-label="Search the register | ابحث في السجل">
       <div class="kinds" id="kinds" role="group" aria-label="Kind of claim | نوع الادعاء"></div>
     </div>
-    <div id="ledger" aria-live="polite"></div>
+    <div class="panel" id="ledger" aria-live="polite"></div>
   </div>
 
   <section class="read">
@@ -183,14 +177,14 @@ html[lang='ar'] .mast h1 { line-height: 1.45; letter-spacing: 0; }
     $('latest').innerHTML = two(`${n[0]} since ${esc(years[0])}. The latest is about <b>${esc(last.victim)}</b>, on ${t[0]}: ${k[0].toLowerCase()}.`, `${n[1]} منذ ${esc(years[0])}، وآخرها عن <b>${name(last.victim)}</b> في ${t[1]}: ${k[1]}.`);
   }
 
-  /* a bar for each month, red when a critical sector was named */
+  /* a bar for each month, orange when a critical sector was named */
   const strip = $('strip'), now = new Date(), months = [];
   for (let y = +years[0]; y <= now.getFullYear(); y++) for (let m = 0; m < 12; m++) { if (y === now.getFullYear() && m > now.getMonth()) break; months.push({ y, m, n: 0, hi: 0 }); }
   items.forEach((i) => { const t = i.date.split('-').map(Number), c = months.find((x) => x.y === t[0] && x.m === t[1] - 1); if (c) { c.n++; if (i.severity === 'high') c.hi++; } });
   const max = Math.max(1, ...months.map((x) => x.n)), yrs = [...new Set(months.map((x) => x.y))];
   strip.style.setProperty('--n', months.length);
   strip.style.setProperty('--cols', yrs.map((y) => months.filter((x) => x.y === y).length + 'fr').join(' '));
-  const help = two('Each bar is a month, and a red one has a claim about a critical sector. Choose a year to see it alone.', 'كل عمود شهر، والعمود الأحمر فيه ادعاء عن قطاع حيوي، وإذا اخترت سنة ظهرت وحدها.');
+  const help = two('Each bar is a month, and an orange one has a claim about a critical sector. Choose a year to see it alone.', 'كل عمود شهر، والعمود البرتقالي فيه ادعاء عن قطاع حيوي، وإذا اخترت سنة ظهرت وحدها.');
   strip.innerHTML = `<div class="bars">${months.map((x, k) => { const c = claims(x.n); return `<button type="button" class="m${x.hi ? ' hi' : ''}" data-k="${k}" data-y="${x.y}" aria-label="${MONTH[x.m][0]} ${x.y}: ${c[0]} | ${MONTH[x.m][1]} ${x.y}: ${x.n ? c[1] : 'لا ادعاءات'}"><i style="height:${x.n ? Math.round(x.n / max * 100) : 0}%"></i></button>`; }).join('')}</div>
     <div class="yrs">${yrs.map((y) => `<button type="button" data-y="${y}">${y}</button>`).join('')}</div><p id="hint">${help}</p>`;
   let year = '', kind = '';
