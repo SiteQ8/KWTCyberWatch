@@ -1,6 +1,6 @@
 /* KWTCyberWatch service worker: caches the app shell so the console (engine included)
  * opens offline. Live lookups (DoH, crt.sh, RDAP, URLhaus, CertStream) always go to the network. */
-const VERSION = "kcw-2.5.0-5";
+const VERSION = "kcw-2.6.0-1";
 const SHELL = ["./", "./index.html", "./console.css", "./fonts/alexandria-latin-400.woff2", "./fonts/alexandria-latin-600.woff2", "./fonts/alexandria-arabic-400.woff2", "./fonts/alexandria-arabic-600.woff2", "./engine-data.js", "./engine.js", "./app.js", "./features.js", "./discovery.js", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg"];
 
 self.addEventListener("install", (event) => {

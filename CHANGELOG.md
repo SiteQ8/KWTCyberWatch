@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-24
+
 ### Changed
 - The console reads the names of new certificates from three logs (Tuscolo, Gouda and Eszigno, with Trastevere in reserve), in the light files that these logs publish for the purpose, and opens a certificate only for a name that imitates a brand. It used to download the certificates of every log that lets a page in, about 100 MB a minute. It now takes about 1 MB a minute, counts a certificate once when several logs hold it, and downloads nothing while the feed is paused.
 - The CertStream address in the settings and in `config.yaml` is now that of a server on your own computer, such as [Tayyar](https://github.com/SiteQ8/Tayyar). The public server that stood there sends nothing any more.
@@ -336,6 +338,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Domain logging to text file
 - Exponential backoff retry logic
 
+[2.6.0]: https://github.com/SiteQ8/KWTCyberWatch/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/SiteQ8/KWTCyberWatch/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/SiteQ8/KWTCyberWatch/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/SiteQ8/KWTCyberWatch/compare/v2.2.0...v2.3.0

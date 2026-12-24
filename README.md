@@ -11,7 +11,7 @@ New domain names that imitate yours, or a government service in Kuwait.
 Phishing detection and brand protection for Kuwait. KWTCyberWatch reads the public Certificate Transparency logs as they are written, catches names that imitate the brands you protect, and opens an alert for each one. It works as a console in the browser with nothing to install, or as a Python service with notifications and a REST API.
 
 [![CI](https://github.com/SiteQ8/KWTCyberWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/SiteQ8/KWTCyberWatch/actions/workflows/ci.yml)
-![Version 2.5.0](https://img.shields.io/badge/version-2.5.0-17181b)
+![Version 2.6.0](https://img.shields.io/badge/version-2.6.0-17181b)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-17181b)](LICENSE)
 
 ## Demo data
