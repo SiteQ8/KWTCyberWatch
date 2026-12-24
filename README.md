@@ -32,7 +32,7 @@ What runs live: every scan uses the real engine, the DNS, RDAP, crt.sh and URLha
 
 ## The console
 
-Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your browser: it reads the logs from there, keeps its data there in IndexedDB, and opens without a connection once it has loaded. It reads the names of new certificates from three logs, which hold close to nine of every ten, and downloads about 60 MB an hour while the feed is on.
+Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your browser: it reads the logs from there, keeps its data there in IndexedDB, and opens without a connection once it has loaded. It reads the names of new certificates from two logs, which hold 84 of every hundred, and downloads about 50 MB an hour while the feed is on.
 
 | Page | What you do there |
 |---|---|
