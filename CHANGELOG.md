@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The console reads the names of new certificates from two logs (Gouda and Eszigno, with Tuscolo and Trastevere in reserve), in the light files that these logs publish for the purpose, and opens a certificate only for a name that imitates a brand. It used to download the certificates of every log that lets a page in, about 100 MB a minute. It now takes less than 1 MB a minute, counts a certificate once when both logs hold it, and downloads nothing while the feed is paused.
 - The coverage in the console counts the entries that a refusing log still holds back as missed.
+- The tailer gives the logs its name, its version and the address of this site. Two of the logs refuse most of what a reader without an address asks for.
 - The CertStream address in the settings and in `config.yaml` is now that of a server on your own computer, such as [Tayyar](https://github.com/SiteQ8/Tayyar). The public server that stood there sends nothing any more.
 - The built-in addresses of the logs, for the time when Google's list cannot be read, follow the date and need no renewal at each half of a year.
 - The website, the attack register and the console have a new look and a new mark. The website and the register are in Arabic and English, and the website checks a name with the engine of the console. There is a notice on the first visit and a tour.
