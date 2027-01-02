@@ -25,6 +25,10 @@
 /* the check is the first screen: one question, a name, and the engine's answer with its reasons */
 .hero { padding-top: clamp(30px, 4.4vw, 66px); }
 .hero > p { max-width: 46rem; margin-top: 12px; color: var(--soft); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.hero.band { padding-top: 0; }
+.lead { margin-top: clamp(22px, 2.6vw, 38px); }
+.bar input::placeholder { color: var(--soft); opacity: 1; }
+.hero > .small { font-size: 1rem; }
 .check { margin-top: clamp(22px, 2.6vw, 38px); }
 .bar { display: flex; align-items: stretch; border: 1px solid var(--edge); background: var(--panel); }
 .bar:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -105,6 +109,7 @@ pre i { color: var(--soft); font-style: normal; }
     <a class="home" href="./"><img src="demo/icon.svg" width="32" height="32" alt="">KWTCyberWatch</a>
     <nav class="nav" aria-label="KWTCyberWatch">
       <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
+      <a class="sec" href="exposure.html"><span data-l="en">Exposure</span><span data-l="ar">الانكشاف</span></a>
       <a class="sec" href="#console"><span data-l="en">The console</span><span data-l="ar">شاشة المحلل</span></a>
       <a class="sec" href="#attacks"><span data-l="en">Attack register</span><span data-l="ar">سجل الهجمات</span></a>
       <a class="sec" href="#run"><span data-l="en">Run it yourself</span><span data-l="ar">على خادمك</span></a>
@@ -117,8 +122,18 @@ pre i { color: var(--soft); font-style: normal; }
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <h1><span data-l="en">Does this domain imitate a Kuwaiti name?</span><span data-l="ar">هل يقلد هذا النطاق اسما كويتيا؟</span></h1>
+  <section class="hero wrap" id="exposure">
+    <h1><span data-l="en">What can anyone see about your domain?</span><span data-l="ar">ما الذي يراه أي شخص عن نطاقك؟</span></h1>
+    <p><span data-l="en">Give it a domain and it asks public records about mail, DNS, servers, certificates and look-alike names. Every finding links to its source, and nothing connects to your servers.</span><span data-l="ar">اكتب نطاقك فتسأل الأداة السجلات العامة عن البريد وDNS والخوادم والشهادات والأسماء المشابهة، ومع كل نتيجة رابط مصدرها، ولا يتصل شيء بخوادمك.</span></p>
+    <form class="bar lead" id="xform" action="exposure.html">
+      <input id="xq" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-label="Your domain | نطاقك">
+      <button type="submit"><span data-l="en">Check</span><span data-l="ar">افحص</span></button>
+    </form>
+    <p class="small"><span data-l="en">For research and defence only. Check a domain you own or have permission to check.</span><span data-l="ar">للبحث العلمي والحماية فقط، ولنطاق تملكه أو لديك إذن بفحصه.</span></p>
+  </section>
+
+  <section class="hero band wrap" id="imitation">
+    <h2><span data-l="en">Does this domain imitate a Kuwaiti name?</span><span data-l="ar">هل يقلد هذا النطاق اسما كويتيا؟</span></h2>
     <p><span data-l="en">KWTCyberWatch watches the public certificate logs for new names that imitate yours, and opens an alert for each one. This is its engine: give it a name.</span><span data-l="ar">يراقب KWTCyberWatch سجلات الشهادات العامة بحثا عن الأسماء الجديدة التي تقلد اسمك، ويفتح لكل منها تنبيها، وهذا محركه فاكتب له أي اسم.</span></p>
     <div class="check" id="check">
       <form class="bar" id="form">
@@ -296,6 +311,11 @@ docker compose up -d</pre>
     });
   }
   $('q').addEventListener('focus', function () { ready().catch(function () { /* shown on submit */ }); }, { once: true });
+  $('xform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('xq').value.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '');
+    if (v) location.href = 'exposure.html#' + encodeURIComponent(v); else $('xq').focus();
+  });
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('q').value.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '');

@@ -51,6 +51,19 @@ use of the tool, and any actions you take on its results, comply with the laws o
 jurisdiction, including Kuwait's Cybercrime Law (No. 63 of 2015) and data-protection rules
 where they apply. Do not use the tool to harass, defame or interfere with any party.
 
+## Exposure check
+
+The exposure page and the script in `exposure/` read what public services already hold about
+a domain. They are for research and defence. Use them only for a domain you own or have permission to
+check, and never to prepare an attack. The page limits how many checks a visitor can run and
+counts them in the visitor's own browser. Misuse may be reported to the security authorities.
+A finding may be
+out of date, incomplete or about a server that belongs to someone else, and a look-alike name
+is not evidence that its owner did anything wrong. The result is not a security audit, a
+certificate of safety or professional advice. The page sends the domain you type to the
+public services it names, and this project receives and stores nothing. Keep the script's
+results private, and give a finding only to the organisation it concerns.
+
 ## Data and privacy
 
 The browser console stores everything **locally** in your browser (IndexedDB and local
