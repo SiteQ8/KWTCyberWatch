@@ -42,7 +42,7 @@
         <div><span class="k">Engine</span><span class="v" id="lsVersion">v2.6.0</span></div>
         <div><span class="k">Brand profiles</span><span class="v" id="lsBrands">25</span></div>
         <div><span class="k">Watch words</span><span class="v" id="lsKeywords"></span></div>
-        <div><span class="k">Lookups go to</span><span class="v">Google DNS, crt.sh, rdap.org, URLhaus</span></div>
+        <div><span class="k">Lookups go to</span><span class="v" id="lsLookups">Google DNS, crt.sh, rdap.org, URLhaus</span></div>
       </div>
       <div id="apiHint" class="api-hint" style="display:none"></div>
       <p class="login-hint" id="loginHint">Findings are automatic estimates from public data. A flagged name is a candidate for review, not an accusation, so verify before you act. Read the <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">terms of use</a>.</p>
@@ -163,7 +163,7 @@
           </div>
           <div class="feed-container" id="liveFeed"><div class="wait">Waiting for the first matching certificate</div></div>
         </div>
-        <div class="card">
+        <div class="card" data-live>
           <div class="card-header"><span class="card-title">Logs being read</span>
             <div class="tools card-sub">
               <span>live <strong id="ctLogsLive"></strong></span>
@@ -550,6 +550,7 @@
 
 <script src="engine-data.js"></script>
 <script src="engine.js"></script>
+<script src="sample.js"></script>
 <script src="app.js"></script>
 <script src="features.js"></script>
 <script src="discovery.js"></script>

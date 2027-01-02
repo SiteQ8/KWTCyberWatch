@@ -52,6 +52,7 @@ RUN = """
     dbChange("alerts", "A", (d) => { d.evidence.registrar = "Example Registrar"; }),
   ]);
   await dbChange("alerts", "B", (d) => { d.occurrences = 9; });
+  if ((await dbGet("alerts", "B")) !== undefined) throw new Error("a missing record is not empty");
   console.log(JSON.stringify(await dbAll("alerts")));
 })();
 """
@@ -77,3 +78,38 @@ def test_alerts_are_changed_in_one_transaction():
         assert (
             set(writes) <= {"a"} and len(writes) <= 1
         ), f"{name} writes an alert back whole: {writes}"
+
+
+EXAMPLE = """
+const vm = require("vm"), fs = require("fs");
+const load = (hostname, search) => {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync("demo/sample.js", "utf8"), { window, location: { hostname, search } });
+  return window.KCW_EXAMPLE;
+};
+const site = load("kwtcyberwatch.3li.info", "");
+let refused = false;
+try { site.dns("google.com", "A"); } catch (e) { refused = e.example; }
+console.log(JSON.stringify({
+  own: [load("localhost", ""), load("", "")].every((x) => x === undefined),
+  asked: !!load("localhost", "?example"),
+  known: site.resolves("dba-secure-login.xyz").ips,
+  real: site.resolves("google.com").resolves,
+  refused,
+}));
+"""
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_the_website_answers_from_the_fixed_example_and_a_copy_does_not():
+    out = subprocess.run(
+        [NODE, "-e", EXAMPLE], capture_output=True, text=True, timeout=30, cwd=ROOT
+    )
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == {
+        "own": True,
+        "asked": True,
+        "known": ["198.51.100.23"],
+        "real": None,
+        "refused": True,
+    }

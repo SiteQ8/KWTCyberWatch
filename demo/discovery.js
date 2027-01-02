@@ -251,6 +251,7 @@
     // once a minute, and reads what it missed unless it slept for hours
     namesPollMs: 10000, namesMaxLag: 1000 * TILE_WIDTH,
     async start(feed) {
+      if (window.KCW_EXAMPLE) return;
       this.stop();
       const gen = ++this.generation;
       this.feed = feed; this.running = true; this.stats = { entries: 0, skipped: 0, parseErrors: 0, requests: 0, errors: 0, startedAt: Date.now() };
@@ -465,7 +466,7 @@
     TLDS: ["com", "net", "org", "kw", "com.kw", "xyz", "top", "online", "site", "icu", "club", "info", "app", "shop", "live"],
     start() {
       this.stop();
-      if (!S.watchtowerEnabled) { this.render(); return; }
+      if (!S.watchtowerEnabled || window.KCW_EXAMPLE) { this.render(); return; }
       this.running = true;
       const first = 45000;
       this.next = Date.now() + first;
@@ -526,7 +527,8 @@
       if (!el) return;
       const mins = (ms) => Math.max(0, Math.round(ms / 60000));
       let text;
-      if (this.sweeping) text = `Sweeping now. ${progress || ""}`;
+      if (window.KCW_EXAMPLE) text = "Runs in your own copy only. The website is a fixed example";
+      else if (this.sweeping) text = `Sweeping now. ${progress || ""}`;
       else if (!S.watchtowerEnabled) text = "Off. Turn it on to check the look-alikes of your brands on a schedule";
       else if (this.next) { const left = this.next - Date.now(); text = `Next sweep ${left < 60000 ? "in under a minute" : "in " + many(mins(left), "minute", "minutes")}` + (this.last ? `. The last one checked ${many(this.lastChecked, "name", "names")} and found ${this.lastFound} in use` : ""); }
       else text = "Waiting";
@@ -536,7 +538,7 @@
     },
   };
   async function setWatchtower(onOff) { await A.saveSetting("watchtowerEnabled", !!onOff); if (onOff) WT.start(); else WT.stop(); }
-  async function runWatchtowerNow() { if (WT.sweeping) { toast("A sweep is already running"); return; } toast("Watchtower sweep started"); WT.render("starting"); await WT.sweep(); }
+  async function runWatchtowerNow() { if (window.KCW_EXAMPLE) { toast("The sweep runs in your own copy only"); return; } if (WT.sweeping) { toast("A sweep is already running"); return; } toast("Watchtower sweep started"); WT.render("starting"); await WT.sweep(); }
 
   window.addEventListener("kcw:enter", () => { WT.start(); });
   window.addEventListener("kcw:page", (e) => { if (e.detail && e.detail.id === "sightings") WT.render(); if (e.detail && e.detail.id === "certstream") CT.render(); });
