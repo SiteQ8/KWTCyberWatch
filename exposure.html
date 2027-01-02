@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What can anyone see about your domain?</title>
-<meta name="description" content="Give it a domain and it asks public records about mail, DNS, servers, certificates and look-alike names. Every finding links to its source. Free, in Arabic and English, with nothing to install.">
+<meta name="description" content="A free, open source script for your own computer. It asks public records about the mail, servers, certificates and look-alike names of a domain you own, and links every finding to its source.">
 <meta name="author" content="Ali AlEnezi">
 <meta name="theme-color" content="#071527">
 <link rel="canonical" href="https://kwtcyberwatch.3li.info/exposure.html">
 <meta property="og:title" content="What can anyone see about your domain?">
-<meta property="og:description" content="Give it a domain and it asks public records about mail, DNS, servers, certificates and look-alike names. Every finding links to its source. Free, in Arabic and English, with nothing to install.">
+<meta property="og:description" content="A free, open source script for your own computer. It asks public records about the mail, servers, certificates and look-alike names of a domain you own, and links every finding to its source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kwtcyberwatch.3li.info/exposure.html">
 <meta property="og:image" content="https://kwtcyberwatch.3li.info/about/share-en.jpg">
@@ -25,43 +25,32 @@
 .mast { padding-top: clamp(30px, 4.4vw, 66px); }
 .mast p { max-width: 46rem; margin-top: 14px; color: var(--soft); }
 .mast .by { margin-top: 8px; color: var(--ink); font-weight: 600; }
-.bar { display: flex; align-items: stretch; margin-top: clamp(22px, 2.6vw, 38px); border: 1px solid var(--edge); background: var(--panel); }
-.bar:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.bar input { flex: 1; min-width: 0; height: 62px; padding: 0 20px; border: 0; background: none; color: var(--ink); font: 400 1.3125rem/1 var(--mono); direction: ltr; text-align: left; }
-.bar input::placeholder { color: var(--soft); opacity: 1; }
-.bar input:focus { outline: 0; }
+.mast .sample { margin-top: 22px; }
+.get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 2.6vw, 38px); }
+.bar { display: flex; align-items: stretch; margin-top: 22px; border: 1px solid var(--edge); background: var(--panel); }
+.bar bdi { flex: 1; min-width: 0; padding: 16px 20px; font: 400 1.3125rem/1.4 var(--mono); direction: ltr; text-align: left; overflow-wrap: anywhere; }
 .bar button { min-width: 116px; padding: 0 22px; border: 0; background: var(--ink); color: var(--ground); font: 600 1.0625rem/1 var(--sans); cursor: pointer; }
-.bar button:disabled { opacity: .6; cursor: progress; }
-.mast .sample { margin-top: 14px; }
-.may { display: flex; align-items: flex-start; gap: 12px; max-width: 46rem; margin-top: 14px; padding-block: 8px; cursor: pointer; }
-.may input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--accent); }
-#say { min-height: 1.9em; }
+section.demo { margin-top: clamp(64px, 8vw, 110px); }
+.demo .wrap > p { max-width: 46rem; margin-top: 12px; color: var(--soft); }
+.demo .sample { margin-top: 18px; }
 #out { padding-inline: clamp(18px, 2.4vw, 30px); margin-top: 22px; }
 .row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 2px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .row:last-child { border-bottom: 0; }
 .row h3 { font-size: 1.125rem; }
-.row p { color: var(--soft); }
+.row p, .row .src { color: var(--soft); }
 .row .s { font-weight: 600; }
-.row .src { display: grid; align-content: start; justify-items: end; font-size: 1rem; }
-.row .src a { display: inline-flex; align-items: center; min-height: 44px; }
-.s.fix { color: var(--red); } .s.look { color: var(--amber); } .s.ok { color: var(--green); } .s.na { color: var(--soft); }
-.after { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-.after[hidden] { display: none; }
+.s.fix { color: var(--red); } .s.look { color: var(--amber); } .s.ok { color: var(--green); }
 .more { margin-top: clamp(64px, 8vw, 110px); }
 .more .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 80px); align-items: start; }
 .more p { color: var(--soft); }
-.more p + p { margin-top: 12px; }
-.more li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding-block: 8px; border-bottom: 1px solid var(--line); }
-.more li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.more p + p, .more pre + p { margin-top: 12px; }
+.more li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.more li b { font-weight: 600; }
 .more li > span { color: var(--soft); }
-@media (max-width: 760px) {
-  .row, .more .wrap, .more li { grid-template-columns: minmax(0, 1fr); }
-  .row .src { display: flex; flex-wrap: wrap; gap: 0 20px; }
-}
-@media (max-width: 560px) {
-  .bar input { height: 56px; font-size: 1.0625rem; padding-inline: 14px; }
-  .bar button { min-width: 0; padding-inline: 18px; }
-}
+pre { padding: 20px 24px; font-size: .9688rem; line-height: 1.75; direction: ltr; text-align: left; overflow-x: auto; }
+pre i { color: var(--soft); font-style: normal; }
+@media (max-width: 760px) { .row, .more .wrap, .more li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .bar bdi { padding-inline: 14px; font-size: 1.0625rem; } .bar button { min-width: 0; padding-inline: 18px; } pre { padding: 16px 18px; } }
 </style>
 </head>
 <body>
@@ -84,29 +73,57 @@
   <section class="mast">
     <div class="wrap">
       <h1><span data-l="en">What can anyone see about your domain?</span><span data-l="ar">ما الذي يراه أي شخص عن نطاقك؟</span></h1>
-      <p><span data-l="en">Attackers read public records before they start. This page asks the same records about your domain and links each finding to its source. It never connects to your servers.</span><span data-l="ar">يقرأ المهاجمون السجلات العامة قبل أن يبدؤوا، وهذه الصفحة تسأل السجلات نفسها عن نطاقك وتضع مع كل نتيجة رابط مصدرها، ولا تتصل بخوادمك أبدا.</span></p>
+      <p><span data-l="en">Attackers read public records before they start. This open source script reads the same records about your domain, from your own computer, and links each finding to its source. It never connects to your servers.</span><span data-l="ar">يقرأ المهاجمون السجلات العامة قبل أن يبدؤوا، وهذا البرنامج المفتوح المصدر يقرأ السجلات نفسها عن نطاقك من جهازك أنت، ويضع مع كل نتيجة رابط مصدرها، ولا يتصل بخوادمك أبدا.</span></p>
       <p class="by"><span data-l="en">By Ali AlEnezi</span><span data-l="ar">إعداد علي العنزي</span></p>
-      <form class="bar" id="form">
-        <input id="q" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-label="Domain name | اسم النطاق">
-        <button type="submit" id="go"><span data-l="en">Check</span><span data-l="ar">افحص</span></button>
-      </form>
-      <label class="may" for="may"><input type="checkbox" id="may"><span><span data-l="en">I own this domain or have permission to check it, and I accept the <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">terms of use</a>.</span><span data-l="ar">أملك هذا النطاق أو لدي إذن بفحصه، وأوافق على <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">شروط الاستخدام</a>.</span></span></label>
-      <p class="sample" role="note"><span data-l="en"><strong>For research and defence only.</strong> Do not use this page to prepare an attack on anyone. Checks are limited for each visitor, and misuse may be reported to the security authorities.</span><span data-l="ar"><strong>للبحث العلمي والحماية فقط.</strong> يمنع استخدام الصفحة للتحضير لاختراق أي جهة، وعدد الفحوص محدود لكل زائر، وقد تبلغ الجهات الأمنية عن أي إساءة استخدام.</span></p>
-      <p id="say" role="status"><span data-l="en">It takes up to a minute. The name goes to the public services listed below, and this site keeps nothing.</span><span data-l="ar">يستغرق الفحص حتى دقيقة، ويرسل الاسم إلى الخدمات العامة المذكورة أدناه، ولا يحفظ هذا الموقع شيئا.</span></p>
-      <div class="panel" id="out" hidden></div>
-      <div class="after" id="after" hidden>
-        <button type="button" class="btn line" id="copy"><span data-l="en">Copy the report</span><span data-l="ar">انسخ التقرير</span></button>
-        <button type="button" class="btn line" id="share"><span data-l="en">Copy a link to this check</span><span data-l="ar">انسخ رابط هذا الفحص</span></button>
+      <div class="get">
+        <a class="btn" href="https://github.com/SiteQ8/KWTCyberWatch/archive/refs/heads/main.zip"><span data-l="en">Download the tool</span><span data-l="ar">نزل الأداة</span></a>
+        <a class="btn line" href="https://github.com/SiteQ8/KWTCyberWatch/tree/main/exposure"><span data-l="en">Read the code</span><span data-l="ar">اقرأ الشيفرة</span></a>
+      </div>
+      <p class="sample" role="note"><span data-l="en"><strong>You run it at your own responsibility.</strong> It is for research and defence, and only for a domain you own or have permission to check. This page runs no checks and receives nothing about yours. Read the <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">terms of use</a> first.</span><span data-l="ar"><strong>تشغيل الأداة على مسؤوليتك.</strong> هي للبحث العلمي والحماية فقط، ولنطاق تملكه أو لديك إذن بفحصه. لا تجري هذه الصفحة أي فحص ولا يصلها شيء عن فحوصك. اقرأ <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">شروط الاستخدام</a> أولا.</span></p>
+    </div>
+  </section>
+
+  <section class="demo" id="example">
+    <div class="wrap">
+      <h2><span data-l="en">An example</span><span data-l="ar">مثال</span></h2>
+      <p><span data-l="en">This is how the tool reads a domain. Press the button to see what it would say about a fictional company.</span><span data-l="ar">هكذا تقرأ الأداة النطاق. اضغط الزر لترى ما تقوله عن شركة وهمية.</span></p>
+      <p class="sample"><span data-l="en"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Nothing is looked up, and the company, its domain and its servers are fictional.</span><span data-l="ar"><strong>بيانات تجريبية:</strong> النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط. لا يجري أي استعلام، والشركة ونطاقها وخوادمها وهمية.</span></p>
+      <div class="bar"><bdi>democompany-a.example</bdi><button type="button" id="go" aria-expanded="false" aria-controls="out"><span data-l="en">Show the example</span><span data-l="ar">اعرض المثال</span></button></div>
+      <div class="panel" id="out" hidden>
+        <div class="row"><span class="s fix"><span data-l="en">Fix</span><span data-l="ar">أصلح</span></span><div><h3><span data-l="en">Anyone can send mail as democompany-a.example</span><span data-l="ar">يستطيع أي شخص إرسال بريد باسم <bdi>democompany-a.example</bdi></span></h3><p><span data-l="en">There is no DMARC record, so a forged message is not refused. Publish one and move it to quarantine, then reject.</span><span data-l="ar">لا يوجد سجل <bdi>DMARC</bdi>، فلا ترفض الرسالة المزورة. انشر السجل ثم شدده تدريجيا إلى <bdi>quarantine</bdi> ثم <bdi>reject</bdi>.</span></p></div><bdi class="src">Google Public DNS</bdi></div>
+        <div class="row"><span class="s fix"><span data-l="en">Fix</span><span data-l="ar">أصلح</span></span><div><h3><span data-l="en">An old library on www.democompany-a.example</span><span data-l="ar">مكتبة قديمة على <bdi>www.democompany-a.example</bdi></span></h3><p><span data-l="en">Shodan lists CVE-2020-11023 for 192.0.2.10, judging by the version it saw. Update it if the version is really old.</span><span data-l="ar">يذكر <bdi>Shodan</bdi> الثغرة <bdi>CVE-2020-11023</bdi> للعنوان <bdi>192.0.2.10</bdi> بناء على الإصدار الذي رآه. حدث المكتبة إن كان الإصدار قديما فعلا.</span></p></div><bdi class="src">Shodan InternetDB</bdi></div>
+        <div class="row"><span class="s look"><span data-l="en">Check</span><span data-l="ar">تحقق</span></span><div><h3><span data-l="en">A look-alike name registered 12 days ago</span><span data-l="ar">اسم مشابه سجل قبل 12 يوما</span></h3><p><span data-l="en">democompanya-login.example is in use. Find out who owns it, and report it if it copies your site.</span><span data-l="ar">الاسم <bdi>democompanya-login.example</bdi> مستخدم الآن. اعرف صاحبه، وأبلغ عنه إن كان ينسخ موقعك.</span></p></div><bdi class="src">DNS, RDAP</bdi></div>
+        <div class="row"><span class="s look"><span data-l="en">Check</span><span data-l="ar">تحقق</span></span><div><h3><span data-l="en">A test server is in the certificate logs</span><span data-l="ar">خادم تجريبي يظهر في سجلات الشهادات</span></h3><p><span data-l="en">test.democompany-a.example is visible to everyone. Close it if it does not need to be public.</span><span data-l="ar">الاسم <bdi>test.democompany-a.example</bdi> ظاهر للجميع. أغلقه إن لم تكن هناك حاجة إلى إتاحته للعامة.</span></p></div><bdi class="src">crt.sh</bdi></div>
+        <div class="row"><span class="s ok"><span data-l="en">Good</span><span data-l="ar">سليم</span></span><div><h3><span data-l="en">SPF names the servers that may send</span><span data-l="ar">سجل <bdi>SPF</bdi> يحدد خوادم الإرسال</span></h3><p><span data-l="en">The record ends with -all, so other servers are refused.</span><span data-l="ar">ينتهي السجل بـ<bdi>-all</bdi>، فترفض الخوادم الأخرى.</span></p></div><bdi class="src">Google Public DNS</bdi></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="run">
+    <div class="wrap">
+      <h2><span data-l="en">Run it</span><span data-l="ar">شغلها</span></h2>
+      <div>
+<pre class="panel"><i># Python 3.10 or later, nothing else to install</i>
+git clone https://github.com/SiteQ8/KWTCyberWatch.git
+cd KWTCyberWatch
+python3 exposure/monitor.py --domain example.com</pre>
+        <p><span data-l="en">Put your own domain in place of example.com. If you downloaded the ZIP file, open its folder and run the last line there. The path of the report is printed at the end. Open it in your browser.</span><span data-l="ar">ضع نطاقك مكان <bdi>example.com</bdi>. وإذا نزلت الملف المضغوط فافتح مجلده وشغل السطر الأخير منه. يظهر مسار التقرير في نهاية التشغيل، فافتحه في متصفحك.</span></p>
+        <p><span data-l="en">To watch several organisations and see what is new each time, read <a href="https://github.com/SiteQ8/KWTCyberWatch/tree/main/exposure">the guide</a>.</span><span data-l="ar">ولمتابعة عدة جهات ومعرفة الجديد كل مرة اقرأ <a href="https://github.com/SiteQ8/KWTCyberWatch/tree/main/exposure">الدليل</a>.</span></p>
       </div>
     </div>
   </section>
 
   <section class="more">
     <div class="wrap">
-      <h2><span data-l="en">Look further</span><span data-l="ar">ابحث أبعد</span></h2>
+      <h2><span data-l="en">What it looks at</span><span data-l="ar">ما الذي تنظر إليه</span></h2>
       <div>
-        <p><span data-l="en">These sources do not let a web page read them, so open them yourself. The links follow the domain you type.</span><span data-l="ar">لا تسمح هذه المصادر لصفحة ويب بقراءتها، فافتحها بنفسك، والروابط تتبع النطاق الذي تكتبه.</span></p>
-        <ul id="links"></ul>
+        <ul>
+          <li><b><span data-l="en">Mail</span><span data-l="ar">البريد</span></b><span><span data-l="en">Whether others can send mail in the name of the domain (SPF and DMARC).</span><span data-l="ar">هل يستطيع غيرك إرسال بريد باسم النطاق (<bdi>SPF</bdi> و<bdi>DMARC</bdi>).</span></span></li>
+          <li><b><span data-l="en">Servers</span><span data-l="ar">الخوادم</span></b><span><span data-l="en">Names in the certificate logs, open ports, and flaws that Shodan infers from versions.</span><span data-l="ar">الأسماء في سجلات الشهادات والمنافذ المفتوحة والثغرات التي يستنتجها <bdi>Shodan</bdi> من أرقام الإصدارات.</span></span></li>
+          <li><b><span data-l="en">Look-alike names</span><span data-l="ar">الأسماء المشابهة</span></b><span><span data-l="en">Names close to yours that are in use, when they were registered, and whether Google warns about them.</span><span data-l="ar">أسماء قريبة من اسمك وهي مستخدمة، وتاريخ تسجيلها، وهل تحذر منها <bdi>Google</bdi>.</span></span></li>
+          <li><b><span data-l="en">Stolen logins</span><span data-l="ar">الحسابات المسروقة</span></b><span><span data-l="en">Counts only, from Hudson Rock. No password is read or saved.</span><span data-l="ar">أعداد فقط من <bdi>Hudson Rock</bdi>، ولا تقرأ أي كلمة مرور ولا تحفظ.</span></span></li>
+          <li><b><span data-l="en">Public code</span><span data-l="ar">الشيفرة المنشورة</span></b><span><span data-l="en">Mentions of the domain in public Postman workspaces, and on GitHub if you add a token.</span><span data-l="ar">ذكر النطاق في مساحات <bdi>Postman</bdi> العامة، وفي <bdi>GitHub</bdi> إذا أضفت رمز وصول.</span></span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -116,7 +133,6 @@
       <h2><span data-l="en">How to read it</span><span data-l="ar">كيف تقرأ النتيجة</span></h2>
       <div>
         <p><span data-l="en">A finding is a reason to check, not proof of a weakness. Shodan infers flaws from the version it saw, so a patched server can still be listed, and an address may belong to a hosting company. No finding means nothing in these records, not that all is well.</span><span data-l="ar">النتيجة سبب للتحقق وليست إثباتا لثغرة، فموقع Shodan يستنتج الثغرات من رقم الإصدار وقد يظل الخادم المحدث في قائمته، وقد يعود العنوان إلى شركة استضافة. وإذا لم تظهر نتيجة فمعناه أن هذه السجلات خالية منها، لا أن كل شيء سليم.</span></p>
-        <p><span data-l="en">The records come from Google Public DNS, crt.sh, Shodan InternetDB, CISA, RDAP and Google Safe Browsing. To watch several organisations and see what is new, run <a href="https://github.com/SiteQ8/KWTCyberWatch/tree/main/exposure">the script</a> on your computer.</span><span data-l="ar">السجلات من <bdi>Google Public DNS</bdi> و<bdi>crt.sh</bdi> و<bdi>Shodan InternetDB</bdi> و<bdi>CISA</bdi> و<bdi>RDAP</bdi> و<bdi>Google Safe Browsing</bdi>. ولمتابعة عدة جهات ومعرفة الجديد شغل <a href="https://github.com/SiteQ8/KWTCyberWatch/tree/main/exposure">البرنامج</a> على جهازك.</span></p>
       </div>
     </div>
   </section>
@@ -126,7 +142,7 @@
   <div class="wrap">
     <div>
       <h2><span data-l="en">Disclaimer</span><span data-l="ar">تنويه</span></h2>
-      <p><span data-l="en">KWTCyberWatch is independent work by Ali AlEnezi and represents no government body or company. The results are automatic readings of public records, so confirm a finding before you act on it or name anyone. The page is provided as is, without any warranty, and you are responsible for how you use it.</span><span data-l="ar">KWTCyberWatch عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية أو شركة، والنتائج قراءة آلية لسجلات عامة، فتحقق من أي نتيجة قبل أن تتصرف بناء عليها أو تسمي أحدا. الصفحة مقدمة كما هي بلا أي ضمان، وأنت مسؤول عن استخدامك لها.</span></p>
+      <p><span data-l="en">KWTCyberWatch is independent work by Ali AlEnezi and represents no government body or company. The results are automatic readings of public records, so confirm a finding before you act on it or name anyone. The tool is provided as is, without any warranty, and you are responsible for how you use it.</span><span data-l="ar">KWTCyberWatch عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية أو شركة، والنتائج قراءة آلية لسجلات عامة، فتحقق من أي نتيجة قبل أن تتصرف بناء عليها أو تسمي أحدا. الأداة مقدمة كما هي بلا أي ضمان، وأنت مسؤول عن استخدامك لها.</span></p>
     </div>
     <ul>
       <li><a href="./"><span data-l="en">Home</span><span data-l="ar">الصفحة الرئيسية</span></a></li>
@@ -141,10 +157,6 @@
 (function () {
   'use strict';
   const root = document.documentElement, $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const two = (en, ar) => `<span data-l="en">${en}</span><span data-l="ar">${ar}</span>`;
-  const host = (s) => `<bdi class="host" dir="ltr">${esc(s)}</bdi>`, enc = encodeURIComponent;
-
   function words() {
     const ar = root.lang === 'ar';
     document.title = ar ? 'ما الذي يراه أي شخص عن نطاقك؟' : 'What can anyone see about your domain?';
@@ -156,204 +168,8 @@
     words();
   });
   words();
-
-  /* ---- asking ---- */
-  /* asks twice, for these services are free and sometimes busy */
-  async function ask(url, ms) {
-    const once = () => fetch(url, { signal: AbortSignal.timeout(ms || 20000) }).then((r) => { if (r.status === 429 || r.status >= 500) throw new Error(r.status); return r; });
-    const r = await once().catch(() => new Promise((ok) => setTimeout(ok, 2000)).then(once));
-    if (r.status === 404) return null;
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }
-  const TYPE = { A: 1, NS: 2, MX: 15, TXT: 16, DS: 43, CAA: 257 };
-  async function dns(name, type) {
-    const d = await ask(`https://dns.google/resolve?name=${enc(name)}&type=${type}`, 15000);
-    if (d.Status !== 0 && d.Status !== 3) throw new Error('dns');
-    return (d.Answer || []).filter((a) => a.type === TYPE[type]).map((a) => a.data.replace(/^"|"$/g, '').replace(/"\s*"/g, ''));
-  }
-  /* a few at a time; a question that fails is counted, never taken for a good answer */
-  async function each(list, n, fn) {
-    const out = []; let i = 0, failed = 0;
-    await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const k = i++; try { out[k] = await fn(list[k]); } catch (e) { failed++; } } }));
-    return { out, failed };
-  }
-
-  /* ---- showing ---- */
-  const STATE = { fix: ['Fix', 'أصلح'], look: ['Check', 'تحقق'], ok: ['Good', 'سليم'], na: ['No answer', 'لا جواب'] };
-  const ORDER = ['fix', 'look', 'na', 'ok'];
-  let rows = [], run = 0;
-  const row = (state, title, text, links) => ({ state, title, text, links });
-  function paint() {
-    rows.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
-    $('out').hidden = !rows.length;
-    $('out').innerHTML = rows.map((r) => `<article class="row"><p class="s ${r.state}">${two(...STATE[r.state])}</p><div><h3>${two(...r.title)}</h3><p>${two(...r.text)}</p></div><div class="src">${r.links.map((l) => `<a href="${esc(l[1])}" target="_blank" rel="noopener nofollow">${esc(l[0])}</a>`).join('')}</div></article>`).join('');
-  }
-
-  /* ---- the checks ---- */
-  async function mail(d) {
-    const dm = (await dns('_dmarc.' + d, 'TXT')).find((t) => /^v=dmarc1/i.test(t)), spf = (await dns(d, 'TXT')).find((t) => /^v=spf1/i.test(t));
-    const p = dm && (/\bp=\s*(\w+)/i.exec(dm) || [])[1], policy = (p || '').toLowerCase();
-    const a = [['DMARC', `https://dns.google/query?name=_dmarc.${enc(d)}&type=TXT`]], b = [['SPF', `https://dns.google/query?name=${enc(d)}&type=TXT`]];
-    return [
-      !dm ? row('fix', ['No DMARC record', 'لا يوجد سجل DMARC'], ['Other mail servers are not told to refuse mail that fakes this domain. Publish a record, then raise it to reject.', 'لا شيء يطلب من خوادم البريد رفض الرسائل التي تنتحل هذا النطاق، فانشر السجل ثم ارفعه إلى reject.'], a)
-        : policy === 'none' || !policy ? row('look', ['DMARC only watches', 'سجل DMARC للمراقبة فقط'], ['The policy is none, so faked mail is still delivered. Move to quarantine, then reject.', 'السياسة none، فتصل الرسائل المنتحلة إلى أصحابها، فانتقل إلى quarantine ثم reject.'], a)
-          : row('ok', ['DMARC is enforced', 'سجل DMARC مفعل'], [`The policy is ${esc(policy)}.`, `السياسة ${host(policy)}.`], a),
-      spf ? row('ok', ['SPF is published', 'سجل SPF منشور'], ['It lists the servers that may send mail for this domain.', 'يحدد الخوادم المسموح لها بإرسال بريد هذا النطاق.'], b)
-        : row('fix', ['No SPF record', 'لا يوجد سجل SPF'], ['Nothing says which servers may send mail for this domain. If it sends none, publish v=spf1 -all.', 'لا شيء يحدد الخوادم المسموح لها بإرسال بريد هذا النطاق، وإن كان لا يرسل بريدا فانشر <bdi dir="ltr">v=spf1 -all</bdi>.'], b)
-    ];
-  }
-
-  /* .com and .net straight from their registry, for rdap.org answers only a few questions at a time */
-  const rdap = (d) => { const m = /\.(com|net)$/.exec(d); return m ? `https://rdap.verisign.com/${m[1]}/v1/domain/${enc(d)}` : 'https://rdap.org/domain/' + enc(d); };
-  async function registration(d) {
-    const r = await ask(rdap(d)), link = [['ICANN', 'https://lookup.icann.org/en/lookup?name=' + enc(d)]];
-    const at = (k) => { const e = ((r && r.events) || []).find((x) => x.eventAction === k); return e && e.eventDate.slice(0, 10); };
-    const from = at('registration'), to = at('expiration');
-    if (!from && !to) return [row('na', ['Registration is not published', 'بيانات التسجيل غير منشورة'], ['The registry of this ending gives no dates, or the name is not a registered domain.', 'سجل هذه النهاية لا ينشر التواريخ، أو أن الاسم ليس نطاقا مسجلا.'], link)];
-    const left = to ? Math.round((new Date(to) - Date.now()) / 864e5) : null, soon = left !== null && left < 45;
-    return [row(soon ? 'look' : 'ok', soon ? ['The registration ends soon', 'ينتهي التسجيل قريبا'] : ['Registration', 'التسجيل'],
-      [`Registered ${from || 'on an unknown date'}${to ? `, until ${to}` : ''}.`, `سجل في ${from ? host(from) : 'تاريخ غير معروف'}${to ? ` وينتهي في ${host(to)}` : ''}.`], link)];
-  }
-
-  const TEST = /(^|[.-])(test|uat|dev|stg|staging|sit|preprod|demo|sandbox)\d*([.-]|$)/i;
-  const PORT = { 21: 'FTP', 22: 'SSH', 23: 'Telnet', 445: 'SMB', 1433: 'SQL Server', 1521: 'Oracle', 3306: 'MySQL', 3389: 'Remote Desktop', 5432: 'PostgreSQL', 5900: 'VNC', 6379: 'Redis', 9200: 'Elasticsearch', 27017: 'MongoDB' };
-  const LIMIT = 150;
-  async function servers(d) {
-    const res = [], crt = [['crt.sh', 'https://crt.sh/?q=' + enc(d)]];
-    let names = new Set([d, 'www.' + d]), logs = true;
-    try { ((await ask(`https://crt.sh/?q=${enc(d)}&output=json&exclude=expired`, 60000)) || []).forEach((c) => c.name_value.split('\n').forEach((n) => names.add(n.trim().toLowerCase().replace(/^\*\./, '')))); }
-    catch (e) { logs = false; res.push(row('na', ['The certificate logs did not answer', 'لم تجب سجلات الشهادات'], ['Only the main name was checked below. Try again in a few minutes.', 'اقتصر الفحص أدناه على الاسم الرئيسي، فحاول بعد دقائق.'], crt)); }
-    names = [...names].filter((n) => n === d || n.endsWith('.' + d));
-    const all = names.length; names = names.slice(0, LIMIT);
-    const by = {}, a = await each(names, 10, async (n) => { (await dns(n, 'A')).forEach((ip) => { if (!/^(10|127)\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(ip)) (by[ip] = by[ip] || []).push(n); }); });
-    const live = [...new Set(Object.values(by).flat())], test = live.filter((n) => TEST.test(n.slice(0, -d.length)));
-    if (logs) res.push(row('ok', [`${all} names in public certificates`, `الأسماء في الشهادات العامة: ${all}`], [`${names.length} were looked up and ${live.length} have an address now.`, `سئل عن ${names.length} منها، ولعدد ${live.length} عنوان الآن.`], crt));
-    if (test.length) res.push(row('look', [`Test systems are visible: ${test.length}`, `أنظمة اختبار ظاهرة: ${test.length}`], [`${test.slice(0, 12).map(host).join(', ')}. Put them behind a VPN or remove them.`, `${test.slice(0, 12).map(host).join('، ')}. ضعها خلف VPN أو احذفها.`], crt));
-    const ips = Object.keys(by), s = await each(ips, 5, async (ip) => ({ ip, r: await ask('https://internetdb.shodan.io/' + ip) })), got = s.out.filter((x) => x && x.r);
-    let kev = null, flaws = 0, open = 0;
-    if (got.some((x) => (x.r.vulns || []).length)) {
-      try { kev = new Set((await ask('https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json', 40000)).vulnerabilities.map((v) => v.cveID)); }
-      catch (e) { res.push(row('na', ['The CISA list did not answer', 'لم تجب قائمة CISA'], ['Flaws seen by Shodan could not be compared with the ones in use by attackers.', 'تعذرت مقارنة ما رآه Shodan بالثغرات المستغلة فعلا.'], [['CISA', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog']])); }
-    }
-    got.forEach(({ ip, r }) => {
-      const on = by[ip].slice(0, 3).map(host), link = [['Shodan', 'https://internetdb.shodan.io/' + ip]];
-      const bad = kev ? (r.vulns || []).filter((v) => kev.has(v)) : [], ports = (r.ports || []).filter((p) => PORT[p]).map((p) => `${PORT[p]} ${p}`);
-      if (bad.length) { flaws++; res.push(row('fix', ['Flaws that attackers use', 'ثغرات يستغلها المهاجمون'], [`${on.join(', ')}: ${bad.slice(0, 6).map(esc).join(', ')}. Confirm the server is updated.`, `${on.join('، ')}: ${bad.slice(0, 6).map(host).join('، ')}. تأكد من تحديث الخادم.`], link.concat([['CISA', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=' + enc(bad[0])]]))); }
-      /* an address that seems to have everything open is a shield in front of the site, not a server */
-      if (ports.length && ports.length < 5) { open++; res.push(row('look', ['A management or database port is open', 'منفذ إدارة أو قاعدة بيانات مفتوح'], [`${on.join(', ')}: ${ports.join(', ')}. Limit it to known addresses.`, `${on.join('، ')}: ${ports.map(host).join('، ')}. اقصره على عناوين معروفة.`], link)); }
-    });
-    const missed = a.failed + s.failed;
-    if (missed) res.push(row('na', [`Lookups that failed: ${missed}`, `استعلامات لم تنجح: ${missed}`], ['The picture of the servers is not complete. Try again later.', 'صورة الخوادم غير مكتملة، فحاول لاحقا.'], []));
-    else if (!flaws && !open && (kev || !got.some((x) => (x.r.vulns || []).length))) res.push(row('ok', ['No exposed server found in Shodan', 'لا خوادم مكشوفة في Shodan'], [`${ips.length} addresses were looked up.`, `عدد العناوين التي سئل عنها: ${ips.length}.`], ips.length ? [['Shodan', 'https://internetdb.shodan.io/' + ips[0]]] : []));
-    return res;
-  }
-
-  async function hardening(d) {
-    const [mx, sts, ds, caa] = await Promise.all([dns(d, 'MX'), dns('_mta-sts.' + d, 'TXT'), dns(d, 'DS'), dns(d, 'CAA')]);
-    const q = (n, t) => `https://dns.google/query?name=${enc(n)}&type=${t}`, miss = [];
-    if (!ds.length) miss.push(['DNSSEC', 'signs DNS answers so they cannot be forged', 'يوقع إجابات DNS حتى لا تزور', q(d, 'DS')]);
-    if (!caa.length) miss.push(['CAA', 'names who may issue certificates for the domain', 'يحدد من يحق له إصدار شهادات النطاق', q(d, 'CAA')]);
-    if (mx.length && !sts.length) miss.push(['MTA-STS', 'keeps incoming mail encrypted on the way', 'يبقي البريد الوارد مشفرا في طريقه', q('_mta-sts.' + d, 'TXT')]);
-    if (!miss.length) return [row('ok', ['DNS and mail have extra protection', 'حماية إضافية لسجلات DNS والبريد'], ['DNSSEC and CAA are in place, and MTA-STS where the domain receives mail.', 'سجلا DNSSEC وCAA موجودان، وكذلك MTA-STS إن كان النطاق يستقبل بريدا.'], [['DNSSEC', q(d, 'DS')]])];
-    return [row('look', [`Extra protection to add: ${miss.map((m) => m[0]).join(', ')}`, `حماية يمكن إضافتها: ${miss.map((m) => `<bdi>${m[0]}</bdi>`).join('، ')}`],
-      [miss.map((m) => `${m[0]} ${m[1]}`).join('. ') + '.', miss.map((m) => `<bdi>${m[0]}</bdi> ${m[2]}`).join('، ') + '.'], miss.map((m) => [m[0], m[3]]))];
-  }
-
-  async function warned(d) {
-    const t = await fetch('https://transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site=' + enc(d), { signal: AbortSignal.timeout(15000) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
-    const code = JSON.parse(t.slice(t.indexOf('[')))[0][1], link = [['Google', 'https://transparencyreport.google.com/safe-browsing/search?url=' + enc(d)]];
-    if (code === 2 || code === 3) return [row('fix', ['Google warns people about this domain', 'Google يحذر الناس من هذا النطاق'], ['Some or all of its pages are marked unsafe. If it is yours, look for a break-in. If it copies you, it is already being blocked.', 'صفحاته أو بعضها مصنف غير آمن، فإن كان نطاقك فابحث عن اختراق، وإن كان يقلدك فقد بدأ حجبه.'], link)];
-    return code === 1 ? [row('ok', ['Google has no warning about it', 'لا تحذير من Google'], ['Safe Browsing found no unsafe content.', 'لم تجد خدمة التصفح الآمن محتوى ضارا.'], link)]
-      : [row('na', ['Google has no opinion on it', 'لا رأي لدى Google فيه'], ['There is not enough data about this domain.', 'لا تتوفر بيانات كافية عن هذا النطاق.'], link)];
-  }
-
-  /* names that could be taken for this one, made by the engine of the console */
-  const ENDINGS = ['com', 'net', 'org', 'online', 'live', 'top', 'shop', 'click', 'app', 'site', 'info', 'xyz', 'vip', 'store', 'co', 'me', 'com.kw'];
-  const PARKED = /sedo|parking|bodis|afternic|dan\.com|above\.com|hugedomains|undeveloped|namebright|atom\.com/i, SHARED = /cloudflare|awsdns|azure-dns|googledomains|domaincontrol|registrar-servers/i;
-  const seen = (n) => (n.startsWith('xn--') ? `${host(window.KCW.toUnicode(n))} (${host(n)})` : host(n));
-  async function alike(d) {
-    const e = await ready(), base = window.KCW.parseDomain(d), short = base.label.length < 5;
-    const keep = short ? ['tld_swap', 'combo_squat'] : ['tld_swap', 'combo_squat', 'homoglyph', 'omission', 'transposition', 'leet_substitution', 'addition'];
-    const gen = (tlds) => e.analyzer.generatePermutationsDetailed(d, { tlds, maxResults: 3000 }).filter((p) => keep.includes(p.technique));
-    const list = [...new Set(gen(ENDINGS).filter((p) => p.technique === 'tld_swap').concat(gen(['com']).filter((p) => p.technique !== 'tld_swap')).map((p) => p.domain))].filter((n) => n !== d);
-    const a = await each(list, 12, async (n) => ((await dns(n, 'A')).length ? n : null)), live = a.out.filter(Boolean);
-    const mine = new Set((await dns(d, 'NS').catch(() => [])).map((x) => x.toLowerCase()).filter((x) => !SHARED.test(x)));
-    const own = await each(live, 8, async (n) => { const ns = (await dns(n, 'NS')).map((x) => x.toLowerCase()); return { n, skip: PARKED.test(ns.join(' ')) || ns.some((x) => mine.has(x)) }; });
-    const left = own.out.filter((x) => x && !x.skip).map((x) => x.n), dated = left.slice(0, 30);
-    const age = await each(dated, 4, async (n) => { const r = await ask(rdap(n), 15000), ev = ((r && r.events) || []).find((x) => x.eventAction === 'registration'); return { n, from: ev && ev.eventDate.slice(0, 10) }; });
-    const fresh = age.out.filter((x) => x && x.from && Date.now() - new Date(x.from) < 365 * 864e5).sort((x, y) => (x.from < y.from ? 1 : -1)), res = [];
-    fresh.forEach((x) => res.push(row('look', [`New look-alike: ${seen(x.n)}`, `اسم مشابه جديد: ${seen(x.n)}`], [`Registered ${x.from} and in use. The name alone does not prove fraud, so look at its picture on urlscan before you report it.`, `سجل في ${host(x.from)} وهو مستخدم. الاسم وحده لا يثبت الاحتيال، فانظر صورته في urlscan قبل أن تبلغ عنه.`],
-      [['urlscan', 'https://urlscan.io/search/#domain%3A' + enc(x.n)], ['Google', 'https://transparencyreport.google.com/safe-browsing/search?url=' + enc(x.n)]])));
-    const rest = left.filter((n) => !fresh.some((x) => x.n === n));
-    if (rest.length) res.push(row('look', [`Other look-alikes in use: ${rest.length}`, `أسماء مشابهة أخرى مستخدمة: ${rest.length}`], [`${rest.slice(0, 20).map(seen).join(', ')}. They are older or their date is not known, and many have honest owners.`, `${rest.slice(0, 20).map(seen).join('، ')}. هي أقدم أو لا يعرف تاريخها، وكثير منها لأصحاب حقيقيين.`], [['ICANN', 'https://lookup.icann.org/en/lookup?name=' + enc(rest[0])]]));
-    const missed = a.failed + own.failed + age.failed;
-    if (missed) res.push(row('na', [`Look-alike lookups that failed: ${missed}`, `استعلامات الأسماء المشابهة التي لم تنجح: ${missed}`], ['The list of look-alikes may not be complete.', 'قد لا تكون قائمة الأسماء المشابهة مكتملة.'], []));
-    else if (!left.length) res.push(row('ok', ['No look-alike in use', 'لا أسماء مشابهة مستخدمة'], [`${list.length} likely names were looked up.`, `عدد الأسماء المحتملة التي سئل عنها: ${list.length}.`], [['urlscan', 'https://urlscan.io/search/#' + enc(base.label)]]));
-    return res;
-  }
-  let engine = null;
-  const script = (src) => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
-  const ready = () => (engine = engine || script('demo/engine-data.js').then(() => script('demo/engine.js')).then(() => window.KCW.createEngine({})).catch((e) => { engine = null; throw e; }));
-
-  /* ---- sources to open by hand ---- */
-  const MORE = [
-    ['Hudson Rock', (d) => 'https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-domain?domain=' + d, 'Devices infected with password stealers that hold logins for the domain', 'أجهزة مصابة ببرمجيات سرقة وفيها حسابات على النطاق'],
-    ['GitHub', (d) => `https://github.com/search?q=%22${d}%22+password&type=code`, 'Public code with the domain beside a password', 'شيفرة عامة فيها النطاق بجانب كلمة مرور'],
-    ['Postman', (d) => `https://www.postman.com/search?q=${d}&scope=public&type=all`, 'API collections left public', 'مجموعات API متروكة للعامة'],
-    ['urlscan', (d) => 'https://urlscan.io/search/#' + d, 'Pages that load from the domain or copy it, with pictures', 'صفحات تستخدم النطاق أو تقلده مع صورها'],
-    ['VirusTotal', (d) => 'https://www.virustotal.com/gui/domain/' + d, 'What security vendors say about it', 'ما تقوله شركات الأمن عنه'],
-    ['ransomware.live', () => 'https://www.ransomware.live/', 'Names listed by ransomware groups', 'الجهات التي تدرجها مجموعات الفدية']
-  ];
-  const clean = (v) => { try { const h = new URL('http://' + v.trim().replace(/^[a-z]+:\/\//i, '').replace(/^.*@/, '')).hostname.replace(/^www\./, '').replace(/\.$/, ''); return /^([a-z0-9_-]+\.)+[a-z][a-z0-9-]+$/.test(h) ? h : ''; } catch (e) { return ''; } };
-  function links() { const d = clean($('q').value) || 'example.com'; $('links').innerHTML = MORE.map((m) => `<li><a href="${esc(m[1](enc(d)))}" target="_blank" rel="noopener nofollow"><bdi>${m[0]}</bdi></a><span>${two(m[2], m[3])}</span></li>`).join(''); }
-  $('q').addEventListener('input', links); links();
-
-  async function check() {
-    let d = clean($('q').value);
-    if (!d) { $('say').innerHTML = two('Type a domain, such as example.com.', 'اكتب نطاقا مثل <bdi>example.com</bdi>.'); $('q').focus(); return; }
-    if (!$('may').checked) { $('say').innerHTML = two('Tick the box above first: you own this domain or have permission to check it.', 'ضع علامة في المربع أعلاه أولا، فالفحص لمالك النطاق أو لمن لديه إذن.'); $('may').focus(); return; }
-    const held = limit();
-    if (held) { $('say').innerHTML = held; return; }
-    const me = ++run; rows = []; paint(); $('go').disabled = true; $('after').hidden = true;
-    try { await ready(); d = window.KCW.parseDomain(d).registrable || d; } catch (e) { /* the look-alikes will say so */ }
-    asked = d; history.replaceState(null, '', '#' + d);
-    const PARTS = [[mail, 'Mail protection', 'حماية البريد'], [hardening, 'DNS protection', 'حماية DNS'], [registration, 'Registration', 'التسجيل'], [warned, 'Google warnings', 'تحذيرات Google'], [servers, 'Servers', 'الخوادم'], [alike, 'Look-alike names', 'الأسماء المشابهة']];
-    const wait = new Set(PARTS), say = () => { const w = [...wait]; $('say').innerHTML = two(`Asking about ${host(d)}. Still to come: ${w.map((p) => p[1].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())).join(', ')}.`, `جار السؤال عن ${host(d)}، وبقي: ${w.map((p) => p[2]).join('، ')}.`); };
-    say();
-    await Promise.all(PARTS.map((p) => p[0](d).catch(() => [row('na', [p[1], p[2]], ['The source did not answer. Try again later.', 'لم يجب المصدر، فحاول لاحقا.'], [])]).then((r) => { if (me !== run) return; rows.push(...r); paint(); wait.delete(p); if (wait.size) say(); })));
-    if (me !== run) return;
-    const n = (k) => rows.filter((x) => x.state === k).length;
-    $('go').disabled = false; $('after').hidden = false;
-    $('say').innerHTML = two(`${host(d)}: ${n('fix')} to fix, ${n('look')} to check${n('na') ? `, ${n('na')} without an answer` : ''}.`, `${host(d)}: للإصلاح ${n('fix')}، للتحقق ${n('look')}${n('na') ? `، بلا جواب ${n('na')}` : ''}.`);
-  }
-  let asked = '';
-
-  /* ten checks a day and half a minute between two, counted in this browser */
-  const DAY = 864e5, MOST = 10, GAP = 30e3;
-  let past = [];
-  function limit() {
-    try { past = JSON.parse(localStorage.getItem('kcw_checks') || '[]').filter(Number.isFinite); } catch (e) { /* storage is off: this visit alone is counted */ }
-    const now = Date.now();
-    past = past.filter((t) => t <= now && now - t < DAY);
-    if (past.length >= MOST) return two('You have reached the limit of ten checks a day. Come back tomorrow.', 'بلغت الحد وهو عشرة فحوص في اليوم، فعد غدا.');
-    const wait = past.length ? Math.ceil((GAP - (now - past[past.length - 1])) / 1000) : 0;
-    if (wait > 0) return two(`Wait before the next check. Seconds left: ${wait}.`, `انتظر قبل الفحص التالي. الثواني الباقية: ${wait}.`);
-    past.push(now);
-    try { localStorage.setItem('kcw_checks', JSON.stringify(past)); } catch (e) { /* storage is off */ }
-    return '';
-  }
-  $('form').addEventListener('submit', (e) => { e.preventDefault(); check(); });
-
-  /* the report as text, in the language on the screen */
-  const copy = (b, text) => navigator.clipboard.writeText(text).then(() => two('Copied', 'تم النسخ'), () => two('Copying was blocked', 'تعذر النسخ')).then((w) => { const was = b.innerHTML; b.innerHTML = w; setTimeout(() => { b.innerHTML = was; }, 1800); });
-  $('copy').addEventListener('click', (e) => {
-    const k = root.lang === 'ar' ? 1 : 0, plain = (h) => { const t = document.createElement('template'); t.innerHTML = h; return t.content.textContent; };
-    copy(e.currentTarget, [asked + ', ' + new Date().toLocaleDateString('en-GB')].concat(rows.map((x) => `${STATE[x.state][k]}: ${plain(x.title[k])}\n${plain(x.text[k])}${x.links.map((l) => `\n${l[0]}: ${l[1]}`).join('')}`), [k ? 'KWTCyberWatch، علي العنزي' : 'KWTCyberWatch, by Ali AlEnezi']).join('\n\n'));
-  });
-  $('share').addEventListener('click', (e) => copy(e.currentTarget, location.href));
-  const linked = () => { const d = clean(decodeURIComponent(location.hash.slice(1))); if (d && d !== asked) { $('q').value = d; links(); } };
-  addEventListener('hashchange', linked); linked();
+  // the example is written in this page: the button only shows it
+  $('go').addEventListener('click', () => { $('out').hidden = false; $('go').setAttribute('aria-expanded', 'true'); $('out').scrollIntoView({ block: 'nearest' }); });
 })();
 </script>
 </body>

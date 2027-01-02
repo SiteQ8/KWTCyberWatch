@@ -93,3 +93,23 @@ def test_report_escapes_page_titles_from_outside(mon, monkeypatch, tmp_path):
         json.loads((tmp_path / "findings.json").read_text("utf-8"))["findings"][0]["new"] is False
     )
     assert "</script><b>" not in (tmp_path / "summary.md").read_text("utf-8")
+
+
+def test_one_domain_needs_no_list(mon, monkeypatch, tmp_path):
+    asked = []
+    for source in mon.PER_ORG:
+        monkeypatch.setitem(
+            mon.PER_ORG, source, lambda run, org, s=source: asked.append((s, org["id"])) or (1, 0)
+        )
+    monkeypatch.setattr(
+        mon, "js", lambda *a, **k: [] if "ransom" in a[0] else {"vulnerabilities": []}
+    )
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    missing = ["--list", str(tmp_path / "none.json"), "--out", str(tmp_path)]
+    mon.main(["--domain", "www.Democompany-A.example", *missing])
+    assert {d for _, d in asked} == {"democompany-a.example"}
+    assert {s for s, _ in asked} == {"email", "stolen", "postman", "lookalikes", "servers"}
+    assert (tmp_path / "report.html").exists()
+    for bad in ("../x", "https://a.example/", "nodot"):
+        with pytest.raises(SystemExit):
+            mon.main(["--domain", bad, *missing])

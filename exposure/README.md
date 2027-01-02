@@ -4,7 +4,13 @@ Checks what public sources already say about the organisations you list. Every f
 
 ## Run it
 
-Python 3.10 or later, nothing to install.
+Python 3.10 or later, nothing to install. To check one domain:
+
+```bash
+python3 exposure/monitor.py --domain example.com
+```
+
+The report is `exposure/results/example.com/report.html`. Without `GITHUB_TOKEN` the GitHub check is left out. To watch several organisations, list them first:
 
 ```bash
 cp exposure/organisations.example.json exposure/organisations.json   # then put your organisations in it
@@ -46,7 +52,7 @@ Open `exposure/results/report.html`. `summary.md` is a short version and `findin
 
 ## Limits
 
-- It is for research and defence. Use it only for organisations you work for or have permission to check. The [terms of use](../DISCLAIMER.md) apply.
+- It is for research and defence, and you run it at your own responsibility. Use it only for organisations you work for or have permission to check. The [terms of use](../DISCLAIMER.md) apply.
 - It never connects to an organisation's systems or to a suspicious site, and never tries or saves a password.
 - A finding is a lead for the organisation to confirm. Shodan infers flaws from versions, Hudson Rock guesses who is staff, and short names match unrelated work.
 - No finding means nothing in these sources. Lookups that failed are listed in the report.

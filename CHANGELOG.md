@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- A page, `exposure.html`, that shows what public records say about a domain, with a link to the source of every finding. The home page opens with it. It is for research and defence, asks for permission to check the domain, and limits how many checks a visitor can run.
+- A page, `exposure.html`, that explains the exposure script, how to download and run it, and who is responsible for a check, with a fixed example of a fictional company. The home page opens with it. The website itself runs no exposure check.
+- `exposure/monitor.py --domain example.com` checks one domain without a list.
 - `exposure/monitor.py` checks what public sources say about the organisations you list and links every finding to its source. Real names and results are left out of the repository.
 
 ## [2.6.0] - 2026-12-24

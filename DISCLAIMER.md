@@ -53,16 +53,18 @@ where they apply. Do not use the tool to harass, defame or interfere with any pa
 
 ## Exposure check
 
-The exposure page and the script in `exposure/` read what public services already hold about
-a domain. They are for research and defence. Use them only for a domain you own or have permission to
-check, and never to prepare an attack. The page limits how many checks a visitor can run and
-counts them in the visitor's own browser. Misuse may be reported to the security authorities.
-A finding may be
-out of date, incomplete or about a server that belongs to someone else, and a look-alike name
-is not evidence that its owner did anything wrong. The result is not a security audit, a
-certificate of safety or professional advice. The page sends the domain you type to the
-public services it names, and this project receives and stores nothing. Keep the script's
-results private, and give a finding only to the organisation it concerns.
+The script in `exposure/` is open source. You download it and run it on your own computer, and
+you alone are responsible for each check, for having permission to make it, and for what you
+do with its results. The website runs no exposure check and receives nothing about yours.
+
+The script reads what public services already hold about a domain. It is for research and
+defence. Use it only for a domain you own or have permission to check, and never to prepare an
+attack. Misuse may be reported to the security authorities. The names you check are sent from your computer to the public services listed in
+[its guide](exposure/README.md), under their own terms. A finding may be out of date,
+incomplete or about a server that belongs to someone else, and a look-alike name is not
+evidence that its owner did anything wrong. The result is not a security audit, a certificate
+of safety or professional advice. Keep the results private, and give a finding only to the
+organisation it concerns.
 
 ## Data and privacy
 
