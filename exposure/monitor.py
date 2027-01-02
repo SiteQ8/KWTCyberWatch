@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Exposure monitor. Passive public sources only.
 
-  python3 monitor.py                    every organisation
+  python3 monitor.py --domain example.com   one domain, no list needed
+  python3 monitor.py                    every organisation in your list
   python3 monitor.py --org org-a org-b   chosen ones
   python3 monitor.py --skip github      leave a source out
 
-Needs Python 3.10+, nothing to install. List the organisations in organisations.json first. Set GITHUB_TOKEN for the GitHub check.
+For research and defence. Use it only for a domain you own or have permission to check. You run
+it at your own responsibility: see DISCLAIMER.md.
+
+Needs Python 3.10+, nothing to install. For more than one organisation, list them in
+organisations.json. Set GITHUB_TOKEN for the GitHub check.
 It never connects to an organisation's systems or to a suspicious site: it asks third
 parties what they have already recorded. It never saves a password or a key.
 """
@@ -687,26 +692,53 @@ def summary(data):
     return "\n".join(out) + "\n"
 
 
+def single(name):
+    """The settings for one domain, for a run without a list."""
+    org = dict(id=name, name=name, short=name, domains=[name], titles=[], own=[])
+    org["brands"] = [name.split(".")[0]]
+    none = dict(id="all", name="", short="", domains=[], brands=[], titles=[], own=[])
+    return dict(organisations=[org], shared=none, watch=[], watch_unsure=[], watch_org={})
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    a.add_argument("--domain", help="check this domain without a list")
     a.add_argument("--org", nargs="+", metavar="ID")
     a.add_argument("--skip", nargs="+", default=[], choices=list(SOURCES))
     a.add_argument("--only", nargs="+", choices=list(SOURCES))
     a.add_argument("--list", type=Path, default=HERE / "organisations.json")
-    a.add_argument("--out", type=Path, default=HERE / "results")
+    a.add_argument("--out", type=Path)
     o = a.parse_args(argv)
-    if not o.list.exists():
-        a.error(
-            f"{o.list} not found. Copy organisations.example.json to organisations.json and list your organisations."
+    if o.domain:
+        name = o.domain.lower().removeprefix("www.")
+        if not re.fullmatch(r"([a-z0-9_-]+\.)+[a-z][a-z0-9-]+", name):
+            a.error(f"{o.domain} is not a domain. Write it like example.com.")
+        if o.org:
+            a.error("use --domain or --org, not both")
+        print(
+            f"Checking {name}. Only for a domain you own or have permission to check.",
+            file=sys.stderr,
         )
-    cfg = json.loads(o.list.read_text("utf-8"))
+        o.out = o.out or HERE / "results" / name
+        if not os.environ.get("GITHUB_TOKEN"):
+            o.skip = [*o.skip, "github"]
+        cfg = single(name)
+    elif not o.list.exists():
+        a.error(
+            f"{o.list} not found. Use --domain example.com, or copy organisations.example.json to organisations.json and list your organisations."
+        )
+    else:
+        cfg = json.loads(o.list.read_text("utf-8"))
+    o.out = o.out or HERE / "results"
     shared = cfg["shared"]
-    allb = cfg["organisations"] + [shared]
+    allb = cfg["organisations"] + ([] if o.domain else [shared])
     if o.org and (wrong := set(o.org) - {b["id"] for b in allb}):
         a.error(f"unknown organisation {', '.join(wrong)}. Use: {', '.join(b['id'] for b in allb)}")
     orgs = [b for b in allb if not o.org or b["id"] in o.org]
+    if o.domain:  # these need the names and sites of a list
+        o.skip = [*o.skip, "watchlist", "urlscan"]
     srcs = [s for s in SOURCES if s not in o.skip and (not o.only or s in o.only)]
     run = Run()
     if "servers" in srcs:

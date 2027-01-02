@@ -124,12 +124,9 @@ pre i { color: var(--soft); font-style: normal; }
 <main id="main">
   <section class="hero wrap" id="exposure">
     <h1><span data-l="en">What can anyone see about your domain?</span><span data-l="ar">ما الذي يراه أي شخص عن نطاقك؟</span></h1>
-    <p><span data-l="en">Give it a domain and it asks public records about mail, DNS, servers, certificates and look-alike names. Every finding links to its source, and nothing connects to your servers.</span><span data-l="ar">اكتب نطاقك فتسأل الأداة السجلات العامة عن البريد وDNS والخوادم والشهادات والأسماء المشابهة، ومع كل نتيجة رابط مصدرها، ولا يتصل شيء بخوادمك.</span></p>
-    <form class="bar lead" id="xform" action="exposure.html">
-      <input id="xq" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-label="Your domain | نطاقك">
-      <button type="submit"><span data-l="en">Check</span><span data-l="ar">افحص</span></button>
-    </form>
-    <p class="small"><span data-l="en">For research and defence only. Check a domain you own or have permission to check.</span><span data-l="ar">للبحث العلمي والحماية فقط، ولنطاق تملكه أو لديك إذن بفحصه.</span></p>
+    <p><span data-l="en">Download the tool, give it your domain, and it asks public records about mail, servers, certificates and look-alike names. Every finding links to its source, and nothing connects to your servers.</span><span data-l="ar">نزل الأداة واكتب لها نطاقك، فتسأل السجلات العامة عن البريد والخوادم والشهادات والأسماء المشابهة، ومع كل نتيجة رابط مصدرها، ولا يتصل شيء بخوادمك.</span></p>
+    <p class="lead"><a class="btn" href="exposure.html"><span data-l="en">Get the tool</span><span data-l="ar">احصل على الأداة</span></a> <a class="btn line" href="exposure.html#example"><span data-l="en">See an example</span><span data-l="ar">شاهد مثالا</span></a></p>
+    <p class="small"><span data-l="en">Open source, for research and defence only. You run it on your own computer and at your own responsibility.</span><span data-l="ar">مفتوحة المصدر، للبحث العلمي والحماية فقط، وتشغلها على جهازك وعلى مسؤوليتك.</span></p>
   </section>
 
   <section class="hero band wrap" id="imitation">
@@ -311,11 +308,6 @@ docker compose up -d</pre>
     });
   }
   $('q').addEventListener('focus', function () { ready().catch(function () { /* shown on submit */ }); }, { once: true });
-  $('xform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = $('xq').value.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '');
-    if (v) location.href = 'exposure.html#' + encodeURIComponent(v); else $('xq').focus();
-  });
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('q').value.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '');

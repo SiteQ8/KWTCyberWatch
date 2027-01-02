@@ -104,7 +104,11 @@ With Docker, `docker compose up -d` starts the API, the monitor and the watcher.
 
 ## Check what is exposed about an organisation
 
-The page [Check your exposure](https://kwtcyberwatch.3li.info/exposure.html) asks public records about one domain: mail, DNS, servers, certificates and look-alike names. It runs in the browser, in Arabic and English.
+```bash
+python3 exposure/monitor.py --domain example.com
+```
+
+The script runs on your computer and at your own responsibility, only for a domain you own or have permission to check. It needs Python 3.10 or later and nothing else. [This page](https://kwtcyberwatch.3li.info/exposure.html) explains it in Arabic and English.
 
 [`exposure/`](exposure/README.md) watches the organisations you list. It asks public sources about fake sites, stolen logins, email spoofing gaps, servers, GitHub and Postman, and writes a report where each finding links to its source. The list and the results stay on your computer.
 
