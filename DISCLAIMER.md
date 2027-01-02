@@ -61,16 +61,24 @@ A finding may be
 out of date, incomplete or about a server that belongs to someone else, and a look-alike name
 is not evidence that its owner did anything wrong. The result is not a security audit, a
 certificate of safety or professional advice. The page sends the domain you type to the
-public services it names, and this project receives and stores nothing. Keep the script's
-results private, and give a finding only to the organisation it concerns.
+public services it names. Keep the script's results private, and give a finding only to the
+organisation it concerns.
 
 ## Data and privacy
 
 The browser console stores everything **locally** in your browser (IndexedDB and local
-storage). The hosted site sets no cookies and runs no analytics or tracking. Live lookups
+storage). The hosted site sets no cookies and runs no analytics or advertising. Live lookups
 go directly from your browser to the public services named above under their own terms.
 The analyst name you enter is stored only in your browser and only appears in files you
 choose to export.
+
+The exposure page can count checks on a small server hosted by Cloudflare. When it does, the page says
+so above the result, and the server keeps the IP address (for IPv6, the network part of it),
+the country, the time and the domain of each check. It keeps them for 30 days, to limit heavy
+use and stop misuse. An address that is blocked stays on the block list until the block ends,
+up to one year. Only the owner of the site can read these records. They may be given to the
+security authorities when there is misuse or when the law requires it. When the page does not
+show that notice, this project receives and stores nothing about a check.
 
 ## Third-party services
 

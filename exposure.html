@@ -92,6 +92,7 @@
       </form>
       <label class="may" for="may"><input type="checkbox" id="may"><span><span data-l="en">I own this domain or have permission to check it, and I accept the <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">terms of use</a>.</span><span data-l="ar">أملك هذا النطاق أو لدي إذن بفحصه، وأوافق على <a href="https://github.com/SiteQ8/KWTCyberWatch/blob/main/DISCLAIMER.md">شروط الاستخدام</a>.</span></span></label>
       <p class="sample" role="note"><span data-l="en"><strong>For research and defence only.</strong> Do not use this page to prepare an attack on anyone. Checks are limited for each visitor, and misuse may be reported to the security authorities.</span><span data-l="ar"><strong>للبحث العلمي والحماية فقط.</strong> يمنع استخدام الصفحة للتحضير لاختراق أي جهة، وعدد الفحوص محدود لكل زائر، وقد تبلغ الجهات الأمنية عن أي إساءة استخدام.</span></p>
+      <p class="sample" id="kept" hidden><span data-l="en"><strong>What this site keeps:</strong> your IP address, your country, the time and the domain you check, for 30 days, to limit use and stop misuse. Only the owner of the site can read them, and they may be given to the security authorities.</span><span data-l="ar"><strong>ما يحفظه هذا الموقع:</strong> عنوان <bdi>IP</bdi> الخاص بك وبلدك ووقت الفحص والنطاق الذي تفحصه، لمدة 30 يوما، للحد من كثرة الاستخدام ومنع إساءته. لا يطلع عليها إلا صاحب الموقع، وقد تقدم إلى الجهات الأمنية.</span></p>
       <p id="say" role="status"><span data-l="en">It takes up to a minute. The name goes to the public services listed below, and this site keeps nothing.</span><span data-l="ar">يستغرق الفحص حتى دقيقة، ويرسل الاسم إلى الخدمات العامة المذكورة أدناه، ولا يحفظ هذا الموقع شيئا.</span></p>
       <div class="panel" id="out" hidden></div>
       <div class="after" id="after" hidden>
@@ -315,6 +316,12 @@
     if (!$('may').checked) { $('say').innerHTML = two('Tick the box above first: you own this domain or have permission to check it.', 'ضع علامة في المربع أعلاه أولا، فالفحص لمالك النطاق أو لمن لديه إذن.'); $('may').focus(); return; }
     const held = limit();
     if (held) { $('say').innerHTML = held; return; }
+    if (GATE) {
+      $('go').disabled = true; $('say').innerHTML = two('Asking this site whether you have checks left.', 'جار سؤال هذا الموقع عن الفحوص الباقية لك.');
+      const no = await refused(d);
+      $('go').disabled = false;
+      if (no) { $('say').innerHTML = no; return; }
+    }
     const me = ++run; rows = []; paint(); $('go').disabled = true; $('after').hidden = true;
     try { await ready(); d = window.KCW.parseDomain(d).registrable || d; } catch (e) { /* the look-alikes will say so */ }
     asked = d; history.replaceState(null, '', '#' + d);
@@ -328,6 +335,27 @@
     $('say').innerHTML = two(`${host(d)}: ${n('fix')} to fix, ${n('look')} to check${n('na') ? `, ${n('na')} without an answer` : ''}.`, `${host(d)}: للإصلاح ${n('fix')}، للتحقق ${n('look')}${n('na') ? `، بلا جواب ${n('na')}` : ''}.`);
   }
   let asked = '';
+
+  /* the address of the server in server/, such as https://name.workers.dev. Empty: nothing is sent to it and nothing is kept */
+  const GATE = '';
+  const NO = {
+    day: ['Your network has used all its checks for today. Come back tomorrow.', 'استهلكت شبكتك كل فحوص اليوم، فعد غدا.'],
+    fast: ['Too many checks in a short time from your network. Wait five minutes.', 'فحوص كثيرة في وقت قصير من شبكتك، فانتظر خمس دقائق.'],
+    blocked: ['Checks from your network are stopped because of heavy use or misuse.', 'أوقفت الفحوص من شبكتك بسبب كثرة الاستخدام أو إساءته.'],
+    domain: ['Type a domain, such as example.com.', 'اكتب نطاقا مثل <bdi>example.com</bdi>.']
+  };
+  async function refused(domain) {
+    try {
+      const r = await fetch(GATE + '/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domain }), signal: AbortSignal.timeout(15e3) }), a = await r.json();
+      if (a.ok === true) return '';
+      if (NO[a.why]) return two(...NO[a.why]);
+    } catch (e) { /* no answer: no check */ }
+    return two('This site could not count your check, so it did not run. Try again later.', 'تعذر على هذا الموقع عد الفحص فلم يبدأ، فحاول لاحقا.');
+  }
+  if (GATE) {
+    $('kept').hidden = false;
+    $('say').innerHTML = two('It takes up to a minute. The name goes to the public services listed below.', 'يستغرق الفحص حتى دقيقة، ويرسل الاسم إلى الخدمات العامة المذكورة أدناه.');
+  }
 
   /* ten checks a day and half a minute between two, counted in this browser */
   const DAY = 864e5, MOST = 10, GAP = 30e3;

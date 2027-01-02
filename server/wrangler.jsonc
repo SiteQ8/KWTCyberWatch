@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kwtcyberwatch-limits",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": { "SITE": "https://kwtcyberwatch.3li.info" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kwtcyberwatch-limits", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "triggers": { "crons": ["17 1 * * *"] }
+}

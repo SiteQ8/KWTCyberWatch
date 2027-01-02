@@ -1,0 +1,18 @@
+{
+  "name": "kwtcyberwatch-limits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "DB": { "description": "Keeps the address, time and domain of each check for 30 days." },
+      "SITE": { "description": "The site that may use this server. Leave it as it is." },
+      "ADMIN_KEY": { "description": "Your password for the private page. Use at least 16 characters and keep it to yourself." }
+    }
+  }
+}
