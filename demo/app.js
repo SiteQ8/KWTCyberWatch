@@ -4,11 +4,12 @@
  * Runs entirely in the browser: the detection engine (engine.js), a live
  * CertStream WebSocket, DNS-over-HTTPS, crt.sh and RDAP lookups, and local
  * persistence in IndexedDB. Nothing is sent to a KWTCyberWatch server unless
- * a backend API URL is configured in Settings.
+ * a backend API URL is configured in Settings. On the public website sample.js answers instead and nothing is looked up.
  */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const EXAMPLE = window.KCW_EXAMPLE || null; // the public website: see sample.js
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtTime = (iso) => (iso ? String(iso).replace("T", " ").slice(0, 19) : "");
   const ago = (iso) => {
@@ -74,7 +75,7 @@
       const s = t.objectStore(store);
       let result;
       try { result = fn(s); } catch (e) { reject(e); return; }
-      t.oncomplete = () => resolve(result && result.result !== undefined ? result.result : result);
+      t.oncomplete = () => resolve(result && result.result);
       t.onerror = () => reject(t.error);
     }));
   }
@@ -164,6 +165,7 @@
   // ------------------------------------------------------------------ //
   const DOH = "https://dns.google/resolve";
   async function fetchJSON(url, opts) {
+    if (EXAMPLE) throw new Error(EXAMPLE.NOTE);
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), (opts && opts.timeout) || 12000);
     try {
@@ -174,6 +176,7 @@
   }
   const DOH_FALLBACK = "https://cloudflare-dns.com/dns-query";
   async function dohQuery(domain, type) {
+    if (EXAMPLE) return EXAMPLE.dns(domain, type);
     let data;
     try { data = await fetchJSON(`${DOH}?name=${encodeURIComponent(domain)}&type=${type}`, { timeout: 8000 }); }
     catch (e) { data = await fetchJSON(`${DOH_FALLBACK}?name=${encodeURIComponent(domain)}&type=${type}`, { timeout: 8000, headers: { accept: "application/dns-json" } }); }
@@ -189,6 +192,7 @@
     return out;
   }
   async function resolveQuick(domain) {
+    if (EXAMPLE) return EXAMPLE.resolves(domain);
     try {
       const r = await dohQuery(domain, "A");
       if (r.status === 3) return { resolves: false, ips: [] };
@@ -201,11 +205,13 @@
     } catch (e) { return { resolves: null, ips: [], error: e.message }; }
   }
   async function fetchCrtSh(query) {
+    if (EXAMPLE) return EXAMPLE.certificates(query);
     const data = await fetchJSON(`https://crt.sh/?q=${encodeURIComponent(query)}&output=json`, { timeout: 20000 });
     return Array.isArray(data) ? data : [];
   }
   async function fetchRDAP(domain) {
     const reg = KCW.parseDomain(domain).registrable || domain;
+    if (EXAMPLE) return EXAMPLE.registration(reg);
     return fetchJSON(`https://rdap.org/domain/${encodeURIComponent(reg)}`, { timeout: 12000, headers: { Accept: "application/rdap+json, application/json" } });
   }
   function parseRDAP(rd) {
@@ -224,6 +230,7 @@
     };
   }
   async function fetchURLhaus(domain) {
+    if (EXAMPLE) return EXAMPLE.urlhaus(domain);
     const r = await fetch("https://urlhaus-api.abuse.ch/v1/host/", { method: "POST", body: new URLSearchParams({ host: domain }), cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
@@ -498,7 +505,7 @@
       if (dot) dot.style.background = colors[state] || "var(--text-dim)";
       const pill = $("feedPill");
       if (pill) pill.className = "feed-pill state-" + state;
-      setText("feedStatusText", ((S.feedSource || "ctlogs") === "ctlogs" ? "CT logs: " : "CertStream: ") + state + (detail ? ", " + detail : ""));
+      setText("feedStatusText", EXAMPLE ? "Fixed example" : ((S.feedSource || "ctlogs") === "ctlogs" ? "CT logs: " : "CertStream: ") + state + (detail ? ", " + detail : ""));
       setText("csStatus", state);
       setText("csStatusSub", detail || (state === "live" ? this.keywords.length + " watch words" : ""));
     },
@@ -510,6 +517,7 @@
       this.stats.deep = this.stats.deep || 0;
       this.stop(false);
       if (!this.stats.startedAt) this.stats.startedAt = Date.now();
+      if (EXAMPLE) { this.setState("replay", "made-up entries, not live data"); dbCount("certs").then((n) => { if (!n) replayFeed(); }); return; }
       if ((S.feedSource || "ctlogs") === "ctlogs" && window.KCW_CT) { window.KCW_CT.start(this); return; }
       if (typeof WebSocket === "undefined") { this.setState("offline", "WebSocket unsupported"); return; }
       this.setState(this.retry ? "reconnecting" : "connecting", this.retry ? `attempt ${this.retry + 1}` : S.certstreamUrl);
@@ -665,7 +673,8 @@
       await new Promise((r) => setTimeout(r, 350));
     }
     feed.replaying = false; btn.disabled = false;
-    if (feed.ws) feed.setState("live", feed.keywords.length + " watch words"); else feed.setState(prevState === "replay" ? "offline" : prevState);
+    if (EXAMPLE) feed.setState("replay", "made-up entries, not live data");
+    else if (feed.ws) feed.setState("live", feed.keywords.length + " watch words"); else feed.setState(prevState === "replay" ? "offline" : prevState);
     toast("The sample has played. The rows marked sample are made up", "ok");
   }
   window.toggleFeed = toggleFeed; window.reconnectFeed = reconnectFeed; window.replayFeed = replayFeed;
@@ -678,6 +687,7 @@
     const base = (S.apiUrl || "").replace(/\/+$/, "");
     apiInfo = null;
     const el = $("apiStatus");
+    if (EXAMPLE) { if (el) el.textContent = "The website is a fixed example and connects to no backend. Your own copy can."; return; }
     if (!base) { if (el) el.textContent = "No backend set. Scans run in this browser."; return; }
     try {
       apiInfo = await fetchJSON(base + "/api/v1/health", { timeout: 4000 });
@@ -708,7 +718,8 @@
         if (!p0.categories.includes("custom_rule")) p0.categories.push("custom_rule");
         result.brand_alerts = result.brand_alerts.concat(ruleAlerts(result.domain, matchedRules, "scan"));
       }
-      const enrich = $("scanEnrich").checked;
+      const enrich = $("scanEnrich").checked && !(EXAMPLE && !EXAMPLE.has(result.domain));
+      if (EXAMPLE && !EXAMPLE.has(result.domain)) toast("Scored in this page. The fixed example has no lookups for this name");
       renderScanResult(result, { pending: enrich });
       let live = null;
       if (enrich) {
@@ -874,7 +885,7 @@
     setTimeout(() => (progress.style.display = "none"), 6000);
     btn.disabled = false; btn.textContent = "Generate and resolve";
     await refreshCounts();
-    if (reg) toast(`${many(reg, "look-alike", "look-alikes")} of ${brand} in use`, "crit"); else toast("No look-alike is in use", "ok");
+    if (reg) toast(`${many(reg, "look-alike", "look-alikes")} of ${brand} in use`, "crit"); else if (EXAMPLE) toast("The fixed example covers the look-alikes of dba.example only"); else toast("No look-alike is in use", "ok");
   }
   function filterSquat(f) { SQUAT_FILTER = f; renderSquatList(); }
   function renderSquatList() {
@@ -1037,6 +1048,7 @@
     const domain = KCW.normalizeDomain($("intelInput").value);
     if (!domain) { toast("Enter a domain", "crit"); return; }
     const btn = $("intelBtn"), panel = $("intelResult");
+    if (outside(domain, panel)) return;
     btn.disabled = true; btn.textContent = "Working";
     panel.innerHTML = `<div class="card"><div class="scan-step running"><span>Looking ${esc(domain)} up in DNS, crt.sh, RDAP and URLhaus</span></div></div>`; panel.classList.add("show");
     try {
@@ -1067,8 +1079,8 @@
   }
   async function intelOpenAlerts() {
     const open = (await dbAll("alerts")).filter((a) => a.status === "open").map((a) => a.domain);
-    const uniq = Array.from(new Set(open)).slice(0, 15);
-    if (!uniq.length) { toast("No open alerts", "crit"); return; }
+    const uniq = Array.from(new Set(open)).filter((d) => !EXAMPLE || EXAMPLE.has(d)).slice(0, 15);
+    if (!uniq.length) { toast(EXAMPLE ? "No open alert is in the fixed example" : "No open alerts", "crit"); return; }
     toast(`Investigating ${uniq.length} ${uniq.length === 1 ? "name" : "names"}`, "ok");
     for (const d of uniq) { try { await investigate(d); } catch (e) { /* continue */ } renderIntelTable(); }
     toast("Done", "ok");
@@ -1078,10 +1090,18 @@
   // ------------------------------------------------------------------ //
   // CT / DNS / RDAP explorers
   // ------------------------------------------------------------------ //
+  // a name that the fixed example of the website does not have
+  function outside(name, panel) {
+    if (!EXAMPLE || EXAMPLE.has(name.replace(/^%\./, ""))) return false;
+    panel.classList.add("show");
+    panel.innerHTML = `<div class="card"><p class="hint">${esc(EXAMPLE.NOTE)}</p></div>`;
+    return true;
+  }
   async function runCTLookup() {
     const q = $("ctInput").value.trim();
     if (!q) return;
     const panel = $("ctResult"), btn = $("ctBtn");
+    if (outside(q.toLowerCase(), panel)) return;
     btn.disabled = true; panel.classList.add("show");
     panel.innerHTML = `<div class="card"><div class="scan-step running"><span>Asking crt.sh about ${esc(q)}</span></div></div>`;
     try {
@@ -1100,7 +1120,9 @@
   async function runDnsLookup() {
     const d = KCW.normalizeDomain($("dnsInput").value);
     if (!d) return;
-    const panel = $("dnsResult"); panel.classList.add("show");
+    const panel = $("dnsResult");
+    if (outside(d, panel)) return;
+    panel.classList.add("show");
     panel.innerHTML = `<div class="card"><div class="scan-step running"><span>Asking Google DNS about ${esc(d)}</span></div></div>`;
     try {
       const recs = await dohAll(d);
@@ -1111,7 +1133,9 @@
   async function runRdap() {
     const d = KCW.normalizeDomain($("rdapInput").value);
     if (!d) return;
-    const panel = $("rdapResult"); panel.classList.add("show");
+    const panel = $("rdapResult");
+    if (outside(KCW.parseDomain(d).registrable || d, panel)) return;
+    panel.classList.add("show");
     panel.innerHTML = `<div class="card"><div class="scan-step running"><span>Asking the registry about ${esc(d)}</span></div></div>`;
     try {
       const raw = await fetchRDAP(d), rd = parseRDAP(raw);
@@ -1288,7 +1312,8 @@
     buildEngine();
     fillLandingStats();
     if (S.analyst) $("analystName").value = S.analyst;
-    if (location.protocol !== "file:") {
+    if (EXAMPLE) EXAMPLE.words();
+    else if (location.protocol !== "file:") {
       fetchJSON("/api/v1/health", { timeout: 2500 }).then((info) => { const el = $("apiHint"); el.style.display = "block"; el.innerHTML = `This page comes from your own KWTCyberWatch backend, version ${esc(info.version)}. Scans still run in this browser.`; if (!S.apiUrl) S.apiUrl = ""; }).catch(() => { /* static hosting */ });
     }
     let reopen = false;

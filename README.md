@@ -20,19 +20,21 @@ Demo data: the results shown here are hardcoded samples that only show how the t
 
 The samples are the built-in commercial brand profiles (Demo Bank A to I, Demo Card Switch, Demo Telecom A to C, Demo Airways A and B, Demo Energy Co A and B, Demo Exchange, Demo Delivery App) with their `.example` domains, the example domains in this README, the command line and the console, the sample feed that the console replays, the screenshots, and the attack register on `attacks.html` (`feed/kuwait-attacks.json`). The Kuwait government services in the profiles (CBK, eGov and Sahel, MOI, PACI, MOH, MOE) are real.
 
-What runs live: every scan uses the real engine, the DNS, RDAP, crt.sh and URLhaus lookups ask the real services, and the relay feed (`demo/feed/latest.json`) lists real hostnames from public certificate logs, after any row that names a real company is dropped. The feed, the relay, `main.py monitor` and the sweeps look for the government services and for the brands you add. They leave the fictional ones out, for no real name can imitate them. Add your own brands under `brands:` in `config.yaml` or in the settings of the console.
+The console on the website is a fixed example: its feed and the answers of its lookups are hardcoded samples (`demo/sample.js`), and nothing is looked up.
+
+What runs live in your own copy: every scan uses the real engine, the DNS, RDAP, crt.sh and URLhaus lookups ask the real services, and the relay feed (`demo/feed/latest.json`) lists real hostnames from public certificate logs, after any row that names a real company is dropped. The feed, the relay, `main.py monitor` and the sweeps look for the government services and for the brands you add. They leave the fictional ones out, for no real name can imitate them. Add your own brands under `brands:` in `config.yaml` or in the settings of the console.
 
 <div dir="rtl">
 
 بيانات تجريبية: النتائج المعروضة هنا عينات ثابتة في الشيفرة توضح طريقة عمل الأداة فقط، وكل علامة ونطاق وجهة فيها وهمية.
 
-تشمل العينات ملفات العلامات التجارية المضمنة ونطاقات الأمثلة وبث العينة في الشاشة وسجل الهجمات، أما الجهات الحكومية الكويتية في الملفات فحقيقية، والفحص والاستعلامات وبث سجلات الشهادات تعمل على بيانات حية بعد حذف كل سطر يذكر شركة حقيقية، ولا يبحث البث الحي إلا عن الجهات الحكومية والعلامات التي تضيفها أنت، ولك أن تضيف علاماتك في `config.yaml` أو في إعدادات الشاشة.
+تشمل العينات ملفات العلامات التجارية المضمنة ونطاقات الأمثلة وبث العينة في الشاشة وسجل الهجمات، أما الجهات الحكومية الكويتية في الملفات فحقيقية. والشاشة في الموقع مثال ثابت لا يجري أي استعلام، أما في نسختك فالفحص والاستعلامات وبث سجلات الشهادات تعمل على بيانات حية بعد حذف كل سطر يذكر شركة حقيقية، ولا يبحث البث الحي إلا عن الجهات الحكومية والعلامات التي تضيفها أنت، ولك أن تضيف علاماتك في `config.yaml` أو في إعدادات الشاشة.
 
 </div>
 
 ## The console
 
-Open <https://kwtcyberwatch.3li.info/demo/>. It is one page that runs in your browser: it reads the logs from there, keeps its data there in IndexedDB, and opens without a connection once it has loaded. It reads the names of new certificates from two logs, which hold 84 of every hundred, and downloads about 50 MB an hour while the feed is on.
+<https://kwtcyberwatch.3li.info/demo/> shows a fixed example that explains the console. To use it on real names, download the project and open `demo/index.html` on your own computer, at your own responsibility. It is one page that runs in your browser: it reads the logs from there, keeps its data there in IndexedDB, and opens without a connection once it has loaded. It reads the names of new certificates from two logs, which hold 84 of every hundred, and downloads about 50 MB an hour while the feed is on.
 
 | Page | What you do there |
 |---|---|

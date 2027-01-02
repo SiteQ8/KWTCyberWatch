@@ -69,8 +69,10 @@ organisation it concerns.
 ## Data and privacy
 
 The browser console stores everything **locally** in your browser (IndexedDB and local
-storage). The hosted site sets no cookies and runs no analytics or tracking. Live lookups
-go directly from your browser to the public services named above under their own terms.
+storage). The hosted site sets no cookies and runs no analytics or tracking. The console
+on the hosted site is a fixed example and looks nothing up. In a copy that you run yourself, live
+lookups go directly from your browser to the public services named above under their own terms,
+and you are responsible for them.
 The analyst name you enter is stored only in your browser and only appears in files you
 choose to export.
 
