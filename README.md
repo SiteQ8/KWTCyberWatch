@@ -102,6 +102,12 @@ $ python main.py --no-banner scan dba-secure-login.xyz
 
 With Docker, `docker compose up -d` starts the API, the monitor and the watcher. Pass secrets as `KCW_*` variables, as `docker-compose.yml` shows.
 
+## Check what is exposed about an organisation
+
+The page [Check your exposure](https://kwtcyberwatch.3li.info/exposure.html) asks public records about one domain: mail, DNS, servers, certificates and look-alike names. It runs in the browser, in Arabic and English.
+
+[`exposure/`](exposure/README.md) watches the organisations you list. It asks public sources about fake sites, stolen logins, email spoofing gaps, servers, GitHub and Postman, and writes a report where each finding links to its source. The list and the results stay on your computer.
+
 ## What the engine looks at
 
 - **The name someone registered.** `login.paci.gov.kw`, `paci.gov.kw.verify-login.tk` and `paci-login.web.app` are three different things. The engine knows the suffixes of Kuwait, the Gulf and the wider region, and 77 free hosting platforms.
