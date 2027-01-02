@@ -25,14 +25,11 @@ parked domains and defensive registrations are expected to appear among the resu
 attribution or any enforcement action must be based on your own investigation and
 judgement, in line with applicable law and your organisation's policies.
 
-## Published relay feed
+## Relay feed
 
-The `demo/feed/` files are **observations of public Certificate Transparency data**: a
-hostname in a publicly logged certificate matched a watch keyword. Certificate
-Transparency logs are public by design; the feed republishes nothing that is not already
-public and adds no personal data. Scores in the feed are heuristic and subject to the
-paragraph above. If you believe an entry is misleading, open an issue on GitHub and it
-will be reviewed; entries older than 14 days are removed automatically.
+This project no longer publishes a feed of names from the Certificate Transparency logs. The job
+that can write one is still in the code. If you run it in your own copy, its output is
+observations of public data with heuristic scores, and you are responsible for publishing it.
 
 ## Trademarks and brand names
 

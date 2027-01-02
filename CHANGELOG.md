@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The console on the website is a fixed example. Its feed and the answers of its lookups are hardcoded samples, and it asks no outside source. A copy that you run yourself works as before.
 
+### Removed
+- The relay feed. The project no longer publishes names from the certificate logs, and its scheduled job is off.
+
 ### Fixed
 - The typosquat hunter and the Watchtower stopped at the first name in use that they had not seen before.
 

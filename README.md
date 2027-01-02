@@ -22,7 +22,7 @@ The samples are the built-in commercial brand profiles (Demo Bank A to I, Demo C
 
 The console on the website is a fixed example: its feed and the answers of its lookups are hardcoded samples (`demo/sample.js`), and nothing is looked up.
 
-What runs live in your own copy: every scan uses the real engine, the DNS, RDAP, crt.sh and URLhaus lookups ask the real services, and the relay feed (`demo/feed/latest.json`) lists real hostnames from public certificate logs, after any row that names a real company is dropped. The feed, the relay, `main.py monitor` and the sweeps look for the government services and for the brands you add. They leave the fictional ones out, for no real name can imitate them. Add your own brands under `brands:` in `config.yaml` or in the settings of the console.
+What runs live in your own copy: every scan uses the real engine, the DNS, RDAP, crt.sh and URLhaus lookups ask the real services. The feed, `main.py monitor` and the sweeps look for the government services and for the brands you add. They leave the fictional ones out, for no real name can imitate them. Add your own brands under `brands:` in `config.yaml` or in the settings of the console.
 
 <div dir="rtl">
 
@@ -51,7 +51,7 @@ What runs live in your own copy: every scan uses the real engine, the DNS, RDAP,
 
 ![A scan of a sample name, with what it was scored for](docs/screenshots/04-scanner.png)
 
-A scheduled job on GitHub Actions also runs the Python tailer several times a day and publishes what it matched to `demo/feed/`, so the console has matches for Kuwait even when a browser cannot read a log. A run reads the logs for about 25 minutes: the one of 23 December 2026 opened 627,822 certificates from 52 logs and kept 20 names. The format is described in [demo/feed/README.md](demo/feed/README.md).
+The project no longer publishes a feed of what its tailer matches. In your own copy, `scripts/ct_snapshot.py` can write one to `demo/feed/` and the console reads it. One reading of 25 minutes, on 23 December 2026, opened 627,822 certificates from 52 logs and kept 20 names.
 
 ## Run it on a server
 
